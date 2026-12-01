@@ -361,7 +361,7 @@ html.static [data-a], html.static [data-a] > span { transition: none !important;
 .un .un-name .mono { color: var(--neon); margin-bottom: 20px; font-size: 16px; }
 .un .un-name h2 { font-size: 110px; }
 .un img.clube { position: absolute; right: 140px; top: 270px; height: 190px; width: auto; }
-.un img.clube.wide { height: 110px; top: 320px; }
+.un img.clube.wide { height: 86px; top: 330px; }
 .un-grid { position: absolute; left: 140px; right: 140px; bottom: 120px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
 .stat { border-radius: 26px; padding: 28px 30px; background: rgba(3, 16, 28, .62); border: 1px solid var(--line); backdrop-filter: blur(16px); min-height: 190px; }
 .stat .mono { font-size: 13px; color: var(--muted); }
