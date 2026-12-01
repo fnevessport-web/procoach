@@ -36,7 +36,7 @@ function montarFrequencia() {
 }
 
 const { lista: FREQUENCIA, chuvaGrupo, chuvaInd } = montarFrequencia()
-const limite = d => iso(addDays(new Date(d + 'T12:00'), 30))
+const limite = d => iso(addDays(new Date(d + 'T12:00'), 60))
 
 function creditosIniciais() {
   const c = []

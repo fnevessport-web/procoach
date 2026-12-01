@@ -161,12 +161,13 @@ export async function resolverReposicaoFIFO({ alunoId, aulaDestinoId }) {
   return { dataFaltaResolvida: maisAntiga.aulas?.data_aula }
 }
 
-// Prazo da reposição de chuva (regra do clube): 30 dias contados da aula cancelada.
-export const PRAZO_REPOSICAO_DIAS = 30
+// Prazo da reposição de chuva: 60 dias contados da aula cancelada (era 30, regra do clube;
+// passou a 60 em 01/12/2026, igual à falta justificada).
+export const PRAZO_REPOSICAO_DIAS = 60
 
 // Cancelamento por força maior (ver MOTIVOS_FORCA_MAIOR): todo aluno matriculado na aula
 // ganha crédito de reposição automático — falta_justificada + reposicoes pendente, prazo
-// de 30 dias a partir da aula. Chamada pelos dois fluxos de cancelamento em AulasCoordenador.jsx
+// de 60 dias a partir da aula. Chamada pelos dois fluxos de cancelamento em AulasCoordenador.jsx
 // (individual e em massa) — nenhum dos dois passa por useSalvarPresencas, que é onde isso já
 // acontece hoje pra faltas justificadas marcadas manualmente.
 //

@@ -1,7 +1,7 @@
 import { format, parse } from 'date-fns'
 import { ptBR } from 'date-fns/locale'
 
-export const PRAZO_DIAS = 30
+export const PRAZO_DIAS = 60
 export const WHATSAPP_EXIBIDO = '(11) 96913-0246'
 const WHATSAPP_NUMERO = '5511969130246'
 

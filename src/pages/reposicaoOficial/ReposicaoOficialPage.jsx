@@ -365,7 +365,7 @@ function EtapaPainel({ painel, form, onEscolher, onCancelar }) {
       {saldo.total === 0 && competitivo.length === 0 && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
           <Nota icone={<AlertCircle size={16} />}>
-            Pelo link, a reposição vale para as aulas canceladas por chuva nos últimos {PRAZO_DIAS} dias e para as faltas justificadas (por exemplo, com atestado médico), dentro do prazo de cada uma.
+            Pelo link, a reposição vale para as aulas canceladas por chuva e para as faltas justificadas (por exemplo, com atestado médico), por até {PRAZO_DIAS} dias.
             {outros > 0 ? ' Encontramos outras situações no seu cadastro que a nossa equipe precisa avaliar com você.' : ''}
             {' '}Se você ficou com alguma aula sem repor ou acha que algo precisa de ajuste, fale com a gente.
             Vamos olhar o seu caso com carinho e fazemos questão de ajudar.
@@ -418,7 +418,7 @@ function EtapaPainel({ painel, form, onEscolher, onCancelar }) {
         <Bloco titulo="Como funciona" icone={<CalendarClock size={18} />}>
           <Cartao>
             <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '13.5px', lineHeight: 1.75, color: 'var(--color-text-light-secondary)' }}>
-              <li>Aula cancelada por chuva vale por <strong>{PRAZO_DIAS} dias</strong>. Falta justificada (por exemplo, atestado médico) também dá direito à reposição. O prazo de cada uma aparece ao lado da aula; depois dele, ela expira.</li>
+              <li>Aula cancelada por chuva e falta justificada (por exemplo, atestado médico) dão direito à reposição por <strong>{PRAZO_DIAS} dias</strong>. O prazo de cada uma aparece ao lado da aula; depois dele, ela expira.</li>
               <li>Mostramos sempre os <strong>próximos 7 dias</strong> da grade. A cada dia que passa, um novo dia é liberado.</li>
               <li>Adultos podem agendar no <strong>seu nível ou em 1 nível abaixo</strong>. Kids agendam <strong>somente na turma da mesma faixa</strong> (por exemplo, Kids 7 a 10 só em Kids 7 a 10), com até 6 alunos. Turmas Kids e adulto não se misturam.</li>
               <li>O agendamento fecha <strong>2 horas antes</strong> do início da aula.</li>

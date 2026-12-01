@@ -5,7 +5,7 @@ import { supabase } from '../lib/supabase'
 import { PainelFrequenciaMeses } from './PainelFrequenciaMeses'
 import { Loading } from './ui/Loading'
 
-// Bloco da ficha do aluno: saldo de reposição de chuva (grupo/individual, com prazo de 30 dias e
+// Bloco da ficha do aluno: saldo de reposição de chuva (grupo/individual, com prazo de 60 dias e
 // o histórico de quando o crédito voltou porque a aula de reposição também choveu) + frequência
 // do mês anterior e do atual. Mesma leitura que o aluno vê no link /reposicao (repo_painel).
 
@@ -83,7 +83,7 @@ export function ResumoReposicaoAluno({ alunoId }) {
         <Tile rotulo="a repor em grupo" valor={grupo} cor={grupo ? 'var(--color-action-primary)' : undefined} />
         <Tile rotulo="a repor individual" valor={individual} cor={individual ? 'var(--color-state-info)' : undefined} />
         <Tile rotulo="já repostas / agendadas" valor={agendadas} cor="var(--color-state-success)" />
-        <Tile rotulo="expiradas (30 dias)" valor={expiradas} cor={expiradas ? 'var(--color-state-danger)' : undefined} />
+        <Tile rotulo="expiradas (60 dias)" valor={expiradas} cor={expiradas ? 'var(--color-state-danger)' : undefined} />
       </div>
 
       {ordenados.length > 0 && (
