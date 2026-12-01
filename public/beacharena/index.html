@@ -30,6 +30,11 @@
     /* celular e tablet: modo leve (mesmo visual, efeitos mais baratos para não estourar a memória do Safari) */
     (function () {
       var m = window.matchMedia && matchMedia('(pointer: coarse)').matches;
+      // celular (em pé ou deitado) abre a versão própria para celular; ?desktop força esta versão
+      if (m && Math.min(screen.width, screen.height) < 600 && !/[?&]desktop/.test(location.search)) {
+        location.replace('/beacharena/m/' + location.search);
+        return;
+      }
       if (m || Math.min(screen.width, screen.height) < 820 || /[?&]lite/.test(location.search)) document.documentElement.classList.add('lite');
     })();
   </script>
