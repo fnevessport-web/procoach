@@ -629,6 +629,8 @@
     $('#enterBtn').addEventListener('click', e => { e.stopPropagation(); if (introPhase === 'gate') playIntro(); });
     $('#prevBtn').addEventListener('click', prev);
     $('#fsBtn').addEventListener('click', toggleFs);
+    $('#fsGate').addEventListener('click', e => { e.stopPropagation(); toggleFs(); });
+    document.addEventListener('fullscreenchange', () => document.body.classList.toggle('fs', !!document.fullscreenElement));
     addEventListener('keydown', e => {
       if (e.altKey || e.ctrlKey || e.metaKey) return;
       if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }

@@ -654,3 +654,13 @@ html.lite #bg .bgl.on img { animation: none; transform: scale(1.04); }
 html.lite .cut .p img, html.lite .cut.on .p img { transform: none; transition: none; }
 html.lite .pills, html.lite .nav-arrows button { background: rgba(3, 16, 28, .82); }
 html.lite .stat, html.lite .spec div, html.lite .rel, html.lite .inv, html.lite .dif, html.lite .pres-card, html.lite .prof, html.lite .ig-chart { background-color: rgba(3, 16, 28, .82); }
+
+/* entrada: botão quadrado de tela cheia ao lado do Entrar */
+.intro-end { display: flex; justify-content: center; align-items: center; gap: 18px; }
+.fs-gate { width: 84px; height: 84px; border-radius: 22px; border: 2px solid rgba(200, 255, 46, .7); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: var(--neon); transition: background .3s, color .3s, transform .3s var(--ease); }
+.fs-gate:hover { background: var(--neon); color: var(--ink); transform: translateY(-3px); }
+.fs-gate svg { width: 30px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.fs-gate span { font-family: var(--mono); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
+.fs-gate .in, body.fs .fs-gate .ex { display: none; }
+body.fs .fs-gate .in { display: inline; }
+.s-intro.end .intro-end > .fs-gate { transition-delay: .5s; }
