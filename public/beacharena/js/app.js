@@ -24,12 +24,14 @@
   function fit() {
     // o palco ocupa a janela inteira; as telas ficam num quadro 1920×1080 centralizado
     // e os fundos (fotos, quadra, abertura) se estendem até as bordas, sem faixa preta
-    SC = Math.min(innerWidth / 1920, innerHeight / 1080);
-    stage.style.width = innerWidth / SC + 'px';
-    stage.style.height = innerHeight / SC + 'px';
+    const vw = document.documentElement.clientWidth || innerWidth, vh = document.documentElement.clientHeight || innerHeight;
+    SC = Math.min(vw / 1920, vh / 1080);
+    stage.style.width = vw / SC + 'px';
+    stage.style.height = vh / SC + 'px';
     stage.style.transform = `scale(${SC})`;
   }
   addEventListener('resize', fit);
+  addEventListener('orientationchange', () => setTimeout(fit, 300));
   fit();
 
   /* ======================================================================
@@ -638,6 +640,11 @@
       if (tx == null) return;
       const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
       if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) dx < 0 ? next() : prev();
+      else if (Math.abs(dx) < 10 && Math.abs(dy) < 10 && !e.target.closest('button, a')) {
+        // toque simples no celular: lado direito avança, lado esquerdo volta
+        const x = e.changedTouches[0].clientX / innerWidth;
+        if (x > .6) next(); else if (x < .4) prev();
+      }
       tx = null;
     }, { passive: true });
   }
