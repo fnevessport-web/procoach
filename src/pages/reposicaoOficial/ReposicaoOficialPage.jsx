@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import toast from 'react-hot-toast'
 import {
-  AlertCircle, CalendarCheck, CalendarClock, CheckCircle2, CloudRain, ListPlus, MessageCircle, RefreshCw, Search, UserCheck,
+  AlertCircle, CalendarCheck, CalendarClock, CheckCircle2, ClipboardCheck, CloudRain, ListPlus, MessageCircle, RefreshCw, Search, UserCheck,
 } from 'lucide-react'
 import { Pagina, Titulo, Cartao, Nota, Botao, Campo, Chip, BarraInferior, ModalAviso, AoVivo } from '../reposicao/ui'
 import { estiloInput } from '../reposicao/constantes'
@@ -54,7 +54,7 @@ function EtapaIdentificar({ form, setForm, onResultado }) {
 
   return (
     <form onSubmit={enviar} style={{ animation: 'repoSobe 0.25s ease-out' }}>
-      <Titulo kicker="Reposição de aulas · Tênis" sub="Este é o canal oficial da Procopio para você agendar a reposição das aulas de Tênis canceladas por chuva, direto na nossa grade de aulas.">
+      <Titulo kicker="Reposição de aulas · Tênis" sub="Este é o canal oficial da Procopio para você agendar a reposição das aulas de Tênis canceladas por chuva ou perdidas com falta justificada, direto na nossa grade de aulas.">
         Agende a sua reposição
       </Titulo>
 
@@ -228,7 +228,7 @@ function diasRestantes(dataLimite) {
 function AvisoCompetitivo({ aluno, form, creditos }) {
   const aulas = creditos.map(c => `• ${diaCurto(c.data_origem)}${c.horario_origem ? ` às ${c.horario_origem}` : ''}`).join('\n')
   const texto = `Olá! Sou responsável por ${aluno.nome} (${mascararTelefoneBR(form.telefone)}), do Kids Competitivo. ` +
-    `Gostaria de agendar a reposição ${creditos.length === 1 ? 'da aula cancelada' : 'das aulas canceladas'} por chuva:\n${aulas}`
+    `Gostaria de agendar a reposição ${creditos.length === 1 ? 'da aula' : 'das aulas'}:\n${aulas}`
   return (
     <Cartao style={{ marginBottom: '12px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
       <div style={{ fontFamily: 'var(--font-display)', fontSize: '18px', fontWeight: 700 }}>
@@ -266,14 +266,14 @@ function EtapaPainel({ painel, form, onEscolher, onCancelar }) {
   const competitivo = painel.creditos_competitivo || []
   const saldo = resumoCreditos(creditos)
   const nome = primeiroNome(aluno.nome)
-  const textoSemCredito = `Olá! Sou ${aluno.nome} (${mascararTelefoneBR(form.telefone)}). Entrei no link de reposição e não aparece nenhuma aula de chuva para repor. Gostaria de verificar a minha situação.`
+  const textoSemCredito = `Olá! Sou ${aluno.nome} (${mascararTelefoneBR(form.telefone)}). Entrei no link de reposição e não aparece nenhuma aula para repor. Gostaria de verificar a minha situação.`
 
   return (
     <div style={{ animation: 'repoSobe 0.25s ease-out' }}>
       <Titulo kicker="Sistema de reposição">Olá, {nome}!</Titulo>
       <p style={{ fontSize: '14.5px', lineHeight: 1.7, color: 'var(--color-text-light-secondary)', margin: '-6px 0 18px' }}>
         Seja bem-vindo(a) ao sistema de reposição da Procopio. Aqui você acompanha as suas aulas e agenda a reposição
-        das aulas canceladas por chuva.
+        das aulas canceladas por chuva ou perdidas com falta justificada.
       </p>
 
       {/* Saldo em destaque */}
@@ -327,13 +327,15 @@ function EtapaPainel({ painel, form, onEscolher, onCancelar }) {
             const urgente = dias != null && dias <= 7
             return (
               <div key={c.id} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '11px 0', borderBottom: '1px solid var(--color-border-light-subtle)' }}>
-                <CloudRain size={18} style={{ color: 'var(--color-state-info)', flexShrink: 0 }} />
+                {c.origem === 'falta_justificada'
+                  ? <ClipboardCheck size={18} style={{ color: 'var(--color-state-info)', flexShrink: 0 }} />
+                  : <CloudRain size={18} style={{ color: 'var(--color-state-info)', flexShrink: 0 }} />}
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ fontSize: '14px', fontWeight: 700 }}>
                     Aula de {diaCurto(c.data_origem)}{c.horario_origem ? ` às ${c.horario_origem}` : ''}
                   </div>
                   <div style={{ fontSize: '12px', color: 'var(--color-text-light-muted)' }}>
-                    {c.formato === 'individual' ? 'Individual' : 'Em grupo'} · cancelada por chuva
+                    {c.formato === 'individual' ? 'Individual' : 'Em grupo'} · {c.origem === 'falta_justificada' ? 'falta justificada' : 'cancelada por chuva'}
                     {/* só entradas de "reposição que choveu" (têm data_aula); qualquer outra anotação no
                         histórico é ignorada aqui, senão derruba a página inteira (caso Juracy, 04/11). */}
                     {(() => {
@@ -363,7 +365,7 @@ function EtapaPainel({ painel, form, onEscolher, onCancelar }) {
       {saldo.total === 0 && competitivo.length === 0 && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
           <Nota icone={<AlertCircle size={16} />}>
-            Pelo link, a reposição vale para as aulas canceladas por chuva nos últimos {PRAZO_DIAS} dias, conforme a regra do clube (excepcionalmente, as de setembro e outubro valem até 30/11).
+            Pelo link, a reposição vale para as aulas canceladas por chuva nos últimos {PRAZO_DIAS} dias e para as faltas justificadas (por exemplo, com atestado médico), dentro do prazo de cada uma.
             {outros > 0 ? ' Encontramos outras situações no seu cadastro que a nossa equipe precisa avaliar com você.' : ''}
             {' '}Se você ficou com alguma aula sem repor ou acha que algo precisa de ajuste, fale com a gente.
             Vamos olhar o seu caso com carinho e fazemos questão de ajudar.
@@ -416,8 +418,7 @@ function EtapaPainel({ painel, form, onEscolher, onCancelar }) {
         <Bloco titulo="Como funciona" icone={<CalendarClock size={18} />}>
           <Cartao>
             <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '13.5px', lineHeight: 1.75, color: 'var(--color-text-light-secondary)' }}>
-              <li>Cada reposição vale por <strong>{PRAZO_DIAS} dias</strong> a partir da aula cancelada. Depois desse prazo, ela expira.</li>
-              <li><strong>Exceção de novembro:</strong> as aulas de setembro e outubro canceladas por chuva podem ser repostas <strong>até 30/11</strong>.</li>
+              <li>Aula cancelada por chuva vale por <strong>{PRAZO_DIAS} dias</strong>. Falta justificada (por exemplo, atestado médico) também dá direito à reposição. O prazo de cada uma aparece ao lado da aula; depois dele, ela expira.</li>
               <li>Mostramos sempre os <strong>próximos 7 dias</strong> da grade. A cada dia que passa, um novo dia é liberado.</li>
               <li>Adultos podem agendar no <strong>seu nível ou em 1 nível abaixo</strong>. Kids agendam <strong>somente na turma da mesma faixa</strong> (por exemplo, Kids 7 a 10 só em Kids 7 a 10), com até 6 alunos. Turmas Kids e adulto não se misturam.</li>
               <li>O agendamento fecha <strong>2 horas antes</strong> do início da aula.</li>

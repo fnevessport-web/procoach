@@ -236,7 +236,7 @@ export function AlunoCard({ alunoId, onAbrirAluno }) {
               }}>
                 -
               </div>
-              <div style={{ fontSize: '8px', color: 'var(--color-text-light-secondary)', marginTop: '3px' }}>Categoria</div>
+              <div style={{ fontSize: '8px', color: 'var(--ficha-cabecalho-texto-sec, var(--color-text-light-secondary))', marginTop: '3px' }}>Categoria</div>
             </div>
             <div style={{ textAlign: 'center' }}>
               <div style={{
@@ -245,14 +245,14 @@ export function AlunoCard({ alunoId, onAbrirAluno }) {
               }}>
                 -
               </div>
-              <div style={{ fontSize: '8px', color: 'var(--color-text-light-secondary)', marginTop: '3px' }}>Geral</div>
+              <div style={{ fontSize: '8px', color: 'var(--ficha-cabecalho-texto-sec, var(--color-text-light-secondary))', marginTop: '3px' }}>Geral</div>
             </div>
           </div>
         </div>
 
         {/* Coluna direita: nome, conquistas e metas */}
         <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={{ fontSize: '18px', fontWeight: '800', color: 'var(--color-text-light-primary)', lineHeight: 1.25 }}>
+          <div style={{ fontSize: '18px', fontWeight: '800', color: 'var(--ficha-cabecalho-texto, var(--color-text-light-primary))', lineHeight: 1.25 }}>
             {aluno.nome}
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '5px', marginTop: '4px' }}>
