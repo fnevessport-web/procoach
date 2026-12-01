@@ -642,3 +642,15 @@ body.landing #chrome { transition: opacity 1s .2s; }
 .s-intro.fade .intro-meta { opacity: 0; transition: opacity .8s; }
 .s-intro.solo { background: radial-gradient(80% 70% at 50% 45%, #0b3a5e, #03101c 70%); }
 .ord { font-family: var(--sans); font-weight: 800; font-size: .5em; vertical-align: .75em; margin-left: .04em; }
+
+/* ======================= modo leve (celular e tablet) ======================= */
+.brand > span { display: block; }
+html.lite .grain { display: none; }
+html.lite *, html.lite *::before, html.lite *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html.lite #bg .bgl::after, html.lite .duo::after, html.lite .cut .p::after, html.lite .capa-photo::before { display: none; }
+html.lite #bg .bgl img, html.lite .cut .p img, html.lite .duo img, html.lite .capa-photo img, html.lite .mini img {
+  filter: grayscale(1) sepia(.55) hue-rotate(175deg) saturate(2.4) brightness(.74) contrast(1.12); }
+html.lite #bg .bgl.on img { animation: none; transform: scale(1.04); }
+html.lite .cut .p img, html.lite .cut.on .p img { transform: none; transition: none; }
+html.lite .pills, html.lite .nav-arrows button { background: rgba(3, 16, 28, .82); }
+html.lite .stat, html.lite .spec div, html.lite .rel, html.lite .inv, html.lite .dif, html.lite .pres-card, html.lite .prof, html.lite .ig-chart { background-color: rgba(3, 16, 28, .82); }

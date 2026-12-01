@@ -12,6 +12,7 @@
   const BASE = '/beacharena/';
   const IMG = n => `${BASE}img/${n}.webp`;
   const STATIC = /[?&]static/.test(location.search);
+  const LITE = document.documentElement.classList.contains('lite');
   if (STATIC) document.documentElement.classList.add('static');
   const wait = ms => new Promise(r => setTimeout(r, ms));
   const fmt = (n, dec = 0) => n.toLocaleString('pt-BR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
@@ -28,7 +29,9 @@
     SC = Math.min(vw / 1920, vh / 1080);
     stage.style.width = vw / SC + 'px';
     stage.style.height = vh / SC + 'px';
-    stage.style.transform = `scale(${SC})`;
+    // no celular usa zoom (desenha já no tamanho da tela); transform num palco grande estoura a memória do Safari
+    if (LITE) { stage.style.zoom = SC; stage.style.transform = 'none'; }
+    else stage.style.transform = `scale(${SC})`;
   }
   addEventListener('resize', fit);
   addEventListener('orientationchange', () => setTimeout(fit, 300));
@@ -157,6 +160,10 @@
       void d.offsetWidth;
     }
     Object.entries(bgLayers).forEach(([k, l]) => l.classList.toggle('on', k === key));
+    // tira da página as fotos de fundo que já saíram (economia de memória)
+    setTimeout(() => Object.entries(bgLayers).forEach(([k, l]) => {
+      if (k !== bgCur) { l.remove(); delete bgLayers[k]; }
+    }), 1700);
   }
 
   /* ======================================================================
@@ -430,17 +437,18 @@
     const alive = () => run === introRun && slides[cur] === s;
     introPhase = 'playing';
     s.className = 'slide s-intro on meta';
-    cuts.innerHTML = CUTS.map(c => `<div class="cut ${c.t === 'paper' ? 'paper' : c.t === 'navy' ? 'navy' : ''}">${cutHTML(c)}</div>`).join('');
+    const CU = LITE ? CUTS.slice(0, 9) : CUTS;
+    cuts.innerHTML = CU.map(c => `<div class="cut ${c.t === 'paper' ? 'paper' : c.t === 'navy' ? 'navy' : ''}">${cutHTML(c)}</div>`).join('');
     const els = $$('.cut', cuts);
     await wait(250); if (!alive()) return;
     s.classList.add('logo');
     await wait(600);
-    for (let k = 0; k < CUTS.length; k++) {
+    for (let k = 0; k < CU.length; k++) {
       if (!alive()) return;
       els.forEach((e, j) => e.classList.toggle('on', j === k));
       s.classList.toggle('ink', CUTS[k].t === 'paper');
       s.classList.toggle('grid', !!CUTS[k].grid || CUTS[k].t === 'collage');
-      await wait(k < 3 ? 520 : k > CUTS.length - 4 ? 420 : 300);
+      await wait(k < 3 ? 520 : k > CU.length - 4 ? 420 : 300);
     }
     if (!alive()) return;
     landing(run);
@@ -459,10 +467,12 @@
     fly.classList.add('on'); fly.style.transform = 'scale(1)';
     await wait(1000); if (run !== introRun) return;
     // destino: o coqueiro do logo do cabeçalho (medido na tela e convertido para o palco)
-    const sr = stage.getBoundingClientRect();
-    const tg = $('.brand .sym') || $('.brand svg');
-    const r = tg.getBoundingClientRect();
-    const th = r.height / SC, tx = (r.left - sr.left) / SC + (r.width / SC) / 2, ty = (r.top - sr.top) / SC;
+    // posição em coordenadas do palco (independe de escala/zoom): offsets do logo + caixa do coqueiro no SVG
+    const span = $('.brand > span'), svg = $('svg', span), g = $('.sym', svg) || svg;
+    let ox = 0, oy = 0;
+    for (let el = span; el && el !== stage; el = el.offsetParent) { ox += el.offsetLeft; oy += el.offsetTop; }
+    const vb = svg.viewBox.baseVal, u = span.offsetWidth / vb.width, bb = g.getBBox();
+    const th = bb.height * u, tx = ox + (bb.x - vb.x + bb.width / 2) * u, ty = oy + (bb.y - vb.y) * u;
     const k = th / h, x0 = (W - w) / 2, y0 = (H - h) / 2;
     fly.style.transform = `translate(${tx - (w * k) / 2 - x0}px, ${ty - y0}px) scale(${k})`;
     s.classList.add('fade');
@@ -659,12 +669,13 @@
      ====================================================================== */
   async function start() {
     buildTimeline(); buildUnidades(); buildAges(); buildSistema();
+    if (LITE) $$('video').forEach(v => { v.preload = 'none'; });
     sandTexture(); buildLines();
     bind();
     const bar = $('#loadBar');
     await loadLogos().catch(() => {});
     await Promise.race([
-      Promise.all([preload(PRE.map(IMG), p => { bar.style.width = (p * 100) + '%'; }), document.fonts ? document.fonts.ready : 0]),
+      Promise.all([preload((LITE ? PRE.slice(0, 8) : PRE).map(IMG), p => { bar.style.width = (p * 100) + '%'; }), document.fonts ? document.fonts.ready : 0]),
       wait(9000),
     ]);
     $('#loader').classList.add('done');
