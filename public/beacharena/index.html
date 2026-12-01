@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Beach Arena · Apresentação Institucional</title>
+  <meta name="description" content="Beach Arena: pioneira em esportes de areia em São Paulo desde 2014. Beach Tennis, Futevôlei e Vôlei de Praia. Apresentação institucional.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#04121f">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Beach Arena">
+  <meta property="og:title" content="Beach Arena · Apresentação Institucional">
+  <meta property="og:description" content="Seja por esporte, competição ou diversão. Beach Tennis, Futevôlei e Vôlei de Praia desde 2014.">
+  <meta property="og:image" content="/beacharena/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/beacharena/logo/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/beacharena/css/style.css?v=20261201b">
+</head>
+<body class="intro">
+
+<div id="stage">
+
+  <!-- ======================= FUNDO (fotos em P&B com gradiente azul) ======================= -->
+  <div id="bg" aria-hidden="true"></div>
+
+  <!-- ======================= QUADRA 3D (cena persistente) ======================= -->
+  <div id="court-wrap" aria-hidden="true">
+    <div id="court">
+      <canvas id="sand" width="1000" height="1600"></canvas>
+      <svg id="lines" viewBox="0 0 20 32" preserveAspectRatio="none"></svg>
+      <div class="net" id="net"><i class="post l"></i><i class="post r"></i><span class="mesh"></span><span class="tape"></span><b class="net-h" id="netH">1,80 m</b></div>
+      <div class="person" id="person"><svg viewBox="0 0 40 180" preserveAspectRatio="none"><path d="M20 2a11 11 0 1 1 0 22a11 11 0 1 1 0-22zM9 30h22c4 0 7 3 7 7v48c0 3-2 5-5 5h-2v86c0 2-2 4-4 4h-4c-2 0-3-2-3-4V112h-0v64c0 2-1 4-3 4h-4c-2 0-4-2-4-4V90H7c-3 0-5-2-5-5V37c0-4 3-7 7-7z"/></svg><b>atleta 1,80 m</b></div>
+    </div>
+  </div>
+
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ======================= CORTINA DE TRANSIÇÃO ======================= -->
+  <div id="curtain" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i></div>
+
+  <!-- ======================= CHROME ======================= -->
+  <header id="chrome">
+    <button class="brand" data-go="capa" aria-label="Início"><span data-logo="horizontal"></span></button>
+    <nav class="pills" id="pills"></nav>
+    <div class="chrome-meta">
+      <span class="count"><b id="cNow">01</b> / <span id="cTot">15</span></span>
+      <button class="icon-btn" id="fsBtn" title="Tela cheia (F)" aria-label="Tela cheia"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    </div>
+  </header>
+  <div id="progress"><i></i></div>
+  <div class="nav-arrows">
+    <button id="prevBtn" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button id="nextBtn" aria-label="Avançar"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+
+  <!-- ======================= TELAS ======================= -->
+  <main id="slides">
+
+    <!-- 00 · ENTRADA + ABERTURA (logo fixo, fotos cortando por trás) -->
+    <section class="slide s-intro" data-id="intro" data-ch="inicio">
+      <div class="intro-cuts" id="cuts"></div>
+      <div class="intro-grid" aria-hidden="true"><i class="h1"></i><i class="h2"></i><i class="v1"></i><i class="v2"></i></div>
+      <div class="intro-meta tl mono">BEACH SPORTS<br>SÃO PAULO · BR<br>EST. 2014</div>
+      <div class="intro-meta tr mono">BEACH TENNIS<br>FUTEVÔLEI<br>VÔLEI DE PRAIA</div>
+      <div class="intro-meta bl mono">APRESENTAÇÃO<br>INSTITUCIONAL<br>12 / 2026</div>
+      <div class="intro-meta br mono">23°33′S<br>46°38′W<br>@BEACHARENASP</div>
+      <div class="intro-logo" data-logo="horizontal"></div>
+      <div class="intro-symbol" id="introSymbol" data-logo="simbolo"></div>
+      <div class="intro-end">
+        <button class="btn neon" id="enterBtn">Entrar <i class="arr"></i></button>
+      </div>
+    </section>
+
+    <!-- 01 · CAPA -->
+    <section class="slide s-capa" data-id="capa" data-ch="inicio">
+      <div class="capa-panel" data-a="panel">
+        <div class="capa-photo"><img src="/beacharena/img/salto.webp" alt=""></div>
+        <div class="capa-text">
+          <p class="tag" data-a><i class="check"></i> PIONEIRA EM SÃO PAULO DESDE 2014</p>
+          <h1 class="display capa-h" data-a="mask"><span>Seja por</span><span>esporte,</span><span>competição</span><span>ou <em>diversão!</em></span></h1>
+          <p class="lead" data-a>Beach Tennis, Futevôlei e Vôlei de Praia com metodologia própria, professores de alto nível e a experiência de quem transforma areia em estilo de vida.</p>
+          <div class="btn-row" data-a>
+            <button class="btn dark" data-next>Começar <i class="arr"></i></button>
+          </div>
+        </div>
+        <div class="spin" data-a>
+          <svg viewBox="0 0 200 200"><defs><path id="circ" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0"/></defs><text><textPath href="#circ">BEACH ARENA · DESDE 2014 · BEACH ARENA · DESDE 2014 ·</textPath></text></svg>
+          <i class="arrow-ne"></i>
+        </div>
+        <div class="mini-cards">
+          <article class="mini" data-a><img src="/beacharena/img/futevolei3.webp" alt=""><div><b>3 modalidades</b><ul class="mini-mods"><li>Beach Tennis</li><li>Futevôlei</li><li>Vôlei de Praia</li></ul></div></article>
+          <article class="mini" data-a><img src="/beacharena/img/celebracao.webp" alt=""><div><b>+10 mil pessoas</b><span>impactadas por mês</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · QUEM SOMOS -->
+    <section class="slide s-quem" data-id="quem" data-ch="quem">
+      <div class="quem-text">
+        <p class="eyebrow" data-a>01 · Quem somos</p>
+        <h2 class="display h-xl" data-a="mask"><span>Esporte que</span><span><em class="neon-t">transforma.</em></span></h2>
+        <p class="lead" data-a>A <b>Beach Arena</b> está no mercado desde <b>2014</b> acreditando na <b>transformação das pessoas por meio do esporte</b>. Atendemos quem faz, ou quer fazer, do esporte de praia um <b class="orange-t">estilo de vida</b>.</p>
+        <p class="body" data-a>Trabalhamos com profissionais qualificados e envolvidos em grandes competições. Somos um centro de referência para atletas, equipes e entusiastas que buscam uma experiência única na areia.</p>
+      </div>
+      <div class="quem-photos">
+        <figure class="ph duo tall" data-a="rise"><img src="/beacharena/img/dupla.webp" alt=""></figure>
+        <figure class="ph duo" data-a="rise"><img src="/beacharena/img/comemoracao.webp" alt=""></figure>
+        <figure class="ph duo" data-a="rise"><img src="/beacharena/img/futevolei1.webp" alt=""></figure>
+      </div>
+    </section>
+
+    <!-- 03 · ESTRUTURA -->
+    <section class="slide s-estrutura" data-id="estrutura" data-ch="quem">
+      <div class="est-photos">
+        <figure class="ph wash" data-a="rise"><img src="/beacharena/img/terraco.webp" alt=""></figure>
+        <figure class="ph wash" data-a="rise"><img src="/beacharena/img/realparque.webp" alt=""></figure>
+        <figure class="ph wash" data-a="rise"><img src="/beacharena/img/moema2.webp" alt=""></figure>
+      </div>
+      <div class="est-text">
+        <p class="eyebrow" data-a>02 · Estrutura</p>
+        <h2 class="display h-lg" data-a="mask"><span>Areia de</span><span>alta</span><span><em class="neon-t">qualidade.</em></span></h2>
+        <p class="lead" data-a>Estrutura completa, quadras de areia de alto padrão e uma ampla gama de opções esportivas: <b>vôlei de praia, futevôlei e beach tennis</b>.</p>
+        <p class="body" data-a>Localizados em pontos estratégicos, com um público refinado que busca qualidade e excelência nas aulas.</p>
+        <ul class="chips" data-a><li>Quadras de areia</li><li>Lounge e convivência</li><li>Eventos</li><li>Aulas e locação</li></ul>
+      </div>
+    </section>
+
+    <!-- 04 · NOSSA CASA, SUA PRAIA -->
+    <section class="slide s-nossa" data-id="nossa" data-ch="quem">
+      <div class="nossa">
+        <div class="nossa-row" data-a="mask"><span class="display">NOSSA</span>
+          <svg class="ico-casa" viewBox="0 0 220 150"><path d="M10 145h70V95h40v50h90M30 145V70l75-60 75 60v75M160 30V12h22v36"/></svg>
+          <em class="serif">casa,</em></div>
+        <div class="nossa-row r2" data-a="mask"><span class="display">SUA</span>
+          <svg class="ico-onda" viewBox="0 0 260 120"><path d="M5 30c25-22 50-22 75 0s50 22 75 0 50-22 75 0 20 10 25 6M5 65c25-22 50-22 75 0s50 22 75 0 50-22 75 0 20 10 25 6M5 100c25-22 50-22 75 0s50 22 75 0 50-22 75 0 20 10 25 6"/></svg>
+          <em class="serif">praia.</em></div>
+        <p class="mono nossa-sub" data-a>SÃO PAULO · BRASIL</p>
+      </div>
+    </section>
+
+    <!-- 05 · A QUADRA (cena 3D com etapas) -->
+    <section class="slide s-quadra" data-id="quadra" data-ch="quadra" data-steps="5">
+      <div class="q-panel">
+        <p class="eyebrow" data-a>03 · A quadra de areia</p>
+        <div class="q-step" data-step="0" data-until="0" data-a>
+          <h2 class="display h-lg"><span class="line">Uma areia.</span><span class="line"><em class="neon-t">Três esportes.</em></span></h2>
+          <p class="lead">Cada modalidade usa a quadra de um jeito: tamanho, altura da rede e dinâmica de jogo. Veja as proporções reais, em escala.</p>
+          <p class="hint mono">→ AVANCE PARA CADA MODALIDADE</p>
+        </div>
+        <div class="q-step" data-step="1" data-until="1" data-a>
+          <p class="q-num mono">01 / 03</p>
+          <h2 class="display h-lg"><span class="line" style="color:var(--neon)">Beach</span><span class="line">Tennis</span></h2>
+          <dl class="spec">
+            <div><dt>Quadra</dt><dd>16 × 8 m</dd></div>
+            <div><dt>Área de jogo</dt><dd>128 m²</dd></div>
+            <div><dt>Altura da rede</dt><dd>1,80 m</dd></div>
+            <div><dt>Formato</dt><dd>duplas, raquete</dd></div>
+          </dl>
+          <p class="body">Aulas em grupos de até 4 alunos, do iniciante ao competitivo.</p>
+        </div>
+        <div class="q-step" data-step="2" data-until="2" data-a>
+          <p class="q-num mono">02 / 03</p>
+          <h2 class="display h-lg"><span class="line" style="color:var(--orange)">Vôlei</span><span class="line">de Praia</span></h2>
+          <dl class="spec">
+            <div><dt>Quadra</dt><dd>16 × 8 m</dd></div>
+            <div><dt>Área de jogo</dt><dd>128 m²</dd></div>
+            <div><dt>Altura da rede</dt><dd>2,43 m <small>masc.</small> · 2,24 m <small>fem.</small></dd></div>
+            <div><dt>Formato</dt><dd>duplas</dd></div>
+          </dl>
+          <p class="body">Mesma medida do beach tennis, com a rede bem mais alta. A quadra muda de esporte só trocando a rede.</p>
+        </div>
+        <div class="q-step" data-step="3" data-until="3" data-a>
+          <p class="q-num mono">03 / 03</p>
+          <h2 class="display h-lg"><span class="line" style="color:var(--sky)">Futevôlei</span></h2>
+          <dl class="spec">
+            <div><dt>Quadra</dt><dd>18 × 9 m</dd></div>
+            <div><dt>Área de jogo</dt><dd>162 m²</dd></div>
+            <div><dt>Altura da rede</dt><dd>2,20 m</dd></div>
+            <div><dt>Formato</dt><dd>duplas, sem as mãos</dd></div>
+          </dl>
+          <p class="body">A maior das três: 2 m a mais no comprimento e 1 m na largura. Pede uma quadra com folga de areia.</p>
+        </div>
+        <div class="q-step" data-step="4" data-a>
+          <p class="q-num mono">EM ESCALA</p>
+          <h2 class="display h-md"><span class="line">Uma quadra de</span><span class="line"><em class="neon-t">18 × 9 <span style="text-transform:none;display:inline">m</span></em></span><span class="line">recebe as três.</span></h2>
+          <ul class="legend">
+            <li><i style="background:var(--neon)"></i>Beach Tennis · 16 × 8 m · rede 1,80 m</li>
+            <li><i style="background:var(--orange)"></i>Vôlei de Praia · 16 × 8 m · rede 2,43 m</li>
+            <li><i style="background:var(--sky)"></i>Futevôlei · 18 × 9 m · rede 2,20 m</li>
+          </ul>
+          <p class="body">Com zona livre de 3 m em volta, a área recomendada é de cerca de <b>24 × 15 m</b> por quadra.</p>
+        </div>
+      </div>
+      <div class="q-dots" data-a><i data-dot="0"></i><i data-dot="1"></i><i data-dot="2"></i><i data-dot="3"></i><i data-dot="4"></i></div>
+    </section>
+
+    <!-- 06 · HISTÓRIA -->
+    <section class="slide s-historia" data-id="historia" data-ch="historia">
+      <header class="head">
+        <p class="eyebrow" data-a>04 · Nossa história</p>
+        <h2 class="display h-lg" data-a="mask"><span><em class="neon-t">12 anos</em> de areia.</span></h2>
+      </header>
+      <div class="timeline">
+        <div class="tl-line"><i></i></div>
+        <div class="tl-items" id="tlItems"></div>
+      </div>
+    </section>
+
+    <!-- 07 · PRESENÇA -->
+    <section class="slide s-presenca" data-id="presenca" data-ch="historia">
+      <div class="pres-left">
+        <p class="eyebrow" data-a>05 · Presença</p>
+        <h2 class="display h-lg" data-a="mask"><span>Pioneira</span><span>em São Paulo</span><span><em class="neon-t">desde 2014.</em></span></h2>
+        <div class="mods" data-a>
+          <span><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><path d="M9 14c9 4 12 14 7 26M39 14c-9 4-12 14-7 26"/></svg>Beach Tennis</span>
+          <span><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><path d="M24 14l8 6-3 9h-10l-3-9z M24 6v8M38 18l-6 2M33 39l-4-10M15 39l4-10M10 18l6 2"/></svg>Futevôlei</span>
+          <span><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><path d="M24 6c-4 10-4 20 4 30M8 20c10 0 20 4 26 14M40 16c-10 2-18 8-22 22"/></svg>Vôlei de Praia</span>
+        </div>
+      </div>
+      <div class="pres-right">
+        <article class="pres-card" data-a="rise">
+          <p class="mono k">UNIDADES PRÓPRIAS</p>
+          <p class="big"><b data-count="23">23</b><span>quadras de<br>beach sports</span></p>
+          <ul><li>Real Parque</li><li>Alphaville</li><li>Moema</li><li>Cidade Jardim</li><li>Riviera de São Lourenço</li></ul>
+        </article>
+        <article class="pres-card alt" data-a="rise">
+          <p class="mono k">CLUBES PARCEIROS</p>
+          <p class="big"><b data-count="12">12</b><span>quadras de<br>beach sports</span></p>
+          <div class="club-logos">
+            <img src="/beacharena/logo/beyond.webp" alt="Beyond The Club">
+            <img src="/beacharena/logo/circulo.webp" alt="Círculo Militar de São Paulo">
+            <img src="/beacharena/logo/jockey.webp" alt="Jockey Club de São Paulo">
+          </div>
+          <p class="mono small">+ CONDOMÍNIOS</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 08 · UNIDADES (etapas: uma por unidade) -->
+    <section class="slide s-unidades" data-id="unidades" data-ch="unidades" data-steps="6">
+      <div class="un-tabs" id="unTabs" data-a></div>
+      <div class="un-stage" id="unStage"></div>
+    </section>
+
+    <!-- 09 · DIGITAL (Instagram) -->
+    <section class="slide s-insta" data-id="digital" data-ch="digital">
+      <div class="ig-main">
+        <p class="eyebrow" data-a>06 · Digital</p>
+        <h2 class="display ig-h" data-a="mask"><span>@beacharenasp</span></h2>
+        <p class="lead" data-a>Uma comunidade ativa, que acompanha a marca todos os dias.</p>
+        <div class="ig-stats">
+          <div data-a="rise"><b data-count="12.6" data-dec="1">12,6</b><span>mil seguidores</span></div>
+          <div data-a="rise"><b>+<i data-count="15">15</i></b><span>mil contas alcançadas</span></div>
+          <div data-a="rise"><b>+<i data-count="1000">1000</i></b><span>contas com engajamento</span></div>
+        </div>
+        <div class="ig-split" data-a>
+          <p class="mono k">PÚBLICO</p>
+          <div class="bar2"><i style="--p:53.3%"></i></div>
+          <p><span><b>53,3%</b> mulheres</span><span><b>46,6%</b> homens</span></p>
+        </div>
+      </div>
+      <div class="ig-chart" data-a="rise">
+        <p class="mono k">FAIXA ETÁRIA DO PÚBLICO</p>
+        <p class="ig-peak"><b>35 a 44 anos</b> é o maior público, seguido de 25 a 34 e 45 a 54.</p>
+        <div class="ages" id="ages"></div>
+        <p class="mono k cities-k">PRINCIPAIS CIDADES</p>
+        <ul class="cities"><li>São Paulo</li><li>Barueri</li><li>Santana de Parnaíba</li><li>Osasco</li><li>Rio de Janeiro</li></ul>
+      </div>
+    </section>
+
+    <!-- 10 · SISTEMA DE GESTÃO (etapas: agenda, avaliação, ranking) -->
+    <section class="slide s-sistema" data-id="sistema" data-ch="digital" data-steps="3">
+      <div class="sis-text">
+        <p class="eyebrow" data-a>07 · Gestão</p>
+        <h2 class="display h-md" data-a="mask"><span>Sistema</span><span>próprio de</span><span><em class="neon-t">gestão.</em></span></h2>
+        <p class="lead" data-a>Tudo o que acontece na areia, organizado em um só lugar.</p>
+        <ol class="sis-list" data-a>
+          <li data-s="0"><b>Agenda e grade de horários</b><span>Turmas, professores e quadras de cada dia</span></li>
+          <li data-s="1"><b>Avaliação técnica</b><span>Evolução de cada aluno, fundamento por fundamento</span></li>
+          <li data-s="2"><b>Ranking e gamificação</b><span>Pontuação, conquistas e engajamento</span></li>
+          <li class="fixed"><b>Presença e reposições online</b><span>O aluno agenda a reposição pelo celular</span></li>
+        </ol>
+      </div>
+      <div class="device" data-a="rise">
+        <div class="dev-bar"><i></i><i></i><i></i><span class="mono" id="devUrl">agenda</span></div>
+        <div class="dev-body">
+          <!-- AGENDA -->
+          <div class="scr" data-scr="0">
+            <div class="scr-head"><div><p class="mono k">AGENDA DA SEMANA</p><h4>01 a 06 de dezembro</h4></div>
+              <div class="seg"><span class="on">Todas</span><span>Beach Tennis</span><span>Futevôlei</span><span>Vôlei</span></div></div>
+            <div class="agenda" id="agenda"></div>
+          </div>
+          <!-- AVALIAÇÃO -->
+          <div class="scr" data-scr="1">
+            <div class="aval">
+              <div class="aval-card">
+                <div class="av-ph">MA</div>
+                <h4>Marina Alves</h4><p>Beach Tennis · Intermediário</p>
+                <div class="av-kpis"><div><b>842</b><span>pontos</span></div><div><b>96%</b><span>presença</span></div><div><b class="up">+18%</b><span>evolução</span></div></div>
+                <div class="av-badges"><span>Assídua</span><span>Subiu de nível</span><span>Torneio interno</span></div>
+              </div>
+              <div class="aval-radar"><svg viewBox="-160 -160 320 320" id="radar"></svg></div>
+              <div class="aval-bars" id="avalBars"></div>
+            </div>
+          </div>
+          <!-- RANKING -->
+          <div class="scr" data-scr="2">
+            <div class="scr-head"><div><p class="mono k">RANKING · BEACH TENNIS</p><h4>Temporada 2026</h4></div>
+              <div class="seg"><span class="on">Geral</span><span>Feminino</span><span>Masculino</span></div></div>
+            <div class="rank" id="rank"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 · TORNEIOS -->
+    <section class="slide s-torneios" data-id="torneios" data-ch="digital">
+      <div class="tor-text">
+        <p class="eyebrow" data-a>08 · Torneios e eventos</p>
+        <h2 class="display h-md" data-a="mask"><span>Torneio com</span><span>cara de</span><span><em class="neon-t">evento.</em></span></h2>
+        <p class="lead" data-a>Do check-in ao pódio, tudo em tempo real: no telão do clube e no celular de cada atleta.</p>
+        <ul class="tor-steps" data-a>
+          <li><i>01</i>Check-in por QR code na chegada</li>
+          <li><i>02</i>Sorteio das duplas ao vivo</li>
+          <li><i>03</i>Chave e placar em tempo real</li>
+          <li><i>04</i>Vitória e pódio automáticos no telão</li>
+        </ul>
+      </div>
+      <div class="tor-media">
+        <figure class="tv" data-a="rise"><video src="/beacharena/video/tv-vitoria.mp4" poster="/beacharena/video/tv-vitoria.jpg" muted loop playsinline preload="auto"></video><figcaption class="mono">TELÃO DO CLUBE</figcaption></figure>
+        <figure class="phone" data-a="rise"><video src="/beacharena/video/cel-entrada.mp4" poster="/beacharena/video/cel-entrada.jpg" muted loop playsinline preload="auto"></video><figcaption class="mono">CELULAR DO ATLETA</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- 12 · DIFERENCIAIS -->
+    <section class="slide s-dif" data-id="diferenciais" data-ch="proposta">
+      <header class="head">
+        <p class="eyebrow" data-a>09 · Nossos diferenciais</p>
+        <h2 class="display h-lg" data-a="mask"><span>Solução <em class="neon-t">completa.</em></span></h2>
+      </header>
+      <div class="dif-grid">
+        <article class="dif" data-a="rise"><span class="n mono">01</span><h3>Grade exclusiva</h3><ul><li>Adaptação aos horários do clube</li><li>Adequação ao espaço físico</li><li>Público e faixa etária</li></ul></article>
+        <article class="dif" data-a="rise"><span class="n mono">02</span><h3>Detalhes da solução</h3><ul><li>Profissionais uniformizados</li><li>Metodologia Beach Arena</li><li>Comodidade e segurança</li></ul></article>
+        <article class="dif hl" data-a="rise"><span class="n mono">03</span><h3>Operação completa</h3><ul><li>Inscrições online</li><li>Coordenação das modalidades</li><li>Controle de presença</li><li>Equipe de cobrança</li><li>Time de atendimento</li></ul></article>
+        <article class="dif" data-a="rise"><span class="n mono">04</span><h3>Estrutura</h3><ul><li>Sistema de gestão completo</li><li>Sede administrativa própria</li><li>Capacitação da equipe</li></ul></article>
+        <article class="dif" data-a="rise"><span class="n mono">05</span><h3>Relacionamento</h3><ul><li>Atendimento personalizado</li><li>Canal aberto com os diretores da empresa</li></ul></article>
+        <article class="dif" data-a="rise"><span class="n mono">06</span><h3>Estímulo</h3><ul><li>Eventos e torneios para associados</li><li>Aulas para todas as idades</li><li>Empresa líder no mercado</li></ul></article>
+      </div>
+    </section>
+
+    <!-- 13 · PROPOSTA -->
+    <section class="slide s-prop" data-id="proposta" data-ch="proposta">
+      <header class="head">
+        <p class="eyebrow" data-a>10 · Proposta comercial</p>
+        <h2 class="display h-lg" data-a="mask"><span>Aulas na areia <em class="neon-t">do clube.</em></span></h2>
+      </header>
+      <div class="prop-grid">
+        <article class="prop" data-a="rise" style="--c:var(--neon)"><p class="mono k">BEACH TENNIS</p><p class="q"><b>3</b> quadras</p><p class="d">Segunda a sábado</p></article>
+        <article class="prop" data-a="rise" style="--c:var(--sky)"><p class="mono k">FUTEVÔLEI</p><p class="q"><b>1</b> quadra</p><p class="d">Seg, qua e sex</p></article>
+        <article class="prop" data-a="rise" style="--c:var(--orange)"><p class="mono k">VÔLEI DE PRAIA</p><p class="q"><b>1</b> quadra</p><p class="d">Ter e qui</p></article>
+      </div>
+      <div class="prop-bottom">
+        <ul class="checks" data-a>
+          <li>Grade de horários a definir com o clube</li>
+          <li>Aulas em grupo de até 4 alunos</li>
+          <li>Crianças e adultos</li>
+          <li>Níveis iniciante, intermediário e avançado</li>
+          <li>Metodologia Beach Arena</li>
+          <li>Coordenador e assistente de quadra incluídos</li>
+        </ul>
+        <div class="prices">
+          <div class="price" data-a="rise"><span class="x">1×</span><p>por semana</p><b>R$ 399<small>,00</small></b><span class="mono">PLANO MENSAL</span></div>
+          <div class="price" data-a="rise"><span class="x">2×</span><p>por semana</p><b>R$ 750<small>,00</small></b><span class="mono">PLANO MENSAL</span></div>
+          <div class="repasse" data-a="rise"><b>10%</b><span>de repasse<br>para o clube</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14 · INVESTIMENTO -->
+    <section class="slide s-inv" data-id="investimento" data-ch="proposta">
+      <header class="head">
+        <p class="eyebrow" data-a>11 · Investimento do clube</p>
+        <h2 class="display h-lg" data-a="mask"><span>Material <em class="neon-t">para as aulas.</em></span></h2>
+      </header>
+      <div class="inv-grid">
+        <article class="inv" data-a="rise" style="--c:var(--neon)"><h3>Beach Tennis</h3>
+          <dl><div><dt>8 raquetes adulto</dt><dd>R$ 4.800,00<small>anual</small></dd></div><div><dt>1 cesto de bolas por quadra</dt><dd>R$ 599,00<small>anual</small></dd></div><div><dt>Material de quadra</dt><dd>R$ 1.000,00<small>anual</small></dd></div><div><dt>Kit 60 bolas por quadra</dt><dd>R$ 600,00<small>mensal</small></dd></div></dl></article>
+        <article class="inv" data-a="rise" style="--c:var(--sky)"><h3>Futevôlei</h3>
+          <dl><div><dt>6 bolas</dt><dd>R$ 4.000,00<small>semestral</small></dd></div><div><dt>Material de quadra</dt><dd>R$ 500,00<small>anual</small></dd></div></dl></article>
+        <article class="inv" data-a="rise" style="--c:var(--orange)"><h3>Vôlei de Praia</h3>
+          <dl><div><dt>4 bolas</dt><dd>R$ 2.200,00<small>semestral</small></dd></div><div><dt>Material de quadra</dt><dd>R$ 500,00<small>anual</small></dd></div></dl></article>
+      </div>
+    </section>
+
+    <!-- 15 · ENCERRAMENTO -->
+    <section class="slide s-fim" data-id="fim" data-ch="proposta">
+      <div class="fim-symbol" data-logo="simbolo"></div>
+      <div class="fim-text">
+        <h2 class="display h-xxl" data-a="mask"><span>Sejam</span><span><em class="neon-t">bem-vindos!</em></span></h2>
+        <p class="lead" data-a>Venha para o nosso time.</p>
+        <div class="contacts" data-a>
+          <a href="https://wa.me/5511957011111" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>(11) 95701-1111</a>
+          <a href="mailto:george@rentapro.com.br"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>george@rentapro.com.br</a>
+          <a href="https://instagram.com/beacharenasp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></svg>@beacharenasp</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <div class="fly-symbol" id="flySymbol" data-logo="simbolo" aria-hidden="true"></div>
+</div>
+
+<div id="loader"><span data-logo="simbolo"></span><i><b id="loadBar"></b></i></div>
+<div id="rotate-hint"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M3 12a9 9 0 0 1 4-7M21 12a9 9 0 0 1-4 7"/></svg><p>Gire o celular para ver a apresentação.</p></div>
+
+<script src="/beacharena/js/app.js?v=20261201b"></script>
+</body>
+</html>
