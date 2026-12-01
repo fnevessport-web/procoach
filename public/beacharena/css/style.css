@@ -677,3 +677,7 @@ body.fs .fs-gate .in { display: inline; }
 
 .contacts .wa-card svg.hand { padding: 0; background: none; border-radius: 0; flex-shrink: 0; }
 .contacts .wa-card svg.wa { stroke: none; }
+
+.s-fim .contacts { gap: 12px; }
+.s-fim .contacts a:not(.wa-card) { font-size: 24px; padding: 10px 26px 10px 12px; }
+.s-fim .contacts a:not(.wa-card) svg { width: 40px; height: 40px; padding: 9px; }
