@@ -384,3 +384,5 @@ html.mob .s-num .vid, html.mob .s-ouv .vid { height: auto; }
 html.mob .stairs { margin-top: 26px; }
 html.mob .eq-ph { margin-bottom: 26px; }
 html.mob .rep.hl { margin-top: 6px; }
+
+.rep.hl .badge { background: var(--white); color: var(--red); }
