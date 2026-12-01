@@ -154,7 +154,9 @@
     if (key && !bgLayers[key]) {
       const d = document.createElement('div');
       d.className = 'bgl' + (mode ? ' ' + mode : '');
-      d.innerHTML = `<img src="${IMG(name)}" alt="">`;
+      // foto vertical: escolhe o trecho que aparece (ex.: placa La Plage na foto de Moema)
+      const POS = { moema: '50% 36%', moema2: '50% 40%', alphaville: '50% 45%' };
+      d.innerHTML = `<img src="${IMG(name)}" alt="" style="object-position:${POS[name] || '50% 50%'};transform-origin:${POS[name] ? '70% 40%' : '50% 50%'}">`;
       bg.appendChild(d);
       bgLayers[key] = d;
       void d.offsetWidth;
