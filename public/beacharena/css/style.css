@@ -681,3 +681,5 @@ body.fs .fs-gate .in { display: inline; }
 .s-fim .contacts { gap: 12px; }
 .s-fim .contacts a:not(.wa-card) { font-size: 24px; padding: 10px 26px 10px 12px; }
 .s-fim .contacts a:not(.wa-card) svg { width: 40px; height: 40px; padding: 9px; }
+
+.fim-symbol { right: 90px; top: 110px; width: 230px; }
