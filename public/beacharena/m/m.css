@@ -386,3 +386,15 @@ body.menu #menu a { transform: none; }
 .foot { margin-top: 30px; text-align: center; }
 
 @media (prefers-reduced-motion: reduce) { * { animation-duration: .01s !important; transition-duration: .01s !important; } }
+
+.contacts .wa-card { display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 10px; border-radius: 20px; background: rgba(37, 211, 102, .12); border: 1px solid rgba(37, 211, 102, .45); }
+.wa-card .wa { width: 42px; height: 42px; padding: 9px; border-radius: 50%; background: #25D166; fill: #fff; stroke: none; flex-shrink: 0; }
+.wa-card .who { display: flex; flex-direction: column; flex: 1; line-height: 1.2; }
+.wa-card .who b { font-size: 16px; font-weight: 800; }
+.wa-card .who em { font-style: normal; font-size: 13px; color: var(--muted); }
+.wa-card .cta { display: flex; align-items: center; gap: 5px; font-family: var(--mono); font-size: 9.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink); background: var(--neon); padding: 7px 9px; border-radius: 999px; white-space: nowrap; }
+.wa-card .hand { width: 16px; height: 16px; fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; animation: tap 1.4s ease-in-out infinite; }
+@keyframes tap { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px) rotate(-8deg); } }
+
+.contacts .wa-card svg.hand { padding: 0; background: none; border-radius: 0; flex-shrink: 0; }
+.contacts .wa-card svg.wa { stroke: none; }

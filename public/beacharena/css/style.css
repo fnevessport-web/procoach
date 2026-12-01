@@ -662,3 +662,18 @@ html.lite .stat, html.lite .spec div, html.lite .rel, html.lite .inv, html.lite 
 .fs-gate .in, body.fs .fs-gate .ex { display: none; }
 body.fs .fs-gate .in { display: inline; }
 .s-intro.end .intro-end > .fs-gate { transition-delay: .5s; }
+
+/* contatos: WhatsApp dos sócios */
+.fim-text { top: 200px; }
+.contacts .wa-card { display: flex; align-items: center; gap: 18px; width: 620px; padding: 14px 16px 14px 14px; border-radius: 24px; background: rgba(37, 211, 102, .1); border: 1px solid rgba(37, 211, 102, .45); transition: transform .3s var(--ease), background .3s; }
+.contacts .wa-card:hover { transform: translateY(-3px); background: rgba(37, 211, 102, .22); color: var(--off); }
+.wa-card .wa { width: 56px; height: 56px; padding: 12px; border-radius: 50%; background: #25D166; fill: #fff; stroke: none; flex-shrink: 0; }
+.wa-card .who { display: flex; flex-direction: column; line-height: 1.15; flex: 1; }
+.wa-card .who b { font-size: 26px; font-weight: 800; }
+.wa-card .who em { font-style: normal; font-size: 20px; color: var(--muted); margin-top: 4px; }
+.wa-card .cta { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); background: var(--neon); padding: 10px 14px; border-radius: 999px; }
+.wa-card .hand { width: 22px; height: 22px; fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; animation: tap 1.4s ease-in-out infinite; }
+@keyframes tap { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px) rotate(-8deg); } }
+
+.contacts .wa-card svg.hand { padding: 0; background: none; border-radius: 0; flex-shrink: 0; }
+.contacts .wa-card svg.wa { stroke: none; }
