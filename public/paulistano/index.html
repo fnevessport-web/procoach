@@ -25,7 +25,7 @@
       if ((phone || /[?&]mobile/.test(location.search)) && !/[?&]desktop/.test(location.search)) document.documentElement.classList.add('mob');
     })();
   </script>
-  <link rel="stylesheet" href="/paulistano/css/style.css?v=2">
+  <link rel="stylesheet" href="/paulistano/css/style.css?v=3">
 </head>
 <body data-bg="red">
 
@@ -43,6 +43,7 @@
   <header id="chrome">
     <div class="brands"><span class="ba" data-logo="ba-horizontal"></span><i></i><img src="/paulistano/logo/paulistano.webp" alt="Club Athletico Paulistano"></div>
     <div class="right"><span class="count"><b id="cNow">01</b> / <span id="cTot">14</span></span>
+      <button class="icon" data-sfx-toggle title="Som" aria-label="Ligar ou desligar o som"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M16 9l5 6M21 9l-5 6"/></svg></button>
       <button class="icon" id="fsBtn" aria-label="Tela cheia"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
   </header>
   <div id="progress"><i></i></div>
@@ -72,7 +73,7 @@
       <div class="capa-txt">
         <p class="kicker" data-a>2023 · 2024 · 2025 · 2026</p>
         <h2 class="serif h-xl" data-a="mask"><span>Três anos</span><span>jogando</span><span><em>juntos.</em></span></h2>
-        <p class="lead" data-a>De uma fila de espera com mais de 400 sócios a uma grade que não para de crescer. Esta é a história do beach tennis no Paulistano.</p>
+        <p class="lead" data-a>De uma fila de espera com mais de 400 sócios a uma grade que não para de crescer. Esta é a história da Beach Arena no Paulistano.</p>
         <p class="hint mono" data-a>USE AS SETAS PARA AVANÇAR →</p>
       </div>
       <figure class="capa-ph" data-a="photo"><img src="/paulistano/img/rede-paulistano.webp" alt=""></figure>
@@ -256,6 +257,7 @@
 </div>
 
 <div id="loader"><img src="/paulistano/logo/paulistano.webp" alt=""><i><b id="loadBar"></b></i></div>
-<script src="/paulistano/js/app.js?v=1"></script>
+<script src="/paulistano/js/sfx.js?v=1"></script>
+<script src="/paulistano/js/app.js?v=3"></script>
 </body>
 </html>

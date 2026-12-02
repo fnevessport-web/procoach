@@ -683,3 +683,9 @@ body.fs .fs-gate .in { display: inline; }
 .s-fim .contacts a:not(.wa-card) svg { width: 40px; height: 40px; padding: 9px; }
 
 .fim-symbol { right: 90px; top: 110px; width: 230px; }
+
+/* botão de som */
+[data-sfx-toggle] svg path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+[data-sfx-toggle] .x, [data-sfx-toggle].mute .w { display: none; }
+[data-sfx-toggle].mute .x { display: inline; }
+[data-sfx-toggle].mute { opacity: .55; }
