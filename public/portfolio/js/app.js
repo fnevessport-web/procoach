@@ -98,7 +98,7 @@
   function open(src, t) { $('img', viewer).src = src; $('p', viewer).textContent = t || ''; viewer.classList.add('on'); }
   document.addEventListener('click', e => {
     const d = e.target.closest('.doc'); if (d) return open(d.dataset.src, d.dataset.t);
-    const img = e.target.closest('.desk .p:not(.bg), .bm-pages img'); if (img) return open(img.src, img.alt);
+    const img = e.target.closest('.desk .p:not(.bg)'); if (img) return open(img.src, img.alt);
     if (e.target.closest('#viewer')) viewer.classList.remove('on');
   });
 })();
