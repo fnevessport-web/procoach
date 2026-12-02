@@ -207,14 +207,11 @@
       const y = ty - (ty - peak) * hop * (q < .6 ? 1 : 1);
       kf.push({ transform: `translate(${x - bs / 2}px, ${y - bs / 2}px) rotate(${dir * q * 540}deg)` });
     }
-    // quiques: a bola toca o chão em 60% e 100% do trajeto
-    setTimeout(() => SFX.ploc(1), 600 * .6); setTimeout(() => SFX.ploc(.55), 590);
     await ball.animate(kf, { duration: 600, easing: 'cubic-bezier(.3,.1,.3,1)', fill: 'forwards' }).finished;
     ball.animate([{ transform: kf[20].transform }, { transform: kf[20].transform + ' scale(.6)', opacity: 0 }], { duration: 300, fill: 'forwards' });
     wipe.style.transition = 'clip-path .55s cubic-bezier(.7,0,.2,1)';
     void wipe.offsetWidth;
     wipe.style.clipPath = `circle(${Math.hypot(W, H)}px at ${tx}px ${ty}px)`;
-    SFX.swish(.8);
     await wait(470);
   }
   async function go(i, st = 0, dir = 1) {
@@ -239,7 +236,7 @@
     if (!d.fullscreenElement) (e.requestFullscreen || e.webkitRequestFullscreen || (() => {})).call(e); else (d.exitFullscreen || d.webkitExitFullscreen).call(d);
   }
   function bind() {
-    $('#enterBtn').addEventListener('click', e => { e.stopPropagation(); SFX.unlock(); if (MOB) { document.body.classList.add('ready'); slides[1].scrollIntoView({ behavior: 'smooth' }); } else go(1, 0, 1); });
+    $('#enterBtn').addEventListener('click', e => { e.stopPropagation(); if (MOB) { document.body.classList.add('ready'); slides[1].scrollIntoView({ behavior: 'smooth' }); } else go(1, 0, 1); });
     $('#fsGate').addEventListener('click', e => { e.stopPropagation(); toggleFs(); });
     $('#fsBtn').addEventListener('click', toggleFs);
     if (MOB) return;

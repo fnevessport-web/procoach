@@ -435,7 +435,6 @@
   }
   // 2) vídeo de abertura: logo fixo, fotos cortando por trás
   async function playIntro() {
-    SFX.unlock();
     const s = $('.s-intro'), run = ++introRun, cuts = $('#cuts');
     const alive = () => run === introRun && slides[cur] === s;
     introPhase = 'playing';
@@ -449,7 +448,6 @@
     for (let k = 0; k < CU.length; k++) {
       if (!alive()) return;
       els.forEach((e, j) => e.classList.toggle('on', j === k));
-      if (CUTS[k].t !== 'paper' && CUTS[k].t !== 'navy') SFX.shutter(k < 3 ? 1 : .8); else SFX.swish(.5);
       s.classList.toggle('ink', CUTS[k].t === 'paper');
       s.classList.toggle('grid', !!CUTS[k].grid || CUTS[k].t === 'collage');
       await wait(k < 3 ? 520 : k > CU.length - 4 ? 420 : 300);
@@ -479,7 +477,6 @@
     const th = bb.height * u, tx = ox + (bb.x - vb.x + bb.width / 2) * u, ty = oy + (bb.y - vb.y) * u;
     const k = th / h, x0 = (W - w) / 2, y0 = (H - h) / 2;
     fly.style.transform = `translate(${tx - (w * k) / 2 - x0}px, ${ty - y0}px) scale(${k})`;
-    SFX.whoosh(1.1, .9);
     s.classList.add('fade');
     await wait(1150); if (run !== introRun) return;
     introPhase = 'done';
@@ -590,7 +587,6 @@
     if (chapterChange) {
       const c = $('#curtain');
       c.classList.remove('run'); void c.offsetWidth; c.classList.add('run');
-      SFX.whoosh(.8, .7);
       await wait(540);
     }
     if (prev >= 0) { slides[prev].classList.remove('on'); resetSlide(slides[prev]); }
