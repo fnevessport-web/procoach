@@ -348,6 +348,10 @@ export function calcularValorAula(aula, professor, empresa) {
 
   if (aula.status_aula === 'cancelada') {
     if (aula.motivo_cancelamento === 'Feriado') return valorNormal
+    // Aula de reposição cancelada por chuva não paga nem o Guedes (pedido do coordenador em
+    // 03/12/2026): os 50% da chuva valem só pra aula da turma dele, não pra reposição encaixada.
+    const soReposicao = presencasValidas(aula).length > 0 && presencasValidas(aula).every(p => p.tipo_participacao === 'reposicao')
+    if (aula.motivo_cancelamento === 'Chuva' && soReposicao) return 0
     return aula.motivo_cancelamento === 'Chuva' && chuvaPagaProfessor(aula, professor?.id) ? valorNormal * 0.5 : 0
   }
   return valorNormal
