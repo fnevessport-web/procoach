@@ -10,16 +10,16 @@
 
   // ---------------- DADOS ----------------
   // Alunos com aula no mês (tênis e demais modalidades Procopio) e inscrições = vagas semanais ocupadas.
-  const MESES = ['Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez*']
-  const TENIS = [187, 224, 278, 281, 289, 292, 284]
-  const OUTRAS = [0, 7, 21, 27, 32, 29, 27]
-  const INSCR = [300, 443, 499, 473, 509, 505, 485]
+  const MESES = ['Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez*']
+  const TENIS = [175, 270, 281, 287, 290, 284]
+  const OUTRAS = [5, 15, 19, 18, 14, 13]
+  const INSCR = [208, 353, 354, 369, 359, 345]
 
   // Mapa de calor: turmas de tênis com aluno em nov/dez. Linhas = horário (6h a 21h), colunas = Seg a Sáb.
   const HORAS = ['06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21']
   const DIAS = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb']
-  const PCT = [[100, 100, 100, 100, 100, null], [78, 100, 78, 100, 78, 40], [85, 80, 78, 80, 100, 100], [67, 80, 67, 100, 100, 100], [100, 25, 100, 40, 50, 100], [null, 100, 100, 100, 100, 50], [100, 100, 100, null, 100, 100], [null, null, 100, null, 60, 80], [100, null, 100, null, 100, 67], [57, 57, 50, 50, 100, 71], [71, 53, 71, 71, 62, 80], [61, 82, 61, 82, 50, 50], [56, 92, 56, 100, 83, 80], [89, 67, 89, 75, 100, null], [67, 85, 67, 78, 50, null], [75, 100, 62, 100, 12, null]]
-  const ALUNOS = [[6, 2, 6, 2, 2, 0], [7, 5, 7, 5, 7, 2], [11, 4, 7, 4, 6, 6], [6, 4, 6, 5, 6, 6], [5, 1, 5, 2, 7, 15], [0, 4, 2, 4, 1, 4], [4, 1, 4, 0, 1, 5], [0, 0, 1, 0, 3, 4], [1, 0, 1, 0, 2, 6], [8, 8, 7, 7, 5, 5], [5, 8, 5, 5, 8, 4], [11, 9, 11, 9, 7, 3], [5, 11, 5, 12, 5, 4], [8, 8, 8, 6, 5, 0], [6, 11, 6, 7, 5, 0], [6, 5, 5, 5, 1, 0]]
+  const PCT = [[100, 100, 100, 100, 33, null], [78, 100, 78, 100, 78, 22], [78, 80, 78, 80, 100, 100], [67, 80, 67, 100, 100, 100], [83, 12, 83, 22, 50, 100], [0, 80, 40, 80, 20, 50], [80, 50, 80, 0, 50, 45], [0, 0, 50, 0, 60, 80], [50, 0, 50, 0, 100, 67], [57, 57, 50, 50, 100, 71], [71, 53, 71, 62, 62, 80], [61, 82, 61, 82, 32, 25], [56, 92, 56, 100, 83, 80], [89, 67, 89, 75, 83, null], [67, 89, 67, 78, 45, null], [67, 56, 62, 100, 8, null]]
+  const ALUNOS = [[6, 2, 6, 2, 2, 0], [7, 5, 7, 5, 7, 2], [7, 4, 7, 4, 6, 6], [6, 4, 6, 5, 6, 6], [5, 1, 5, 2, 7, 15], [0, 4, 2, 4, 1, 4], [4, 1, 4, 0, 1, 5], [0, 0, 1, 0, 3, 4], [1, 0, 1, 0, 2, 6], [8, 8, 7, 7, 5, 5], [5, 8, 5, 5, 8, 4], [11, 9, 11, 9, 7, 3], [5, 11, 5, 12, 5, 4], [8, 8, 8, 6, 5, 0], [6, 8, 6, 7, 5, 0], [6, 5, 5, 5, 1, 0]]
 
   // Avaliação técnica de exemplo (fictícia)
   const AVAL = [['Forehand', 8.2], ['Backhand', 7.1], ['Saque', 6.4], ['Voleio', 7.0], ['Tática', 7.8], ['Físico', 7.9]]
@@ -58,7 +58,7 @@
   }
   function celula(i, j) {
     const p = PCT[i][j], n = ALUNOS[i][j]
-    if (p == null) return '<span class="c vz"></span>'
+    if (p == null) return '<span class="c vz">0%<small>sem turma</small></span>'
     const esc = p >= 80 ? ' esc' : ''
     return `<span class="c${esc}" style="background:${corCalor(p)}">${p}%<small>${n} aluno${n === 1 ? '' : 's'}</small></span>`
   }
@@ -67,10 +67,10 @@
     const el = $('#evo'); if (!el) return
     const W = MOB ? 360 : 1660, H = MOB ? 300 : 560, pl = MOB ? 6 : 10, pb = 40, pt = 40
     const s = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'xMidYMid meet' }, el)
-    const max = 560, n = MESES.length, slot = (W - pl * 2) / n, bw = slot * (MOB ? 0.56 : 0.42)
+    const max = 420, n = MESES.length, slot = (W - pl * 2) / n, bw = slot * (MOB ? 0.56 : 0.42)
     const y = v => H - pb - (v / max) * (H - pb - pt)
     // grade
-    ;[100, 200, 300, 400, 500].forEach(v => {
+    ; [100, 200, 300, 400].forEach(v => {
       svgEl('line', { x1: 0, x2: W, y1: y(v), y2: y(v), stroke: 'rgba(243,236,224,.07)', 'stroke-width': 1 }, s)
       if (!MOB) svgEl('text', { x: W, y: y(v) - 6, 'text-anchor': 'end', fill: '#8D8074', 'font-size': 13 }, s).textContent = v
     })
