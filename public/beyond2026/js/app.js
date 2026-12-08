@@ -53,7 +53,8 @@
     const al = `<small>${n} aluno${n === 1 ? '' : 's'}</small>`
     if (p >= 100) return `<span class="c cheio">${p}%${al}</span>`
     if (p >= 80) return `<span class="c forte">${p}%${al}</span>`
-    return `<span class="c" style="background:rgba(27,41,61,${(0.03 + p / 100 * 0.12).toFixed(3)})">${p}%${al}</span>`
+    if (p >= 60) return `<span class="c boa">${p}%${al}</span>`
+    return `<span class="c">${p}%${al}</span>`
   }
 
   function montarEvo() {
@@ -66,28 +67,28 @@
     const y = v => base - (v / max) * (base - pt)
     const defs = svgEl('defs', {}, s)
     const gr = svgEl('linearGradient', { id: 'gT', x1: 0, y1: 0, x2: 0, y2: 1 }, defs)
-    svgEl('stop', { offset: '0%', 'stop-color': '#2A3D57' }, gr); svgEl('stop', { offset: '100%', 'stop-color': '#1B293D' }, gr)
+    svgEl('stop', { offset: '0%', 'stop-color': '#D2714A' }, gr); svgEl('stop', { offset: '55%', 'stop-color': '#B9572F' }, gr); svgEl('stop', { offset: '100%', 'stop-color': '#6E2E18' }, gr)
     ;[100, 200, 300].forEach(v => {
-      svgEl('line', { x1: pl, x2: W - pr, y1: y(v), y2: y(v), stroke: 'rgba(26,24,24,.08)', 'stroke-dasharray': '2 6' }, s)
-      if (!MOB) svgEl('text', { x: W - pr, y: y(v) - 8, 'text-anchor': 'end', fill: '#8A847C', 'font-size': 13 }, s).textContent = v
+      svgEl('line', { x1: pl, x2: W - pr, y1: y(v), y2: y(v), stroke: 'rgba(240,234,216,.1)', 'stroke-dasharray': '2 6' }, s)
+      if (!MOB) svgEl('text', { x: W - pr, y: y(v) - 8, 'text-anchor': 'end', fill: '#7E8C82', 'font-size': 13 }, s).textContent = v
     })
-    svgEl('line', { x1: pl, x2: W - pr, y1: base, y2: base, stroke: 'rgba(26,24,24,.25)' }, s)
+    svgEl('line', { x1: pl, x2: W - pr, y1: base, y2: base, stroke: 'rgba(240,234,216,.25)' }, s)
     const topos = []
     MESES.forEach((m, i) => {
       const cx = pl + slot * i + slot / 2, x = cx - bw / 2
       const g = svgEl('g', { class: 'barra' }, s)
       const yt = y(TENIS[i]), yo = y(TENIS[i] + OUTRAS[i])
       svgEl('rect', { x, y: yt, width: bw, height: base - yt, fill: 'url(#gT)' }, g)
-      svgEl('rect', { x, y: yo, width: bw, height: Math.max(yt - yo, 3), fill: '#A3BFAE' }, g)
+      svgEl('rect', { x, y: yo, width: bw, height: Math.max(yt - yo, 3), fill: '#C2D461' }, g)
       topos.push([cx, yo])
       const tot = TENIS[i] + OUTRAS[i]
-      svgEl('text', { x: cx, y: yo - (MOB ? 10 : 18), 'text-anchor': 'middle', fill: '#1A1818', 'font-size': MOB ? 22 : 54, 'font-family': 'Instrument Serif, serif' }, s).textContent = tot
-      svgEl('text', { x: cx, y: base + (MOB ? 22 : 38), 'text-anchor': 'middle', fill: '#1A1818', 'font-size': MOB ? 11 : 18, 'letter-spacing': 3, 'font-family': 'Lexend Exa, sans-serif' }, s).textContent = m.toUpperCase()
+      svgEl('text', { x: cx, y: yo - (MOB ? 10 : 18), 'text-anchor': 'middle', fill: '#F0EAD8', 'font-size': MOB ? 22 : 54, 'font-family': 'Instrument Serif, serif' }, s).textContent = tot
+      svgEl('text', { x: cx, y: base + (MOB ? 22 : 38), 'text-anchor': 'middle', fill: '#B4BFB6', 'font-size': MOB ? 11 : 18, 'letter-spacing': 3, 'font-family': 'Lexend Exa, sans-serif' }, s).textContent = m.toUpperCase()
       // chuva do mês: círculo em vinho proporcional ao número de aulas canceladas
       const r = Math.max(3, Math.sqrt(CHUVA[i]) * (MOB ? 0.9 : 1.6))
       const cy = base + (MOB ? 48 : 90), ox = MOB ? 10 : 22
-      svgEl('circle', { cx: cx - ox, cy, r, fill: 'rgba(107,27,39,.08)', stroke: '#6B1B27', 'stroke-width': MOB ? 1.2 : 2, 'stroke-dasharray': '3 3' }, s)
-      svgEl('text', { x: cx - ox + r + (MOB ? 4 : 10), y: cy + (MOB ? 4 : 6), fill: '#6B1B27', 'font-size': MOB ? 11 : 17 }, s).textContent = CHUVA[i] + (MOB ? '' : ' chuva')
+      svgEl('circle', { cx: cx - ox, cy, r, fill: 'rgba(240,234,216,.05)', stroke: '#B4BFB6', 'stroke-width': MOB ? 1.2 : 2, 'stroke-dasharray': '3 3' }, s)
+      svgEl('text', { x: cx - ox + r + (MOB ? 4 : 10), y: cy + (MOB ? 4 : 6), fill: '#B4BFB6', 'font-size': MOB ? 11 : 17 }, s).textContent = CHUVA[i] + (MOB ? '' : ' chuva')
     })
   }
 
