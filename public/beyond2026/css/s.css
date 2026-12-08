@@ -13,7 +13,8 @@
   --vinho: #6B1B27;
   --marinho: #1B293D;
   --creme: #F1EFEA;
-  --cimento: #E4E1DB;
+  --cimento: #ECE9E3;
+  --brilho: radial-gradient(ellipse 60% 55% at 12% 0%, rgba(255,255,255,.95), transparent 70%), radial-gradient(ellipse 45% 50% at 100% 100%, rgba(255,255,255,.7), transparent 70%), radial-gradient(ellipse 35% 30% at 70% 15%, rgba(255,255,255,.45), transparent 70%);
 
   /* contexto claro (padrão) */
   --fundo: var(--cimento);
@@ -85,14 +86,25 @@ p { margin: 0; }
 .btn-q span { position: absolute; top: calc(100% + 10px); left: 50%; translate: -50% 0; white-space: nowrap; font-family: var(--rotulo); font-size: 9px; letter-spacing: .2em; text-transform: uppercase; color: var(--tx-3); }
 
 /* ---------- Entrada ---------- */
-.gate { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: var(--cimento) url('/images/bg-texture.png') center / cover; overflow: hidden; color: var(--tx); }
-.gate-in { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 24px; }
+.gate { position: fixed; inset: 0; z-index: 200; display: grid; grid-template-columns: 1fr 46%; background: var(--cimento); overflow: hidden; color: var(--tx); }
+.gate::before { content: ''; position: absolute; inset: 0; background: var(--brilho); pointer-events: none; }
+.gate-foto { position: relative; grid-column: 2; grid-row: 1; overflow: hidden; }
+.gate-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; animation: kb 26s ease-out both; }
+.gate-foto::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, var(--cimento) 0%, rgba(236,233,227,0) 22%); }
+.gate-foto::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 55%; z-index: 1; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.28) 48%, transparent 60%); background-size: 250% 100%; animation: reflexo 6s ease-in-out infinite; mix-blend-mode: soft-light; }
+@keyframes reflexo { 0% { background-position: 120% 0; } 100% { background-position: -120% 0; } }
+.gate-leg { position: absolute; right: 30px; bottom: 26px; z-index: 2; font-family: var(--rotulo); font-size: 10px; letter-spacing: .26em; text-transform: uppercase; color: #fff; background: rgba(27,41,61,.45); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); padding: 8px 14px; border-radius: 999px; }
+.gate-in { position: relative; z-index: 2; grid-column: 1; grid-row: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; }
 .gate .faixa4 { margin-bottom: 46px; animation: sobe 1s var(--mola) both; }
 .gate-marcas { display: flex; align-items: center; gap: 26px; font-size: 48px; animation: sobe 1s .2s var(--mola) both; }
 .gate-marcas i { font-style: normal; font-size: 22px; color: var(--tx-3); }
 .gate-k { margin-top: 30px; font-family: var(--rotulo); font-size: 12px; letter-spacing: .36em; text-transform: uppercase; color: var(--tx-2); animation: sobe 1s .4s var(--mola) both; }
 .gate-bts { display: flex; align-items: center; gap: 16px; margin-top: 46px; animation: sobe 1s .6s var(--mola) both; }
 @keyframes sobe { from { transform: translateY(24px); opacity: 0; } }
+html.mob .gate { grid-template-columns: 1fr; grid-template-rows: 48svh 1fr; }
+html.mob .gate-foto { grid-column: 1; grid-row: 1; }
+html.mob .gate-foto::before { background: linear-gradient(0deg, var(--cimento) 0%, rgba(236,233,227,0) 30%); }
+html.mob .gate-in { grid-row: 2; }
 .gate.sai { pointer-events: none; }
 
 /* ---------- Moldura fixa ---------- */
@@ -119,12 +131,13 @@ html.claro .chrome .mk-k { display: block; }
 /* ---------- Slides (palco 1920x1080) ---------- */
 #deck { position: fixed; inset: 0; }
 .sl { position: absolute; inset: 0; overflow: hidden; visibility: hidden; background: var(--cimento); color: var(--tx); }
-.sl:not(.esc)::before { content: ''; position: absolute; inset: 0; background: url('/images/bg-texture.png') center / cover; opacity: .55; pointer-events: none; }
+.sl:not(.esc)::before { content: ''; position: absolute; inset: 0; background: var(--brilho); pointer-events: none; }
+.sl:not(.esc)::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 38%, rgba(255,255,255,.35) 50%, transparent 62%); opacity: .7; }
 .sl.esc { background: #10161F; }
 .sl.marinho { background: var(--marinho); }
 .sl.ativo { visibility: visible; z-index: 2; }
 .sl.saindo { visibility: visible; z-index: 1; }
-.fr { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform: translate(-50%, -50%) scale(var(--k)); padding: 160px 130px 110px; }
+.fr { position: absolute; z-index: 1; left: 50%; top: 50%; width: 1920px; height: 1080px; transform: translate(-50%, -50%) scale(var(--k)); padding: 160px 130px 110px; }
 .bg { position: absolute; inset: 0; overflow: hidden; }
 .bg img { width: 100%; height: 100%; object-fit: cover; }
 .sl.ativo .kb img { animation: kb 22s ease-out both; }
@@ -137,7 +150,7 @@ html.claro .chrome .mk-k { display: block; }
 .bg-lado { left: 52%; }
 .sl-capa .bg { left: -26%; right: 26%; }
 .sl-capa .bg::after { content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 30%; background: linear-gradient(90deg, transparent, #0A0E14); }
-.veu-lado { left: 52%; background: linear-gradient(90deg, var(--cimento) 0%, rgba(228,225,219,.35) 22%, transparent 55%); }
+.veu-lado { left: 52%; background: linear-gradient(90deg, var(--cimento) 0%, rgba(236,233,227,.35) 22%, transparent 55%); }
 
 .k { display: inline-flex; align-items: center; gap: 16px; font-family: var(--rotulo); font-size: 15px; letter-spacing: .3em; text-transform: uppercase; color: var(--tx-2); margin-bottom: 30px; }
 .k::before { content: ''; width: 38px; height: 2px; background: var(--acento); }
@@ -542,7 +555,7 @@ html.static .gate { display: none; }
 /* ======================= CELULAR (rolagem vertical) ======================= */
 html.mob body { overflow: auto; font-size: 16px; }
 html.mob .gate-marcas { font-size: 30px; gap: 14px; }
-html.mob .chrome { padding: 12px 16px; background: rgba(228,225,219,.92); color: #1A1818; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(26,24,24,.06); }
+html.mob .chrome { padding: 12px 16px; background: rgba(236,233,227,.92); color: #1A1818; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(26,24,24,.06); }
 html.mob .chrome .mk-w { display: none; }
 html.mob .chrome .mk-k { display: block; }
 html.mob .ch-esq { gap: 8px; }
@@ -556,7 +569,7 @@ html.mob #deck { position: static; }
 html.mob .sl { position: relative; visibility: visible; min-height: 100svh; overflow: hidden; }
 html.mob .fr { position: relative; left: auto; top: auto; width: auto; height: auto; transform: none; padding: 110px 20px 64px; display: block !important; }
 html.mob .bg-lado, html.mob .veu-lado { left: 0; }
-html.mob .veu-lado { background: linear-gradient(180deg, rgba(228,225,219,.94), rgba(228,225,219,.82)); }
+html.mob .veu-lado { background: linear-gradient(180deg, rgba(236,233,227,.94), rgba(236,233,227,.82)); }
 html.mob .veu-esq, html.mob .veu-capa, html.mob .veu-fim { background: linear-gradient(180deg, rgba(10,14,20,.55), rgba(10,14,20,.85) 55%, rgba(10,14,20,.95)); }
 html.mob .kb img { animation: none !important; }
 html.mob .k { font-size: 10.5px; letter-spacing: .24em; margin-bottom: 18px; gap: 10px; }
