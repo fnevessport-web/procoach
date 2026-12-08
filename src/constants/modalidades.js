@@ -309,9 +309,17 @@ export const PROFESSORES_META_OCUPACAO = {
   },
 }
 
+// Beach Arena não paga pela agenda do ProCoach (decisão do coordenador em 08/12/2026): o sistema de
+// pagamento lá é outro (por aula combinada, clínica, porcentagem como o Renato), e a folha é lançada
+// à mão como extra no Financeiro, com os valores que o coordenador passa. Vale a partir de
+// novembro/2026; setembro e outubro foram fechados como "diferença sobre a agenda" e mudariam se a
+// regra valesse para trás. Na Procópio, o mesmo professor segue pago por aula normalmente.
+export const BEACH_SEM_PAGAMENTO_POR_AULA_DESDE = '2026-11-01'
+
 export function calcularValorAula(aula, professor, empresa) {
   // Fixo com meta: a aula em si não gera valor (o pagamento vem do salário e da faixa de meta).
   if (PROFESSORES_META_OCUPACAO[professor?.id]) return 0
+  if (empresa === 'beach_arena' && aula.data_aula >= BEACH_SEM_PAGAMENTO_POR_AULA_DESDE) return 0
   if (professor?.id === PROFESSOR_SUBSTITUTO_ID) {
     return aula.status_aula === 'cancelada' ? 0 : Number(aula.substituto_valor || 0)
   }
