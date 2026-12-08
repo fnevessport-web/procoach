@@ -13,12 +13,12 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#17221C">
+<meta name="theme-color" content="#15100D">
 <link rel="icon" type="image/png" href="/beyond2026/img/simbolo@4x.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Lexend+Exa:wght@300;400;500&family=Lexend:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="/beyond2026/img/gate-piscina.webp">
+<link rel="preload" as="image" href="/beyond2026/img/gate-full.webp">
 <link rel="stylesheet" href="/beyond2026/css/s.css">
 <script>
   // Celular em pé vira rolagem vertical; tablet e computador ficam no palco 16:9.
@@ -34,29 +34,16 @@
 
 <!-- ENTRADA -->
 <div class="gate" id="gate">
-  <div class="gate-foto"><img src="/beyond2026/img/gate-piscina.webp" alt="Piscina de ondas do Beyond"><span class="gate-leg">Beyond · piscina de ondas</span></div>
+  <div class="gate-foto"><img src="/beyond2026/img/gate-full.webp" alt="Piscina de ondas do Beyond"></div>
   <div class="gate-in">
-    <div class="faixa4"><i></i><i></i><i></i><i></i></div>
-    <div class="gate-marcas">
-      <span class="lockup"><img src="/beyond2026/img/simbolo@4x.png" alt="" class="lk-s"><img src="/beyond2026/img/wordmark@4x.png" alt="Procopio" class="lk-w"></span>
-      <i>×</i>
-      <img src="/beyond2026/img/beyond-w.png" alt="Beyond" class="bey">
-    </div>
-    <p class="gate-k">Temporada 2026 · Encerramento</p>
-    <div class="gate-bts">
-      <button class="btn btn-saibro" id="entrar">Entrar</button>
-      <button class="btn-q" id="entrar-cheia" aria-label="Entrar em tela cheia" title="Tela cheia">
-        <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
-        <span>Tela cheia</span>
-      </button>
-    </div>
+    <button class="gate-btn" id="entrar">Entrar</button>
+    <button class="gate-q" id="entrar-cheia" aria-label="Entrar em tela cheia" title="Tela cheia"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
   </div>
 </div>
 
 <!-- MOLDURA FIXA -->
 <header class="chrome">
   <div class="ch-esq">
-    <div class="faixa4"><i></i><i></i><i></i><i></i></div>
     <div class="ch-marca">
       <span class="lockup">
         <img src="/beyond2026/img/simbolo@4x.png" alt="" class="lk-s mk-w"><img src="/beyond2026/img/simbolo-k.png" alt="" class="lk-s mk-k">
@@ -94,7 +81,7 @@
 
 <!-- 02 JORNADA -->
 <section class="sl sl-jornada" data-cap="01 · A jornada">
-  <div class="jor-foto"><img src="/beyond2026/img/aereo.webp" alt=""></div>
+  <div class="bg jor-bg"><img src="/beyond2026/img/aereo.webp" alt=""></div>
   <div class="fr">
     <span class="k" data-a>01 · A jornada</span>
     <h2 class="h" data-a>De fevereiro a dezembro,<br><em>passo a passo.</em></h2>
@@ -174,7 +161,7 @@
 </section>
 
 <!-- 06 REPOSIÇÃO -->
-<section class="sl sl-repo" data-cap="04 · Reposição e satisfação">
+<section class="sl sl-repo off" data-cap="04 · Reposição e satisfação">
   <div class="fr">
     <div class="repo-txt">
       <span class="k" data-a>04 · Reposição</span>
@@ -298,7 +285,7 @@
 </section>
 
 <!-- 11 PONTOS DE ATENÇÃO -->
-<section class="sl sl-crit" data-cap="06 · Próximos ajustes">
+<section class="sl sl-crit off" data-cap="06 · Próximos ajustes">
   <div class="fr">
     <span class="k" data-a>Pontos de atenção</span>
     <h2 class="h" data-a>O que podemos<br><em>ajustar juntos.</em></h2>
@@ -312,7 +299,7 @@
 </section>
 
 <!-- 11b AULAS DESMEMBRADAS -->
-<section class="sl sl-desm" data-cap="06 · Próximos ajustes">
+<section class="sl sl-desm off" data-cap="06 · Próximos ajustes">
   <div class="fr">
     <div class="ds-esq">
       <span class="k" data-a>Formato das aulas · proposta 2027</span>
@@ -332,7 +319,7 @@
 </section>
 
 <!-- 12 SISTEMA -->
-<section class="sl sl-sis" data-cap="07 · Nossa tecnologia">
+<section class="sl sl-sis off" data-cap="07 · Nossa tecnologia">
   <div class="fr">
     <div class="sis-txt">
       <span class="k" data-a>07 · Nossa tecnologia</span>
@@ -385,7 +372,7 @@
 </section>
 
 <!-- 14 2027 · EXPERIÊNCIA -->
-<section class="sl sl-exp" data-cap="08 · 2027">
+<section class="sl sl-exp off" data-cap="08 · 2027">
   <div class="fr">
     <div class="exp-txt">
       <span class="k" data-a>08 · 2027 · Experiência do associado</span>
@@ -422,7 +409,6 @@
     <div class="pag" data-a>
       <div class="pag-cab">
         <div class="pag-marcas"><span class="lockup"><img src="/beyond2026/img/simbolo-k.png" alt="" class="lk-s"><img src="/beyond2026/img/wordmark-k.png" alt="Procopio" class="lk-w"></span><i>×</i><img src="/beyond2026/img/beyond-k.png" alt="Beyond" class="bey"></div>
-        <div class="faixa4"><i></i><i></i><i></i><i></i></div>
       </div>
       <span class="pag-tit">Relatório de evolução · 2º semestre de 2026</span>
       <div class="pag-aluno">
@@ -459,7 +445,7 @@
 </section>
 
 <!-- 16 PONTUAÇÃO -->
-<section class="sl sl-pts" data-cap="08 · 2027">
+<section class="sl sl-pts off" data-cap="08 · 2027">
   <div class="fr">
     <div class="pts-esq">
       <span class="k" data-a>Pontos Procopio</span>
@@ -562,7 +548,7 @@
 </section>
 
 <!-- 20 TURMA FORMAÇÃO -->
-<section class="sl sl-form" data-cap="08 · 2027">
+<section class="sl sl-form off" data-cap="08 · 2027">
   <div class="fr">
     <div class="fo-cab">
       <span class="k" data-a>Kids Competitivo ganha nome novo</span>
