@@ -21,7 +21,7 @@ import {
   useRemoverAnexoBoleto,
   dadosPagamentoEmpresa, extraPertenceAEmpresa } from '../../hooks/useFinanceiro'
 import { confirmarAulasElegiveis } from '../../hooks/useAulas'
-import { calcularValorAula, aulaComTodosAusentes, calcularMargensTenis, participantesForaDoPagamento, aulaCanceladaPorChuva } from '../../constants/modalidades'
+import { calcularValorAula, aulaComTodosAusentes, calcularMargensTenis, participantesForaDoPagamento, aulaCanceladaPorChuva, PROFESSOR_SUBSTITUTO_ID } from '../../constants/modalidades'
 import { useEmpresaVinculada } from '../../hooks/useProfessores'
 import { useMostrarValoresProfessor, useAlternarMostrarValoresProfessor } from '../../hooks/useConfiguracoesApp'
 import { buscarRelatorioMargem } from '../../hooks/useRelatorioMargem'
@@ -36,6 +36,8 @@ import { Loading } from '../../components/ui/Loading'
 import { Modal } from '../../components/ui/Modal'
 import { usePermissions } from '../../hooks/usePermissions'
 import { ModalAulasDiaEditavel } from '../cadastros/ModalAulasDiaEditavel'
+import { ExtrasProfessorFinanceiro } from './ExtrasProfessorFinanceiro'
+import { AulasSubstitutoFinanceiro } from './AulasSubstitutoFinanceiro'
 import toast from 'react-hot-toast'
 
 // ──────────────────────────────────────────────────────────────────────
@@ -842,12 +844,16 @@ export function FinanceiroPage() {
   // Derived
   const receitaRecord = lancamentos.find(l => l.tipo === 'receita')
   const outrosCustos = lancamentos.filter(l => l.tipo === 'custo_extra')
-  const totalProfessores = allProfs.reduce((s, p) => s + p.totalValor + (extrasMapGeral[p.id] || 0), 0)
+  // O perfil genérico "Professor Substituto" não soma na folha (pedido de 08/12/2026): ali ficam só
+  // as aulas ainda sem dono. Quem deu a aula recebe pelo próprio cadastro, depois que a aula é
+  // passada pra ele (tela do Professor Substituto, campo "Quem deu a aula").
+  const somaNaFolha = p => p.id !== PROFESSOR_SUBSTITUTO_ID
+  const totalProfessores = allProfs.filter(somaNaFolha).reduce((s, p) => s + p.totalValor + (extrasMapGeral[p.id] || 0), 0)
   const totalOutros = outrosCustos.reduce((s, c) => s + Number(c.valor), 0)
   // Quebra do custo de professores: aulas de chuva (pagas a 50%) separadas das dadas, e extras
   // (salário fixo, premiação, reposição avulsa, descontos). "Sem chuva" = essas aulas a 100%.
-  const totalChuvaProf = custosProf.reduce((s, p) => s + (p.totalChuva || 0), 0)
-  const qtdChuvaProf = custosProf.reduce((s, p) => s + (p.qtdChuva || 0), 0)
+  const totalChuvaProf = custosProf.filter(somaNaFolha).reduce((s, p) => s + (p.totalChuva || 0), 0)
+  const qtdChuvaProf = custosProf.filter(somaNaFolha).reduce((s, p) => s + (p.qtdChuva || 0), 0)
   const totalExtrasGeral = Object.values(extrasMapGeral).reduce((s, v) => s + v, 0)
   const totalAulasDadasProf = totalProfessores - totalChuvaProf - totalExtrasGeral
   const totalCustos = totalProfessores + totalOutros
@@ -1441,6 +1447,7 @@ export function FinanceiroPage() {
       porDia[a.data_aula].push(a)
     })
     const diasOrdenados = Object.entries(porDia).sort(([a], [b]) => a.localeCompare(b))
+    const ehSubstitutoGenerico = professorSel.id === PROFESSOR_SUBSTITUTO_ID
 
     return (
       <div className="fade-in">
@@ -1822,6 +1829,12 @@ export function FinanceiroPage() {
           )
         })}
 
+        {/* Receita extra / desconto lançado aqui mesmo, sem ir em Cadastros. */}
+        {(podeEditarFinanceiro || extrasProfDaEmpresa.length > 0) && (
+          <ExtrasProfessorFinanceiro professor={professorSel} empresaId={empresaId} mes={mes} ano={anoSel}
+            extras={extrasProfDaEmpresa} podeEditar={podeEditarFinanceiro} />
+        )}
+
         {/* NF — só a da empresa vista agora (empresaId), nunca a da outra. */}
         {empresasParaExibir.map(emp => (
           <div key={`nf-${emp.id}`} style={{
@@ -1838,12 +1851,17 @@ export function FinanceiroPage() {
           </div>
         ))}
 
+        {/* Professor Substituto: quem deu cada aula, valor, alunos e presença, e total por pessoa. */}
+        {ehSubstitutoGenerico && (loadingAulasProf ? <Loading /> : (
+          <AulasSubstitutoFinanceiro aulas={aulasParaLista} podeEditar={podeEditarFinanceiro} mostrarDadosPagamento={pagamentoAutorizado} />
+        ))}
+
         {/* Resumo por dia */}
-        <div style={{ fontSize: '11px', color: 'var(--color-text-dark-secondary)', marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+        {!ehSubstitutoGenerico && <div style={{ fontSize: '11px', color: 'var(--color-text-dark-secondary)', marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
           Aulas no período
           {filtroValorAula != null ? ` — filtrado por ${fmtBRL(filtroValorAula)}` : ''}
           {filtroSoFalta100 ? ' — só 100% de falta' : ''}
-        </div>
+        </div>}
 
         {/* PIN modal */}
         {pinModal && (
@@ -1878,7 +1896,7 @@ export function FinanceiroPage() {
             onClose={() => { setDetalhesDia({ dataStr: editandoDia, aulas: [] }); setEditandoDia(null) }} />
         )}
 
-        {loadingAulasProf ? <Loading /> : diasOrdenados.length === 0 ? (
+        {ehSubstitutoGenerico ? null : loadingAulasProf ? <Loading /> : diasOrdenados.length === 0 ? (
           <div style={{ fontSize: '13px', color: 'var(--color-text-dark-secondary)', textAlign: 'center', padding: '24px' }}>
             {filtroValorAula != null || filtroSoFalta100 ? 'Nenhuma aula encontrada com esse filtro' : 'Nenhuma aula encontrada'}
           </div>
@@ -2228,7 +2246,10 @@ export function FinanceiroPage() {
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '5px' }}>
                       <span style={{ fontSize: '13px', fontWeight: '600', color: pago ? 'var(--color-state-success)' : 'var(--color-text-dark-primary)', display: 'flex', alignItems: 'center', gap: '6px', minWidth: 0 }}>{prof.nome}{prof.eh_substituto && <span title="Professor substituto (não é titular de grade)" style={{ padding: '1px 6px', borderRadius: '4px', border: '1px solid color-mix(in srgb, var(--color-state-info) 55%, transparent)', backgroundColor: 'color-mix(in srgb, var(--color-state-info) 14%, transparent)', color: 'var(--color-state-info)', fontSize: '8px', fontWeight: 700, letterSpacing: '0.5px', textTransform: 'uppercase', whiteSpace: 'nowrap', flexShrink: 0 }}>Prof substituto</span>}</span>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '4px', flexShrink: 0, marginLeft: '8px' }}>
-                        <span style={{ fontSize: '13px', fontWeight: '700', color: pago ? 'var(--color-state-success)' : 'var(--color-state-danger)' }}>
+                        {!somaNaFolha(prof) && (
+                          <span title="Aulas sem dono: não entram no total da folha" style={{ fontSize: '9px', fontWeight: 700, color: 'var(--color-text-dark-muted)', textTransform: 'uppercase', letterSpacing: '0.5px', marginRight: '4px' }}>não soma</span>
+                        )}
+                        <span style={{ fontSize: '13px', fontWeight: '700', color: !somaNaFolha(prof) ? 'var(--color-text-dark-muted)' : pago ? 'var(--color-state-success)' : 'var(--color-state-danger)', textDecoration: !somaNaFolha(prof) ? 'line-through' : 'none' }}>
                           {fmtBRL(totalComExtras)}
                         </span>
                         {extras > 0 && <span style={{ fontSize: '9px', color: 'var(--color-state-info)', fontWeight: '600' }}>+E</span>}

@@ -315,6 +315,12 @@ export function calcularValorAula(aula, professor, empresa) {
   if (professor?.id === PROFESSOR_SUBSTITUTO_ID) {
     return aula.status_aula === 'cancelada' ? 0 : Number(aula.substituto_valor || 0)
   }
+  // Aula de substituto que foi passada do perfil genérico pro cadastro da pessoa (ex.: Kaue,
+  // Carlinhos, 08/12/2026): continua pagando o valor combinado. Trocar o professor pela agenda
+  // limpa substituto_valor, então isso só vale pra aula que veio do perfil "Professor Substituto".
+  if (aula.substituto_valor != null) {
+    return aula.status_aula === 'cancelada' ? 0 : Number(aula.substituto_valor)
+  }
 
   // Aula sem NENHUM aluno vinculado (nem presente, nem falta, nem cortesia — a lista de
   // presença veio vazia) não conta como aula dada pra fim de pagamento, mesmo que

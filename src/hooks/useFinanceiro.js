@@ -306,7 +306,7 @@ export function useAulasProfessorFinanceiro({ professorId, professor, empresa, d
         .select(`
           id, data_aula, turma_id, observacoes, status_aula, motivo_cancelamento, substituto_nome, substituto_valor,
           turmas(nome, horario_inicio, quadras(nome), niveis(nome), modalidades(nome), eh_turma_reposicao),
-          presencas(tipo_participacao, status_presenca, status_inclusao_professor)
+          presencas(tipo_participacao, status_presenca, presente, status_inclusao_professor)
         `)
         .or(`professor_executou_id.eq.${professorId},professor_auxiliar_id.eq.${professorId}`)
         .gte('data_aula', dataInicio)
