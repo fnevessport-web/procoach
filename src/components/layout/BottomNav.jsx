@@ -12,7 +12,8 @@ export function BottomNav() {
   const location = useLocation()
   const navigate = useNavigate()
 
-  const items = getNavItems(role)
+  const userId = useAppStore(s => s.perfil?.user_id || s.user?.id)
+  const items = getNavItems(role, userId)
   // Com muitos itens (gestor/coordenador têm 9) a barra não cabe em telas de celular: vira rolável
   // na horizontal em vez de cortar os últimos itens. Com poucos itens segue distribuída como sempre.
   const muitos = items.length > 6

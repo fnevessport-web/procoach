@@ -13,7 +13,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#15100D">
+<meta name="theme-color" content="#E4E1DB">
 <link rel="icon" type="image/png" href="/beyond2026/img/simbolo@4x.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,11 +33,14 @@
 <body>
 
 <!-- ENTRADA -->
-<div class="gate" id="gate">
-  <img class="gate-bg" src="/beyond2026/img/hero-saibro.webp" alt="">
+<div class="gate claro" id="gate">
   <div class="gate-in">
-    <span class="gate-s"><svg class="gate-anel" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47"/></svg><img src="/beyond2026/img/simbolo@4x.png" alt=""></span>
-    <img class="gate-w" src="/beyond2026/img/wordmark@4x.png" alt="Procopio">
+    <div class="faixa4"><i></i><i></i><i></i><i></i></div>
+    <div class="gate-marcas">
+      <span class="lockup"><img src="/beyond2026/img/simbolo-k.png" alt="" class="lk-s"><img src="/beyond2026/img/wordmark-k.png" alt="Procopio" class="lk-w"></span>
+      <i>×</i>
+      <img src="/beyond2026/img/beyond-k.png" alt="Beyond" class="bey">
+    </div>
     <p class="gate-k">Temporada 2026 · Encerramento</p>
     <div class="gate-bts">
       <button class="btn btn-saibro" id="entrar">Entrar</button>
@@ -51,8 +54,18 @@
 
 <!-- MOLDURA FIXA -->
 <header class="chrome">
-  <div class="ch-marca"><span class="lockup"><img src="/beyond2026/img/simbolo@4x.png" alt="" class="lk-s"><img src="/beyond2026/img/wordmark@4x.png" alt="Procopio" class="lk-w"></span><i class="ch-x">×</i><img src="/beyond2026/img/beyond.png" alt="Beyond the Club" class="ch-beyond"></div>
-  <div class="ch-dir"><span class="ch-cap" id="ch-cap">Abertura</span><span class="ch-n" id="ch-n">01 / 21</span></div>
+  <div class="ch-esq">
+    <div class="faixa4"><i></i><i></i><i></i><i></i></div>
+    <div class="ch-marca">
+      <span class="lockup">
+        <img src="/beyond2026/img/simbolo@4x.png" alt="" class="lk-s mk-w"><img src="/beyond2026/img/simbolo-k.png" alt="" class="lk-s mk-k">
+        <img src="/beyond2026/img/wordmark@4x.png" alt="Procopio" class="lk-w mk-w"><img src="/beyond2026/img/wordmark-k.png" alt="" class="lk-w mk-k">
+      </span>
+      <i class="ch-x">×</i>
+      <img src="/beyond2026/img/beyond-w.png" alt="Beyond" class="bey mk-w"><img src="/beyond2026/img/beyond-k.png" alt="" class="bey mk-k">
+    </div>
+  </div>
+  <div class="ch-dir"><span class="ch-cap" id="ch-cap">Abertura</span><span class="ch-n" id="ch-n">01 / 23</span></div>
 </header>
 <nav class="nav">
   <button id="ant" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -65,12 +78,12 @@
 <main id="deck">
 
 <!-- 01 CAPA -->
-<section class="sl sl-capa" data-cap="Abertura">
+<section class="sl sl-capa esc" data-cap="Abertura">
   <div class="bg kb"><img src="/beyond2026/img/hero-bola.webp" alt=""></div>
   <div class="veu veu-capa"></div>
   <div class="fr">
     <div class="capa-txt">
-      <span class="k" data-a>Procopio × Beyond the Club</span>
+      <span class="k" data-a>Procopio × Beyond</span>
       <h1 class="h-mega"><span class="ln" data-a>Temporada 2026.</span><span class="ln" data-a><em>O que construímos juntos.</em></span></h1>
       <p class="lead" data-a>Encerramento do ano do tênis no Beyond. Números, aprendizados e o plano para 2027.</p>
     </div>
@@ -78,86 +91,62 @@
   </div>
 </section>
 
-<!-- 02 SUMÁRIO -->
-<section class="sl sl-sum" data-cap="Roteiro">
-  <div class="bg bg-lado kb"><img src="/beyond2026/img/saibro-rede.webp" alt=""></div>
-  <div class="veu veu-lado"></div>
-  <div class="fr">
-    <div class="sum-col">
-      <span class="k" data-a>Roteiro</span>
-      <h2 class="h" data-a>Um ano em<br><em>oito capítulos.</em></h2>
-      <ol class="sum">
-        <li data-a><b>01</b><span>A jornada</span></li>
-        <li data-a><b>02</b><span>Os números</span></li>
-        <li data-a><b>03</b><span>Quem joga e quando</span></li>
-        <li data-a><b>04</b><span>Reposição e satisfação</span></li>
-        <li data-a><b>05</b><span>Equipe e eventos</span></li>
-        <li data-a><b>06</b><span>O que melhorou e o que ainda trava</span></li>
-        <li data-a><b>07</b><span>Nossa tecnologia</span></li>
-        <li data-a><b>08</b><span>2027</span></li>
-      </ol>
-    </div>
-  </div>
-</section>
-
-<!-- 03 JORNADA -->
+<!-- 02 JORNADA -->
 <section class="sl sl-jornada" data-cap="01 · A jornada">
-  <div class="bg kb"><img src="/beyond2026/img/beyond-alto.webp" alt=""></div>
-  <div class="veu veu-forte"></div>
+  <div class="jor-foto"><img src="/beyond2026/img/aereo.webp" alt=""></div>
   <div class="fr">
     <span class="k" data-a>01 · A jornada</span>
-    <h2 class="h" data-a>De março a dezembro,<br><em>passo a passo.</em></h2>
-    <div class="tl" id="tl">
-      <div class="tl-linha"><i></i></div>
-      <div class="tl-it" data-a><span class="tl-m">Mar</span><i class="tl-p"></i><b>Primeira clínica de tênis</b><p>O primeiro evento Procopio no Beyond, logo no começo do ano.</p></div>
-      <div class="tl-it" data-a><span class="tl-m">Jun</span><i class="tl-p"></i><b>ProCoach no ar</b><p>Primeiras aulas registradas no nosso sistema: grade, presença e professores.</p></div>
-      <div class="tl-it" data-a><span class="tl-m">Jul</span><i class="tl-p"></i><b>Seletiva</b><p>Treinamento Competitivo Juvenil: 27 jovens de 11 a 15 anos inscritos.</p></div>
-      <div class="tl-it" data-a><span class="tl-m">Set</span><i class="tl-p"></i><b>Pesquisa e reposição</b><p>60 associados responderam a pesquisa. Primeiro link de reposição no ar em 22/09.</p></div>
-      <div class="tl-it" data-a><span class="tl-m">Out</span><i class="tl-p"></i><b>Link oficial</b><p>Desde 29/10 o próprio aluno marca a reposição direto na grade regular.</p></div>
-      <div class="tl-it" data-a><span class="tl-m">Nov</span><i class="tl-p"></i><b>Equipe renovada e torneio</b><p>Quatro professores de alto nível e o Mixed Doubles Challenge em 15/11.</p></div>
-      <div class="tl-it tl-hoje" data-a><span class="tl-m">Dez</span><i class="tl-p"></i><b>Rumo a 2027</b><p>Fechamento da temporada e o plano do próximo ano.</p></div>
+    <h2 class="h" data-a>De fevereiro a dezembro,<br><em>passo a passo.</em></h2>
+    <div class="tl">
+      <div class="tl-it" data-a><span class="tl-m">Fev</span><b>Soft open</b><p>Início das aulas no modo soft open, ainda antes da abertura oficial.</p></div>
+      <div class="tl-it" data-a><span class="tl-m">Mar</span><b>Primeira clínica</b><p>O primeiro evento Procopio no Beyond.</p></div>
+      <div class="tl-it" data-a><span class="tl-m">Jun</span><b>Abertura oficial</b><p>Operação completa com a abertura do clube: aulas de segunda a sábado e o nosso sistema no ar.</p></div>
+      <div class="tl-it" data-a><span class="tl-m">Jul</span><b>Seletiva</b><p>Treinamento Competitivo Juvenil: 27 jovens de 11 a 15 anos inscritos.</p></div>
+      <div class="tl-it" data-a><span class="tl-m">Set</span><b>Pesquisa e primeiro link</b><p>60 associados responderam a pesquisa. Primeiro link de reposição no ar em 22/09.</p></div>
+      <div class="tl-it" data-a><span class="tl-m">Out</span><b>Reposição automatizada</b><p>Desde 29/10, reposição via link automatizado, direto na grade regular.</p></div>
+      <div class="tl-it" data-a><span class="tl-m">Nov</span><b>Equipe renovada e torneio</b><p>Quatro professores de alto nível e o Mixed Doubles Challenge.</p></div>
+      <div class="tl-it tl-hoje" data-a><span class="tl-m">Dez</span><b>Rumo a 2027</b><p>Fechamento da temporada e o plano do próximo ano.</p></div>
     </div>
   </div>
 </section>
 
-<!-- 04 NÚMEROS -->
+<!-- 03 NÚMEROS -->
 <section class="sl sl-num" data-cap="02 · Os números">
   <div class="fr">
     <div class="num-cab">
-      <span class="k" data-a>02 · Os números</span>
-      <h2 class="h" data-a>Seis meses de operação<br><em>registrados aula a aula.</em></h2>
+      <div>
+        <span class="k" data-a>02 · Os números</span>
+        <h2 class="h" data-a>Seis meses de operação,<br><em>registrados aula a aula.</em></h2>
+      </div>
+      <p class="nota" data-a>Tênis, padel e squash da Procopio no Beyond, de junho a 03/12/2026. Cadastros duplicados (mesmo aluno com grafias diferentes) unificados.</p>
     </div>
     <div class="num-grade">
-      <div class="nc" data-a><b data-count="544">0</b><span>pessoas diferentes em aula</span><small>473 matriculadas, as demais em experimental, avulsa ou reposição (jun a 03/12)</small></div>
-      <div class="nc" data-a><b data-count="5264" data-fmt="mil">0</b><span>aulas dadas</span><small>Todas com presença registrada no sistema</small></div>
-      <div class="nc" data-a><b data-count="305">0</b><span>alunos matriculados por mês</span><small>Média de outubro e novembro, +69% sobre julho</small></div>
-      <div class="nc nc-destaque" data-a><b data-count="65" data-suf="%">0</b><span>de ocupação</span><small>Vagas preenchidas na grade de tênis, contando as turmas vazias (nov e dez)</small></div>
-      <div class="nc" data-a><b data-count="302">0</b><span>agendamentos pelo link</span><small>Feitos pelo próprio aluno, desde 22/09</small></div>
+      <div class="nc" data-a><b data-count="501">0</b><span>pessoas atendidas</span><small>435 matriculadas; as demais vieram em experimental, avulsa ou reposição</small></div>
+      <div class="nc" data-a><b data-count="3588">0</b><span>aulas realizadas</span><small>Com aluno em quadra e presença registrada, sem contar feriados</small></div>
+      <div class="nc" data-a><b data-count="297">0</b><span>alunos matriculados por mês</span><small>Média de outubro e novembro, +69% sobre julho</small></div>
+      <div class="nc nc-destaque" data-a><b data-count="65" data-suf="%">0</b><span>de ocupação</span><small>Vagas preenchidas na grade de tênis, contando as turmas vazias</small></div>
+      <div class="nc" data-a><b data-count="302">0</b><span>reposições agendadas</span><small>Pelo próprio associado, via link, desde 22/09</small></div>
       <div class="nc" data-a><b data-count="43" data-pre="+">0</b><span>NPS</span><small>57% deram nota 9 ou 10 e só 13% deram até 6 (60 respostas)</small></div>
     </div>
   </div>
 </section>
 
-<!-- 05 EVOLUÇÃO -->
+<!-- 04 EVOLUÇÃO -->
 <section class="sl sl-evo" data-cap="02 · Os números">
   <div class="fr">
-    <div class="evo-cab">
-      <div>
-        <span class="k" data-a>Evolução mês a mês</span>
-        <h2 class="h" data-a>A quadra<br><em>foi enchendo.</em></h2>
-      </div>
-      <div class="evo-lado" data-a>
-        <div class="evo-big"><b>+69%</b><span>de alunos matriculados entre julho e novembro</span></div>
-        <p>Crescimento mesmo com <b>537 aulas canceladas por chuva</b> de agosto a novembro.</p>
-        <div class="leg"><span><i class="lg-t"></i>Tênis</span><span><i class="lg-o"></i>Padel e squash</span><span><i class="lg-l"></i>Inscrições (planos contratados)</span></div>
-      </div>
+    <div class="evo-esq">
+      <span class="k" data-a>Evolução mês a mês</span>
+      <h2 class="h" data-a>A quadra<br><em>foi enchendo.</em></h2>
+      <div class="evo-big" data-a><b>+69%</b><span>de alunos matriculados entre julho e novembro, de <strong>176 para 298</strong> alunos</span></div>
+      <p data-a>Crescimento mesmo com <b>539 aulas canceladas por chuva</b> de agosto a novembro.</p>
+      <div class="leg" data-a><span><i class="lg-t"></i>Tênis</span><span><i class="lg-o"></i>Padel e squash</span><span><i class="lg-c"></i>Aulas canceladas por chuva</span></div>
     </div>
     <div class="evo-graf" id="evo" data-a></div>
-    <p class="nota-pe" data-a>* Dezembro: dados até 03/12/2026 (matrículas vigentes). Junho ficou de fora por ser o mês de implantação do sistema. Fonte: ProCoach, só alunos matriculados (sem experimental, avulsa ou reposição); quem faz 2x por semana conta como 1 inscrição.</p>
+    <p class="nota-pe" data-a>Alunos matriculados com aula no mês (sem experimental, avulsa ou reposição), cada pessoa contada uma vez. Junho ficou de fora por ser o mês de implantação; dezembro, por ter só 3 dias até o fechamento.</p>
   </div>
 </section>
 
-<!-- 06 MAPA DE CALOR -->
+<!-- 05 MAPA DE CALOR -->
 <section class="sl sl-mapa" data-cap="03 · Quem joga e quando">
   <div class="fr">
     <div class="mapa-cab">
@@ -168,7 +157,10 @@
       <p class="lead lead-p" data-a>Ocupação das turmas de tênis por dia e horário. <b>457 de 706 vagas</b> preenchidas, contando também as turmas vazias.</p>
     </div>
     <div class="mapa-corpo">
-      <div class="heat" id="heat" data-a></div>
+      <div>
+        <div class="heat" id="heat" data-a></div>
+        <div class="heat-leg" data-a><span><i class="hl-cheio"></i>Lotada (100%)</span><span><i class="hl-forte"></i>Quase cheia (80 a 99%)</span><span><i class="hl-fraco"></i>Abaixo de 80%</span><span><i class="hl-vz"></i>Sem turma no horário</span></div>
+      </div>
       <div class="faixas">
         <div class="fx" data-a><span>Manhã cedo · 6h a 9h</span><b>80%</b><i style="--v:80%"></i></div>
         <div class="fx" data-a><span>Noite · 18h a 21h</span><b>70%</b><i style="--v:70%"></i></div>
@@ -176,30 +168,33 @@
         <div class="fx fx-oport" data-a><span>Meio do dia · 10h a 14h</span><b>54%</b><i style="--v:54%"></i><small>Meio do dia e tarde: onde cabe crescer, com Kids, Senior e novas turmas.</small></div>
       </div>
     </div>
-    <div class="heat-leg" data-a><span>0%</span><i></i><span>100%</span><em>▨ cinza: sem turma no horário (0%)</em></div>
-    <p class="nota-pe" data-a>Base: novembro e dezembro de 2026 juntos, para não apagar horário que ficou vazio por pouco tempo. Turmas sem aluno entram com 0%. Vagas: grupo 4, Kids 6 a 8, individual 1 (aula individual com 1 aluno = 100%).</p>
+    <p class="nota-pe" data-a>Base: novembro e dezembro de 2026. Vagas por turma: grupo 4, Kids 6 a 8, individual 1 (aula individual com 1 aluno = 100%).</p>
   </div>
 </section>
 
-<!-- 07 REPOSIÇÃO -->
+<!-- 06 REPOSIÇÃO -->
 <section class="sl sl-repo" data-cap="04 · Reposição e satisfação">
   <div class="fr">
     <div class="repo-txt">
       <span class="k" data-a>04 · Reposição</span>
-      <h2 class="h" data-a>Do WhatsApp<br><em>para o link.</em></h2>
-      <p class="lead" data-a>A chuva de setembro virou o nosso maior teste. Em vez de remarcar uma a uma, criamos um link em que o próprio associado escolhe o horário.</p>
-      <div class="chips" data-a><span>O aluno escolhe</span><span>Nível igual ou 1 abaixo</span><span>Prazo de 60 dias</span><span>Chuva e falta justificada</span><span>Lista de espera</span><span>Sem atendente no meio</span></div>
+      <h2 class="h" data-a>Reposição <em>automática.</em></h2>
+      <div class="repo-big" data-a><b data-count="302">0</b><span>reposições agendadas de forma automatizada, pelo próprio associado</span></div>
+      <p class="lead" data-a>Com o link de reposição, o associado escolhe o horário sozinho, sem depender de mensagem ou atendente. A satisfação subiu junto.</p>
+      <p class="repo-frase" data-a>Num ano de muita chuva, a iniciativa trouxe conforto para muitos associados que estavam insatisfeitos e chegaram a pensar em cancelar.</p>
     </div>
-    <div class="repo-num">
-      <div class="rn rn-1" data-a><b data-count="73">0</b><span>agendamentos<br>no primeiro dia</span><small>22/09, o dia em que o link foi ao ar</small></div>
-      <div class="rn" data-a><b data-count="194">0</b><span>na rodada da chuva</span><small>Setembro e outubro, 169 associados</small></div>
-      <div class="rn" data-a><b data-count="108">0</b><span>pelo link oficial</span><small>Desde 29/10, direto na grade regular</small></div>
-      <div class="rn rn-tot" data-a><b data-count="302">0</b><span>reposições e aulas-presente em 10 semanas</span></div>
+    <div class="regras">
+      <div class="rg rg-x" data-a><b>60 dias</b><span><strong>Prazo para repor</strong>Cada aula perdida vira um crédito válido por 60 dias.</span></div>
+      <div class="rg" data-a><b>Chuva e falta justificada</b><span>As duas geram crédito de reposição.</span></div>
+      <div class="rg" data-a><b>Nível igual ou 1 abaixo</b><span>Sempre em turma compatível, kids com kids e adultos com adultos.</span></div>
+      <div class="rg" data-a><b>Próximos 7 dias</b><span>Agendamento até 2h antes da aula.</span></div>
+      <div class="rg" data-a><b>Aviso de falta abre vaga</b><span>Quem avisa libera o lugar para outro associado repor.</span></div>
+      <div class="rg" data-a><b>Lista de espera</b><span>Turma cheia? O associado entra na fila e é avisado.</span></div>
+      <div class="rg" data-a><b>Choveu na reposição?</b><span>O crédito volta automaticamente.</span></div>
     </div>
   </div>
 </section>
 
-<!-- 08 PESQUISA -->
+<!-- 07 PESQUISA -->
 <section class="sl sl-pesq" data-cap="04 · Reposição e satisfação">
   <div class="fr">
     <div class="pq-esq">
@@ -211,7 +206,7 @@
         <div class="nps-esc"><span>-100</span><span>+100</span></div>
       </div>
       <p class="pq-sub" data-a><b>60 respostas</b> · nota média <b>8,5</b> de 10</p>
-      <p class="pq-exp" data-a>O NPS mede a recomendação: <b>% de notas 9 e 10</b> (57%) <b>menos % de notas 0 a 6</b> (13%). Vai de -100 a +100; qualquer valor acima de zero significa mais fãs do que críticos.</p>
+      <p class="pq-exp" data-a>O NPS mede a recomendação: <b>% de notas 9 e 10</b> (57%) <b>menos % de notas 0 a 6</b> (13%). Vai de -100 a +100; acima de zero significa mais fãs do que críticos.</p>
     </div>
     <div class="pq-meio">
       <span class="k k-s" data-a>Professores, de 1 a 5</span>
@@ -228,7 +223,7 @@
           <li><b>Reposição mais fácil</b><span>Link de reposição</span></li>
           <li><b>Bolas novas</b><span>Clube passou a fornecer</span></li>
           <li><b>Quadras melhores</b><span>Manutenção mais rápida</span></li>
-          <li><b>Ranking e eventos</b><span>Torneio e ranking 2027</span></li>
+          <li><b>Ranking e eventos</b><span>Torneios e ranking 2027</span></li>
         </ul>
       </div>
     </div>
@@ -241,9 +236,9 @@
   </div>
 </section>
 
-<!-- 09 EQUIPE -->
-<section class="sl sl-equipe" data-cap="05 · Equipe e eventos">
-  <div class="bg kb"><img src="/beyond2026/img/beyond-aula.webp" alt=""></div>
+<!-- 08 EQUIPE -->
+<section class="sl sl-equipe esc" data-cap="05 · Equipe e eventos">
+  <div class="bg kb"><img src="/beyond2026/img/equipe.webp" alt=""></div>
   <div class="veu veu-esq"></div>
   <div class="fr">
     <div class="eq-txt">
@@ -260,7 +255,7 @@
   </div>
 </section>
 
-<!-- 10 EVENTOS -->
+<!-- 09 EVENTOS -->
 <section class="sl sl-ev" data-cap="05 · Equipe e eventos">
   <div class="fr">
     <div class="ev-cab">
@@ -279,7 +274,7 @@
   </div>
 </section>
 
-<!-- 11 O QUE MELHOROU -->
+<!-- 10 O QUE MELHOROU -->
 <section class="sl sl-bom" data-cap="06 · O que melhorou">
   <div class="fr">
     <span class="k" data-a>06 · O que melhorou</span>
@@ -301,23 +296,41 @@
   </div>
 </section>
 
-<!-- 12 PONTOS DE ATENÇÃO -->
-<section class="sl sl-crit" data-cap="06 · O que ainda trava">
+<!-- 11 PONTOS DE ATENÇÃO -->
+<section class="sl sl-crit" data-cap="06 · Próximos ajustes">
   <div class="fr">
-    <div class="crit-cab">
-      <span class="k" data-a>Pontos de atenção</span>
-      <h2 class="h" data-a>O que ainda <em>trava a operação.</em></h2>
-    </div>
+    <span class="k" data-a>Pontos de atenção</span>
+    <h2 class="h" data-a>O que podemos<br><em>ajustar juntos.</em></h2>
     <div class="crit-grade">
-      <article class="cr" data-a><b class="cr-n">01</b><h3>Comunicação com o concierge</h3><p>Aulas experimentais lançadas em turmas lotadas e vagas prometidas que não cabiam na grade, por falta de entendimento das regras do tênis.</p><div class="cr-prop"><span>Proposta</span>Concierge consulta a grade em tempo real no nosso sistema e a experimental passa a ser agendada pelo link.</div></article>
-      <article class="cr" data-a><b class="cr-n">02</b><h3>Canal da coordenação</h3><p>Muitas vezes o contato da coordenação foi passado ao associado para tratar de valores e vagas. Esse canal é para reposições, aulas e professores.</p><div class="cr-prop"><span>Proposta</span>Valores e matrículas com o clube. Aula, nível e professor com a Procopio.</div></article>
-      <article class="cr" data-a><b class="cr-n">03</b><h3>Quadra coberta</h3><p>Ainda é um tema polêmico: o associado vê a coberta vazia em dia de chuva e reclama com a gente por não podermos usar. Foi a crítica mais citada na pesquisa.</p><div class="cr-prop"><span>Proposta</span>Definir com o clube uma regra clara para dias de chuva e comunicá-la aos associados.</div></article>
-      <article class="cr" data-a><b class="cr-n">04</b><h3>Sistema Multiclubes</h3><p>Difícil de entender, ruim para extrair relatórios e organizar a grade. Perde-se muito tempo com trabalho manual. Os próprios atendentes pedem o login do nosso sistema para acompanhar aulas e inscritos do tênis.</p><div class="cr-prop"><span>Proposta</span>Usar o nosso sistema como fonte oficial da grade e das turmas de tênis.</div></article>
+      <article class="cr" data-a><b class="cr-n">01</b><h3>Experimentais e vagas</h3><p>Algumas experimentais foram marcadas em turmas lotadas ou em nível diferente, porque as regras de nível e vaga do tênis são bem específicas.</p><div class="cr-prop"><span>Proposta</span>A experimental passa a ser agendada pelo link, já na turma certa e só onde há vaga.</div></article>
+      <article class="cr" data-a><b class="cr-n">02</b><h3>Canal da coordenação</h3><p>O contato da coordenação às vezes chega ao associado para tratar de valores e matrículas. Esse canal foi pensado para aulas, reposições e professores.</p><div class="cr-prop"><span>Proposta</span>Valores e matrículas com o clube. Aula, nível e professor com a Procopio.</div></article>
+      <article class="cr" data-a><b class="cr-n">03</b><h3>Quadra coberta</h3><p>Em dia de chuva o associado vê a coberta disponível e pergunta por que a aula não acontece lá. Foi o tema mais citado na pesquisa.</p><div class="cr-prop"><span>Proposta</span>Definir com o clube uma regra clara para dias de chuva e comunicá-la aos associados.</div></article>
+      <article class="cr" data-a><b class="cr-n">04</b><h3>Grade de tênis em tempo real</h3><p>O tênis tem particularidades: cada turma reúne níveis diferentes e muda com frequência, seja pela evolução dos alunos, seja por ajustes pedidos pelos professores. Nosso sistema faz esses ajustes em tempo real, sem impacto para o associado.</p><div class="cr-prop"><span>Proposta</span>Compartilhar com a equipe do clube a grade e os inscritos sempre atualizados, direto do nosso sistema.</div></article>
     </div>
   </div>
 </section>
 
-<!-- 13 SISTEMA -->
+<!-- 11b AULAS DESMEMBRADAS -->
+<section class="sl sl-desm" data-cap="06 · Próximos ajustes">
+  <div class="fr">
+    <div class="ds-esq">
+      <span class="k" data-a>Formato das aulas · proposta 2027</span>
+      <h2 class="h" data-a>Aulas desmembradas,<br><em>mais liberdade.</em></h2>
+      <p class="lead" data-a>O formato fechado de 2x por semana é hoje uma das reclamações mais frequentes dos associados. Muitos não conseguem manter os dois dias fixos e acabam faltando ou pensando em sair.</p>
+      <div class="ds-comp">
+        <div class="ds-c" data-a><span class="antes">Hoje</span><b>Pacote engessado</b><p>Dois dias fixos por semana, contratados juntos.</p></div>
+        <div class="ds-c ds-c-x" data-a><span class="agora">Proposta</span><b>Aulas desmembradas</b><p>Cada dia de aula contratado separadamente: o associado monta a semana do jeito que cabe na rotina.</p></div>
+      </div>
+    </div>
+    <div class="ds-dir">
+      <div class="ds-ano ds-ano-x" data-a><span class="ds-a">2027</span><b>Sem acréscimo na mensalidade</b><p>O novo formato entra sem reajuste, para o associado sentir o ganho de flexibilidade.</p></div>
+      <div class="ds-ano" data-a><span class="ds-a">2028</span><b>Reajuste da mensalidade</b><p>O acréscimo fica para 2028, já com o novo formato consolidado.</p></div>
+      <p class="ds-obs" data-a><b>*</b> Avaliar a manutenção ou o aumento do valor da aula individual.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 12 SISTEMA -->
 <section class="sl sl-sis" data-cap="07 · Nossa tecnologia">
   <div class="fr">
     <div class="sis-txt">
@@ -325,10 +338,11 @@
       <h2 class="h" data-a>Criamos o nosso<br><em>próprio sistema.</em></h2>
       <p class="lead" data-a>Para dar conta da operação, construímos um sistema de gestão feito para o tênis. E a cada mês ele fica melhor.</p>
       <div class="sis-num" data-a>
-        <div><b data-count="12700" data-fmt="mil" data-pre="+">0</b><span>presenças registradas</span></div>
-        <div><b data-count="620">0</b><span>alunos cadastrados</span></div>
-        <div><b data-count="10500" data-fmt="mil" data-pre="+">0</b><span>aulas na agenda</span></div>
+        <div><b data-count="5441">0</b><span>presenças registradas</span></div>
+        <div><b data-count="3588">0</b><span>aulas realizadas</span></div>
+        <div><b data-count="501">0</b><span>alunos atendidos</span></div>
       </div>
+      <p class="sis-pe" data-a>Mesma base da página de números: Procopio no Beyond, junho a 03/12/2026.</p>
     </div>
     <div class="mods">
       <div class="md" data-a><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg><b>Grade e presença</b><span>Cada aula, professor e aluno</span></div>
@@ -343,21 +357,33 @@
   </div>
 </section>
 
-<!-- 14 RENOMEAÇÃO -->
-<section class="sl sl-nome" data-cap="07 · Nossa tecnologia">
-  <div class="bg kb"><img src="/beyond2026/img/hero-saibro.webp" alt=""></div>
-  <div class="veu veu-forte"></div>
+<!-- 13 NOME -->
+<section class="sl sl-nome esc marinho" data-cap="07 · Nossa tecnologia">
   <div class="fr">
-    <span class="k" data-a>Em breve</span>
-    <div class="nome-troca">
-      <div class="nome-velho" id="nome-velho">ProCoach</div>
-      <div class="nome-novo" id="nome-novo"><span class="lockup"><img src="/beyond2026/img/simbolo@4x.png" alt="" class="lk-s"><img src="/beyond2026/img/wordmark@4x.png" alt="Procopio" class="lk-w"></span><em>Tech</em></div>
+    <span class="k" data-a>Nosso sistema ganha a marca Procopio</span>
+    <h2 class="h" data-a>Três caminhos <em>para o nome.</em></h2>
+    <div class="nome-grade">
+      <article class="nm nm-lab" data-nm>
+        <span class="nm-l">Opção A</span>
+        <div class="nm-marca"><img src="/beyond2026/img/simbolo@4x.png" alt=""><span class="nm-nome">Procopio<br>Lab</span></div>
+        <p><b>Laboratório de evolução</b>Tecnologia e método: o lugar onde a evolução de cada aluno é medida e acompanhada.</p>
+      </article>
+      <article class="nm nm-play" data-nm>
+        <span class="nm-l">Opção B</span>
+        <div class="nm-marca"><img src="/beyond2026/img/simbolo@4x.png" alt=""><span class="nm-nome">Procopio<br>Play</span></div>
+        <p><b>Energia de jogo</b>Leve e digital, fala com o aluno que vive o app, o ranking, os pontos e os torneios.</p>
+      </article>
+      <article class="nm nm-club" data-nm>
+        <span class="nm-l">Opção C</span>
+        <div class="nm-marca"><img src="/beyond2026/img/simbolo@4x.png" alt=""><span class="nm-nome">Procopio<br>Club</span></div>
+        <p><b>Pertencimento</b>Comunidade, eventos e benefícios: o nome de quem faz parte do tênis no clube.</p>
+      </article>
     </div>
-    <p class="lead nome-lead" data-a>O ProCoach passa a se chamar <b>Procopio Tech</b>: a tecnologia da Procopio, com a nossa marca, no site, no sistema e no aplicativo do aluno.</p>
+    <p class="nome-pe" data-a>O ProCoach passa a levar a marca Procopio no site, no sistema e no aplicativo do aluno. <b>Três opções para a escolha do George.</b></p>
   </div>
 </section>
 
-<!-- 15 2027 · EXPERIÊNCIA -->
+<!-- 14 2027 · EXPERIÊNCIA -->
 <section class="sl sl-exp" data-cap="08 · 2027">
   <div class="fr">
     <div class="exp-txt">
@@ -377,21 +403,90 @@
   </div>
 </section>
 
-<!-- 16 AVALIAÇÃO -->
+<!-- 15 AVALIAÇÃO -->
 <section class="sl sl-aval" data-cap="08 · 2027">
   <div class="fr">
     <div class="av-txt">
       <span class="k" data-a>Avaliação técnica</span>
       <h2 class="h" data-a>A evolução<br><em>que dá para ver.</em></h2>
-      <p class="lead" data-a>O professor avalia cada fundamento ao longo do semestre. O associado acompanha no celular e recebe o relatório com os próximos passos.</p>
-    </div>
-    <div class="av-card" data-a>
-      <div class="avc-cab"><div><span class="k k-s">Relatório de evolução · exemplo</span><b>Associado Beyond</b><small>Intermediário 1 · 2º semestre</small></div><div class="avc-nota"><b data-count="7.4" data-dec="1">0</b><span>nota geral</span></div></div>
-      <div class="avc-corpo">
-        <svg viewBox="0 0 320 300" class="radar" id="radar"></svg>
-        <div class="avc-lista" id="avc-lista"></div>
+      <p class="lead" data-a>O professor avalia cada fundamento ao longo do semestre. O associado recebe um relatório completo, como este, e acompanha tudo no celular.</p>
+      <div class="av-itens" data-a>
+        <div><b>01</b><span>Nota geral, pontuação e colocação no Ranking</span></div>
+        <div><b>02</b><span>Notas por fundamento, com gráfico</span></div>
+        <div><b>03</b><span>Presenças e faltas do semestre</span></div>
+        <div><b>04</b><span>Conquistas e metas alcançadas</span></div>
+        <div><b>05</b><span>Parecer do professor e próximo passo</span></div>
       </div>
-      <div class="avc-pe"><span class="tag">Próximo passo</span>Ganhar regularidade no segundo saque para subir ao Intermediário 2.</div>
+    </div>
+    <div class="pag" data-a>
+      <div class="pag-cab">
+        <div class="pag-marcas"><span class="lockup"><img src="/beyond2026/img/simbolo-k.png" alt="" class="lk-s"><img src="/beyond2026/img/wordmark-k.png" alt="Procopio" class="lk-w"></span><i>×</i><img src="/beyond2026/img/beyond-k.png" alt="Beyond" class="bey"></div>
+        <div class="faixa4"><i></i><i></i><i></i><i></i></div>
+      </div>
+      <span class="pag-tit">Relatório de evolução · 2º semestre de 2026</span>
+      <div class="pag-aluno">
+        <img src="/beyond2026/img/aluno.webp" alt="">
+        <div><h3>Rafael Andrade</h3><small>Intermediário 1 · terças e quintas, 19h<br>Prof. responsável: equipe Procopio</small></div>
+        <div class="pag-nota"><b data-count="7.4" data-dec="1">0</b><span>nota geral</span></div>
+      </div>
+      <div class="pag-kpi">
+        <div><b>1.240</b><span>Pontuação Procopio</span></div>
+        <div><b>3º lugar</b><span>Ranking Intermediário 1</span></div>
+        <div><b>90%</b><span>de presença no semestre</span></div>
+      </div>
+      <div class="pag-meio">
+        <svg viewBox="0 0 320 300" class="radar" id="radar"></svg>
+        <div><div class="pag-sec">Notas por fundamento</div><div class="avc-lista" id="avc-lista"></div></div>
+      </div>
+      <div class="pag-duo">
+        <div>
+          <div class="pag-sec">Presenças x faltas</div>
+          <div class="freq">
+            <svg viewBox="0 0 86 86"><circle cx="43" cy="43" r="34" fill="none" stroke="#E4E1DB" stroke-width="10"/><circle cx="43" cy="43" r="34" fill="none" stroke="#1B293D" stroke-width="10" stroke-dasharray="193.3 213.6" transform="rotate(-90 43 43)" stroke-linecap="round"/><text x="43" y="49" text-anchor="middle" font-size="18" font-family="Lexend" fill="#1A1818">38/42</text></svg>
+            <div class="freq-t"><b>38 presenças · 4 faltas</b><span>3 faltas avisadas com antecedência</span><span>4 reposições feitas pelo link</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="pag-sec">Conquistas e metas</div>
+          <div class="conq"><span>30 aulas no semestre</span><span>Meta do saque batida</span><span>Top 3 do Ranking</span><span>Mixed Doubles 2026</span></div>
+        </div>
+      </div>
+      <p class="pag-texto"><b>Parecer do professor:</b> Rafael evoluiu muito no forehand e na leitura de jogo, e a frequência alta fez diferença. <b>Próximo passo:</b> ganhar regularidade no segundo saque para subir ao Intermediário 2.</p>
+      <div class="pag-pe"><span>Exemplo ilustrativo · nome e dados fictícios</span><span>procopio · relatório do aluno</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 PONTUAÇÃO -->
+<section class="sl sl-pts" data-cap="08 · 2027">
+  <div class="fr">
+    <div class="pts-esq">
+      <span class="k" data-a>Pontos Procopio</span>
+      <h2 class="h" data-a>Cada atitude <em>vale pontos.</em></h2>
+      <div class="pts-tab" data-a>
+        <div class="pt-l"><span>Avisou com 48h que vai faltar<small>A vaga abre com folga para a reposição de outro associado</small></span><b>25<em>pts</em></b></div>
+        <div class="pt-l"><span>Avisou com 24h que vai faltar<small>Ainda dá tempo de outro aluno repor</small></span><b>10<em>pts</em></b></div>
+        <div class="pt-l"><span>Check-in 24h antes confirmando presença<small>O professor consegue planejar a aula</small></span><b>5<em>pts</em></b></div>
+        <div class="pt-l"><span>Participou de um evento Procopio</span><b>30<em>pts</em></b></div>
+        <div class="pt-l"><span>Desbloqueou uma conquista<small>Cada conquista</small></span><b>10<em>pts</em></b></div>
+        <div class="pt-l"><span>Inscreveu-se no Ranking</span><b>50<em>pts</em></b></div>
+      </div>
+      <div class="pts-fluxo" data-a><span>Avisou a falta</span><i>→</i><span>Vaga aberta</span><i>→</i><span>Reposição automática</span></div>
+    </div>
+    <div class="pts-dir">
+      <div class="cartao" data-a>
+        <div class="cartao-topo"><span class="lockup"><img src="/beyond2026/img/simbolo@4x.png" alt="" class="lk-s"><img src="/beyond2026/img/wordmark@4x.png" alt="Procopio" class="lk-w"></span><span>Membro</span></div>
+        <div class="cartao-nome">Rafael Andrade</div>
+        <div class="cartao-saldo"><span class="cartao-num" data-count="1240">0</span><span class="cartao-rot">pontos</span></div>
+        <div class="cartao-barra"><i id="cartao-barra"></i></div>
+        <div class="cartao-meta"><span>Próxima recompensa: aula grátis</span><span>1.240 / 1.500</span></div>
+      </div>
+      <div class="trocas" data-a>
+        <div class="troca"><b>Aulas</b>grátis e extras</div>
+        <div class="troca"><b>Prêmios</b>com parceiros</div>
+        <div class="troca"><b>Experiências</b>eventos e clínicas</div>
+      </div>
+      <p class="lead" data-a style="margin-top:0;font-size:20px;max-width:600px;text-align:center">Objetivo: um associado <b>mais presente e ativo</b>. Os pontos ficam no cartão fidelidade do app e podem ser trocados por aulas ou prêmios com parceiros.</p>
     </div>
   </div>
 </section>
@@ -399,49 +494,50 @@
 <!-- 17 RANKING -->
 <section class="sl sl-rank" data-cap="08 · 2027">
   <div class="fr">
-    <div class="rk-cab">
-      <span class="k" data-a>Ranking e Pontos Procopio</span>
-      <h2 class="h" data-a>Cada atitude<br><em>vale pontos.</em></h2>
-    </div>
-    <div class="rk-grade">
-      <div class="rk-tab" data-a>
-        <div class="rk-t"><span>Ranking · Intermediário 1</span><span>pts</span></div>
-        <div class="rk-l rk-1"><b>1</b><span>Associado A</span><i>1.240</i></div>
-        <div class="rk-l rk-2"><b>2</b><span>Associado B</span><i>1.185</i></div>
-        <div class="rk-l rk-3"><b>3</b><span>Associado C</span><i>1.090</i></div>
-        <div class="rk-l"><b>4</b><span>Associado D</span><i>980</i></div>
-        <div class="rk-l"><b>5</b><span>Associado E</span><i>945</i></div>
-        <small>Um ranking por nível: todo mundo disputa com quem joga parecido.</small>
+    <div class="rk-esq">
+      <span class="k" data-a>Ranking Procopio</span>
+      <h2 class="h" data-a>Disputa saudável,<br><em>o ano inteiro.</em></h2>
+      <p class="lead" data-a>Os inscritos marcam os jogos entre si, no horário que preferirem. Vencedor e perdedor somam pontos: quem joga mais, sobe mais.</p>
+      <div class="rk-cards">
+        <div class="rkc rkc-x" data-a><b>R$ 50</b><span>por mês, mensalidade do Ranking</span></div>
+        <div class="rkc" data-a><b>Jogos livres</b><span>Marcados entre os próprios inscritos</span></div>
+        <div class="rkc" data-a><b>Todo jogo pontua</b><span>Vitória vale mais, mas a derrota também soma</span></div>
+        <div class="rkc" data-a><b>Por nível</b><span>Cada um disputa com quem joga parecido</span></div>
       </div>
-      <div class="rk-pts" data-a>
-        <div class="pt-l"><span>Presença em cada aula</span><b>+10</b></div>
-        <div class="pt-l"><span>Avisou a falta com 2 dias de antecedência</span><b>+5</b></div>
-        <div class="pt-l"><span>Participou de um evento Procopio</span><b>+30</b></div>
-        <div class="pt-l"><span>Desbloqueou uma conquista</span><b>+20</b></div>
-        <div class="pt-troca">Pontos viram <b>aulas grátis</b> e <b>prêmios</b>.</div>
+    </div>
+    <div class="rk-dir">
+      <div class="rk-tab" data-a>
+        <div class="rk-t"><span>Ranking · Intermediário 1</span><span>jogos · pts</span></div>
+        <div class="rk-l rk-1"><b>1</b><span>Associado A</span><small>18 jogos</small><i>1.340</i></div>
+        <div class="rk-l rk-2"><b>2</b><span>Associado B</span><small>16 jogos</small><i>1.285</i></div>
+        <div class="rk-l rk-3"><b>3</b><span>Associado C</span><small>17 jogos</small><i>1.240</i></div>
+        <div class="rk-l"><b>4</b><span>Associado D</span><small>12 jogos</small><i>980</i></div>
+        <div class="rk-l"><b>5</b><span>Associado E</span><small>11 jogos</small><i>945</i></div>
       </div>
       <div class="rk-final" data-a>
-        <img src="/beyond2026/img/beyond-dupla.webp" alt="">
-        <div><span class="k k-s">Fim de temporada</span><b>Finais do Ranking</b><p>Um evento de encerramento com as finais de cada nível, no Beyond.</p></div>
+        <img src="/beyond2026/img/festival.webp" alt="">
+        <div><span class="k k-s">Dezembro</span><b>Festival do Ranking</b><p>No fim do ano, os melhores colocados de cada nível disputam as finais, com premiação.</p></div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- 18 CALENDÁRIO 2027 -->
-<section class="sl sl-cal" data-cap="08 · 2027">
-  <div class="bg kb"><img src="/beyond2026/img/beyond-quadra.webp" alt=""></div>
+<section class="sl sl-cal esc" data-cap="08 · 2027">
+  <div class="bg kb"><img src="/beyond2026/img/calendario.webp" alt=""></div>
   <div class="veu veu-forte"></div>
   <div class="fr">
     <span class="k" data-a>Calendário 2027</span>
     <h2 class="h" data-a>O ano que vem<br><em>já tem agenda.</em></h2>
     <div class="cal">
-      <div class="cl" data-a><span class="cl-m">Março<i>sugestão</i></span><b>1º Torneio Interno de Tênis</b><p>Individual e por nível. Um pedido frequente dos associados.</p></div>
-      <div class="cl cl-x" data-a><span class="cl-m">Maio<i>sugestão</i></span><b>Clínica IMG Academy</b><p>Dois dias com treinadores dos Estados Unidos no Beyond.</p></div>
-      <div class="cl" data-a><span class="cl-m">O ano todo</span><b>Ranking e Pontos</b><p>Temporada com pontuação, conquistas e recompensas.</p></div>
-      <div class="cl" data-a><span class="cl-m">O ano todo</span><b>Interclubes</b><p>Associados defendendo as cores do Beyond fora de casa.</p></div>
-      <div class="cl" data-a><span class="cl-m">Dezembro</span><b>Finais do Ranking</b><p>O grande evento de encerramento da temporada.</p></div>
+      <div class="cl" data-a><span class="cl-m">Março</span><b>1º Torneio Interno de Tênis</b><p>Individual e por nível. Um pedido frequente dos associados.</p></div>
+      <div class="cl cl-x" data-a><span class="cl-m">Maio</span><b>Clínica IMG Academy</b><p>Dois dias com treinadores dos Estados Unidos no Beyond.</p></div>
+      <div class="cl" data-a><span class="cl-m">Junho</span><b>Torneio Infantil Interno</b><p>A garotada das turmas Kids em quadra, com festa para as famílias.</p></div>
+      <div class="cl" data-a><span class="cl-m">Setembro</span><b>Torneio Interno · 2ª edição</b><p>A segunda etapa do ano, valendo pontos para o Ranking.</p></div>
+      <div class="cl" data-a><span class="cl-m">Outubro</span><b>Torneio Infantil Interno · 2ª edição</b><p>Mês das crianças, com uma nova etapa para os Kids.</p></div>
+      <div class="cl cl-x" data-a><span class="cl-m">Dezembro</span><b>Festival do Ranking</b><p>Finais com os melhores de cada nível e premiação.</p></div>
     </div>
+    <div class="cal-ano" data-a>O ano todo:<span>Ranking e Pontos</span><span>Interclubes</span><span>Time Beyond de Tênis</span></div>
     <p class="nota-pe" data-a>Datas a definir com o clube.</p>
   </div>
 </section>
@@ -498,8 +594,8 @@
 </section>
 
 <!-- 21 TIME BEYOND -->
-<section class="sl sl-time" data-cap="08 · 2027">
-  <div class="bg kb"><img src="/beyond2026/img/beyond-bola.webp" alt=""></div>
+<section class="sl sl-time esc" data-cap="08 · 2027">
+  <div class="bg kb"><img src="/beyond2026/img/time.webp" alt=""></div>
   <div class="veu veu-esq"></div>
   <div class="fr">
     <div class="tm-txt">
@@ -516,15 +612,15 @@
 </section>
 
 <!-- 22 FECHAMENTO -->
-<section class="sl sl-fim" data-cap="Encerramento">
-  <div class="bg kb"><img src="/beyond2026/img/beyond-dupla.webp" alt=""></div>
-  <div class="veu veu-capa"></div>
+<section class="sl sl-fim esc" data-cap="Encerramento">
+  <div class="bg kb"><img src="/beyond2026/img/fim.webp" alt=""></div>
+  <div class="veu veu-fim"></div>
   <div class="fr">
     <div class="fim-txt">
       <span class="k" data-a>Obrigado</span>
       <h2 class="h-mega"><span class="ln" data-a>2026 foi a base.</span><span class="ln" data-a><em>2027 é a quadra cheia.</em></span></h2>
       <p class="lead" data-a>Obrigado pela parceria, diretoria Beyond. Seguimos juntos.</p>
-      <div class="fim-marcas" data-a><span class="lockup"><img src="/beyond2026/img/simbolo@4x.png" alt="" class="lk-s"><img src="/beyond2026/img/wordmark@4x.png" alt="Procopio" class="lk-w"></span><i>×</i><img src="/beyond2026/img/beyond.png" alt="Beyond the Club" class="fim-beyond"></div>
+      <div class="fim-marcas" data-a><span class="lockup"><img src="/beyond2026/img/simbolo@4x.png" alt="" class="lk-s"><img src="/beyond2026/img/wordmark@4x.png" alt="Procopio" class="lk-w"></span><i>×</i><img src="/beyond2026/img/beyond-w.png" alt="Beyond" class="bey"></div>
     </div>
   </div>
 </section>

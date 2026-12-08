@@ -45,6 +45,8 @@ import { PoliticaPrivacidadePage } from './pages/legal/PoliticaPrivacidadePage'
 import { ComoFuncionaAPontuacaoPage } from './pages/legal/ComoFuncionaAPontuacaoPage'
 import { ComoFuncionaORankingPage } from './pages/legal/ComoFuncionaORankingPage'
 import { ReuniaoEquipe2026Page } from './pages/reuniao/ReuniaoEquipe2026Page'
+import { LinksPage } from './pages/links/LinksPage'
+import { podeVerAbaLinks } from './constants/linksPessoais'
 import { CampeonatosPage } from './pages/campeonatos/CampeonatosPage'
 import { CampeonatoAdminPage } from './pages/campeonatos/CampeonatoAdminPage'
 import { CampeonatoPublicoPage } from './pages/campeonatos/CampeonatoPublicoPage'
@@ -211,6 +213,10 @@ function AppRouter() {
             } />
             <Route path="/campeonatos/:id" element={
               <RouteGuard permitido={role === 'gestor' || role === 'coordenador'} homeRoute={homeRoute}><CampeonatoAdminPage /></RouteGuard>
+            } />
+            {/* Aba pessoal de links (só quem está em linksPessoais.js). */}
+            <Route path="/links" element={
+              <RouteGuard permitido={podeVerAbaLinks(perfil?.user_id || user?.id)} homeRoute={homeRoute}><LinksPage /></RouteGuard>
             } />
             <Route path="*" element={<Navigate to={homeRoute} replace />} />
           </>

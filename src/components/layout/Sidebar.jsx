@@ -1,5 +1,6 @@
 import { useLocation, useNavigate } from 'react-router-dom'
 import { usePermissions } from '../../hooks/usePermissions'
+import useAppStore from '../../store/useAppStore'
 import { getNavItems } from '../../constants/navItems'
 import { useModalidades } from '../../hooks/useModalidades'
 import { ICONES_MODALIDADES } from '../../constants/modalidades'
@@ -10,7 +11,8 @@ export function Sidebar() {
   const navigate = useNavigate()
   const { data: modalidades } = useModalidades()
 
-  const items = getNavItems(role)
+  const userId = useAppStore(s => s.perfil?.user_id || s.user?.id)
+  const items = getNavItems(role, userId)
 
   return (
     <nav className="sidebar-desktop">

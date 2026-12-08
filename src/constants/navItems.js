@@ -1,9 +1,10 @@
-import { Home, CalendarDays, CalendarPlus, Users, DollarSign, FileBarChart, MessageCircle, LayoutDashboard, User, GraduationCap, ClipboardCheck, Trophy, ShieldCheck, LayoutGrid, Medal } from 'lucide-react'
+import { Home, CalendarDays, CalendarPlus, Users, DollarSign, FileBarChart, MessageCircle, LayoutDashboard, User, GraduationCap, ClipboardCheck, Trophy, ShieldCheck, LayoutGrid, Medal, Link2 } from 'lucide-react'
+import { podeVerAbaLinks } from './linksPessoais'
 import { resolverRole, permissoesDoRole } from '../hooks/usePermissions'
 
 // Itens de navegação derivados das flags de usePermissions — uma fonte só de verdade
 // pra quem vê o quê (BottomNav mobile e Sidebar desktop consomem isso igual).
-export function getNavItems(roleBruto) {
+export function getNavItems(roleBruto, userId) {
   const role = resolverRole(roleBruto)
   const permissoes = permissoesDoRole(roleBruto)
 
@@ -70,5 +71,7 @@ export function getNavItems(roleBruto) {
   // gerente (RelatoriosLeituraPage, mesma trava do acesso "leitura").
   if (role === 'recepcao') items.push({ path: '/relatorios-leitura', icon: FileBarChart, label: 'Relatórios' })
   items.push({ path: '/mensagens', icon: MessageCircle, label: 'Mensagens' })
+  // Aba pessoal de links (apresentações etc.), só para quem está em linksPessoais.js.
+  if (podeVerAbaLinks(userId)) items.push({ path: '/links', icon: Link2, label: 'Links' })
   return items
 }

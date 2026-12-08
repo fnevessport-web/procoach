@@ -1,6 +1,6 @@
 /* Encerramento 2026 · Procopio × Beyond
    Palco 1920x1080 escalado na janela (computador/tablet) ou rolagem vertical (celular em pé).
-   Números conferidos no ProCoach em 03/12/2026. */
+   Números conferidos no ProCoach em 03/12/2026, revisados em 08/12/2026. */
 (function () {
   const $ = (s, el = document) => el.querySelector(s)
   const $$ = (s, el = document) => [...el.querySelectorAll(s)]
@@ -9,11 +9,11 @@
   const STATIC = html.classList.contains('static')
 
   // ---------------- DADOS ----------------
-  // Alunos com aula no mês (tênis e demais modalidades Procopio) e inscrições = vagas semanais ocupadas.
-  const MESES = ['Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez*']
-  const TENIS = [175, 270, 281, 287, 290, 284]
-  const OUTRAS = [5, 15, 19, 18, 14, 13]
-  const INSCR = [208, 353, 354, 369, 359, 345]
+  // Alunos matriculados distintos com aula no mês (Procopio no Beyond, cadastros duplicados unificados).
+  const MESES = ['Jul', 'Ago', 'Set', 'Out', 'Nov']
+  const TENIS = [171, 266, 272, 279, 285]
+  const OUTRAS = [5, 15, 18, 17, 13]
+  const CHUVA = [1, 21, 243, 143, 132]
 
   // Mapa de calor: turmas de tênis com aluno em nov/dez. Linhas = horário (6h a 21h), colunas = Seg a Sáb.
   const HORAS = ['06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21']
@@ -27,15 +27,6 @@
   // ---------------- CONSTRUÇÃO ----------------
   const NS = 'http://www.w3.org/2000/svg'
   const svgEl = (tag, attrs, pai) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (pai) pai.appendChild(e); return e }
-
-  function corCalor(p) {
-    // escuro → saibro → saibro claro → amarelo da bola
-    const stops = [[0, [43, 33, 27]], [35, [106, 53, 32]], [65, [185, 87, 47]], [85, [227, 155, 114]], [100, [220, 224, 106]]]
-    let a = stops[0], b = stops[stops.length - 1]
-    for (let i = 0; i < stops.length - 1; i++) if (p >= stops[i][0] && p <= stops[i + 1][0]) { a = stops[i]; b = stops[i + 1]; break }
-    const t = (p - a[0]) / ((b[0] - a[0]) || 1)
-    return `rgb(${a[1].map((v, i) => Math.round(v + (b[1][i] - v) * t)).join(',')})`
-  }
 
   function montarHeat() {
     const el = $('#heat'); if (!el) return
@@ -58,45 +49,46 @@
   }
   function celula(i, j) {
     const p = PCT[i][j], n = ALUNOS[i][j]
-    if (p == null) return '<span class="c vz">0%<small>sem turma</small></span>'
-    const esc = p >= 80 ? ' esc' : ''
-    return `<span class="c${esc}" style="background:${corCalor(p)}">${p}%<small>${n} aluno${n === 1 ? '' : 's'}</small></span>`
+    if (p == null) return '<span class="c vz">·<small>sem turma</small></span>'
+    const al = `<small>${n} aluno${n === 1 ? '' : 's'}</small>`
+    if (p >= 100) return `<span class="c cheio">${p}%${al}</span>`
+    if (p >= 80) return `<span class="c forte">${p}%${al}</span>`
+    return `<span class="c" style="background:rgba(27,41,61,${(0.03 + p / 100 * 0.12).toFixed(3)})">${p}%${al}</span>`
   }
 
   function montarEvo() {
     const el = $('#evo'); if (!el) return
-    const W = MOB ? 360 : 1660, H = MOB ? 300 : 560, pl = MOB ? 6 : 10, pb = 40, pt = 40
+    const W = MOB ? 360 : 960, H = MOB ? 320 : 740
+    const pl = MOB ? 4 : 20, pr = MOB ? 4 : 20, pt = MOB ? 34 : 70, pb = MOB ? 70 : 140
     const s = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'xMidYMid meet' }, el)
-    const max = 420, n = MESES.length, slot = (W - pl * 2) / n, bw = slot * (MOB ? 0.56 : 0.42)
-    const y = v => H - pb - (v / max) * (H - pb - pt)
-    // grade
-    ; [100, 200, 300, 400].forEach(v => {
-      svgEl('line', { x1: 0, x2: W, y1: y(v), y2: y(v), stroke: 'rgba(243,236,224,.07)', 'stroke-width': 1 }, s)
-      if (!MOB) svgEl('text', { x: W, y: y(v) - 6, 'text-anchor': 'end', fill: '#8D8074', 'font-size': 13 }, s).textContent = v
+    const max = 320, n = MESES.length, slot = (W - pl - pr) / n, bw = slot * (MOB ? 0.58 : 0.5)
+    const base = H - pb
+    const y = v => base - (v / max) * (base - pt)
+    const defs = svgEl('defs', {}, s)
+    const gr = svgEl('linearGradient', { id: 'gT', x1: 0, y1: 0, x2: 0, y2: 1 }, defs)
+    svgEl('stop', { offset: '0%', 'stop-color': '#2A3D57' }, gr); svgEl('stop', { offset: '100%', 'stop-color': '#1B293D' }, gr)
+    ;[100, 200, 300].forEach(v => {
+      svgEl('line', { x1: pl, x2: W - pr, y1: y(v), y2: y(v), stroke: 'rgba(26,24,24,.08)', 'stroke-dasharray': '2 6' }, s)
+      if (!MOB) svgEl('text', { x: W - pr, y: y(v) - 8, 'text-anchor': 'end', fill: '#8A847C', 'font-size': 13 }, s).textContent = v
     })
-    const pad = svgEl('pattern', { id: 'hach', width: 8, height: 8, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, svgEl('defs', {}, s))
-    svgEl('rect', { width: 8, height: 8, fill: '#B9572F' }, pad); svgEl('line', { x1: 0, y1: 0, x2: 0, y2: 8, stroke: 'rgba(21,16,13,.5)', 'stroke-width': 4 }, pad)
-    const pts = []
+    svgEl('line', { x1: pl, x2: W - pr, y1: base, y2: base, stroke: 'rgba(26,24,24,.25)' }, s)
+    const topos = []
     MESES.forEach((m, i) => {
       const cx = pl + slot * i + slot / 2, x = cx - bw / 2
       const g = svgEl('g', { class: 'barra' }, s)
       const yt = y(TENIS[i]), yo = y(TENIS[i] + OUTRAS[i])
-      svgEl('rect', { x, y: yt, width: bw, height: H - pb - yt, rx: 4, fill: i === n - 1 ? 'url(#hach)' : '#B9572F' }, g)
-      if (OUTRAS[i]) svgEl('rect', { x, y: yo, width: bw, height: yt - yo, rx: 3, fill: '#E39B72' }, g)
+      svgEl('rect', { x, y: yt, width: bw, height: base - yt, fill: 'url(#gT)' }, g)
+      svgEl('rect', { x, y: yo, width: bw, height: Math.max(yt - yo, 3), fill: '#A3BFAE' }, g)
+      topos.push([cx, yo])
       const tot = TENIS[i] + OUTRAS[i]
-      svgEl('text', { x: cx, y: yo - 12, 'text-anchor': 'middle', fill: '#F3ECE0', 'font-size': MOB ? 13 : 26, 'font-weight': 500 }, g).textContent = tot
-      svgEl('text', { x: cx, y: H - pb + (MOB ? 20 : 30), 'text-anchor': 'middle', fill: i === n - 1 ? '#DCE06A' : '#C2B5A6', 'font-size': MOB ? 12 : 19, 'letter-spacing': 1 }, s).textContent = m
-      pts.push([cx, y(INSCR[i])])
+      svgEl('text', { x: cx, y: yo - (MOB ? 10 : 18), 'text-anchor': 'middle', fill: '#1A1818', 'font-size': MOB ? 22 : 54, 'font-family': 'Instrument Serif, serif' }, s).textContent = tot
+      svgEl('text', { x: cx, y: base + (MOB ? 22 : 38), 'text-anchor': 'middle', fill: '#1A1818', 'font-size': MOB ? 11 : 18, 'letter-spacing': 3, 'font-family': 'Lexend Exa, sans-serif' }, s).textContent = m.toUpperCase()
+      // chuva do mês: círculo em vinho proporcional ao número de aulas canceladas
+      const r = Math.max(3, Math.sqrt(CHUVA[i]) * (MOB ? 0.9 : 1.6))
+      const cy = base + (MOB ? 48 : 90), ox = MOB ? 10 : 22
+      svgEl('circle', { cx: cx - ox, cy, r, fill: 'rgba(107,27,39,.08)', stroke: '#6B1B27', 'stroke-width': MOB ? 1.2 : 2, 'stroke-dasharray': '3 3' }, s)
+      svgEl('text', { x: cx - ox + r + (MOB ? 4 : 10), y: cy + (MOB ? 4 : 6), fill: '#6B1B27', 'font-size': MOB ? 11 : 17 }, s).textContent = CHUVA[i] + (MOB ? '' : ' chuva')
     })
-    const d = pts.map((p, i) => (i ? 'L' : 'M') + p[0] + ' ' + p[1]).join(' ')
-    const linha = svgEl('path', { d, fill: 'none', stroke: '#DCE06A', 'stroke-width': MOB ? 2 : 3, 'stroke-linejoin': 'round', class: 'linha' }, s)
-    pts.forEach((p, i) => {
-      const g = svgEl('g', { class: 'pto' }, s)
-      svgEl('circle', { cx: p[0], cy: p[1], r: MOB ? 3.5 : 7, fill: '#15100D', stroke: '#DCE06A', 'stroke-width': MOB ? 2 : 3 }, g)
-      if (!MOB) svgEl('text', { x: p[0] + 14, y: p[1] - 12, fill: '#DCE06A', 'font-size': 17 }, g).textContent = INSCR[i]
-    })
-    const L = linha.getTotalLength ? linha.getTotalLength() : 2000
-    linha.style.strokeDasharray = L; linha.style.strokeDashoffset = L
   }
 
   function montarRadar() {
@@ -108,7 +100,7 @@
       const [x, y] = pt(i, R); svgEl('line', { x1: cx, y1: cy, x2: x, y2: y, stroke: 'rgba(28,21,18,.1)' }, s)
       const [tx, ty] = pt(i, R + 22); const t = svgEl('text', { x: tx, y: ty + 4, 'text-anchor': 'middle' }, s); t.textContent = nome
     })
-    const poly = svgEl('polygon', { points: AVAL.map((_, i) => pt(i, 0).join(',')).join(' '), fill: 'rgba(185,87,47,.28)', stroke: '#B9572F', 'stroke-width': 2.5, 'stroke-linejoin': 'round', id: 'radar-p' }, s)
+    const poly = svgEl('polygon', { points: AVAL.map((_, i) => pt(i, 0).join(',')).join(' '), fill: 'rgba(193,101,47,.22)', stroke: '#C1652F', 'stroke-width': 2.5, 'stroke-linejoin': 'round', id: 'radar-p' }, s)
     poly.dataset.alvo = AVAL.map(([, v], i) => pt(i, R * v / 10).join(',')).join(' ')
     $('#avc-lista').innerHTML = AVAL.map(([n, v]) => `<div class="al"><span>${n}</span><i style="--v:${v * 10}%"></i><b>${String(v).replace('.', ',')}</b></div>`).join('')
   }
@@ -142,14 +134,12 @@
     const rp = $('#radar-p', sl); if (rp) gsap.to(rp, { attr: { points: rp.dataset.alvo }, duration: 1.4 * d, delay: 0.5 * d, ease: 'elastic.out(1, .7)' })
     const pe = $$('.p-sai i', sl); if (pe.length) gsap.fromTo(pe, { opacity: 1 }, { opacity: 0.25, duration: 0.6 * d, stagger: 0.1 * d, delay: 0.8 * d })
     const pn = $$('.p-entra i', sl); if (pn.length) gsap.fromTo(pn, { scale: 0 }, { scale: 1, duration: 0.6 * d, stagger: 0.12 * d, delay: 1.5 * d, ease: 'back.out(2)' })
-    if (sl.classList.contains('sl-nome')) {
-      const v = $('#nome-velho'), n = $('#nome-novo')
-      if (STATIC) { gsap.set(v, { opacity: 0 }); gsap.set(n, { opacity: 1 }); return }
-      gsap.timeline({ delay: 0.5 })
-        .fromTo(v, { opacity: 0, y: 30, filter: 'blur(10px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.9 })
-        .to(v, { opacity: 0, letterSpacing: '.2em', filter: 'blur(14px)', duration: 0.9, ease: 'power2.in' }, '+=1.1')
-        .fromTo(n, { opacity: 0, scale: 0.9, filter: 'blur(14px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 1.1, ease: 'power3.out' }, '-=0.2')
+    const nms = $$('[data-nm]', sl)
+    if (nms.length) {
+      if (STATIC) gsap.set(nms, { opacity: 1, y: 0 })
+      else gsap.fromTo(nms, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 1.1, ease: 'power3.out', stagger: 0.35, delay: 0.6 })
     }
+    const cb = $('#cartao-barra', sl); if (cb) setTimeout(() => cb.style.width = '83%', STATIC ? 0 : 500)
   }
   function entrar(sl) {
     const els = $$('[data-a]', sl)
@@ -172,6 +162,7 @@
     $('#ch-cap').textContent = slides[i].dataset.cap || ''
     $('#ch-n').textContent = pad2(i + 1) + ' / ' + pad2(N)
     $('#prog').style.width = ((i + 1) / N * 100) + '%'
+    html.classList.toggle('claro', !slides[i].classList.contains('esc'))
   }
 
   function ir(i, instant) {
@@ -218,10 +209,10 @@
         const i = slides.indexOf(sl); rotulo(i)
       } else sair(sl)
     }), { threshold: 0.25 })
-    slides.forEach(s => { gsap.set($$('[data-a]', s), { opacity: 0 }); io.observe(s) })
+    slides.forEach(s => { gsap.set($$('[data-a], [data-nm]', s), { opacity: 0 }); io.observe(s) })
     rotulo(0)
   } else {
-    slides.forEach(s => gsap.set($$('[data-a]', s), { opacity: 0 }))
+    slides.forEach(s => gsap.set($$('[data-a], [data-nm]', s), { opacity: 0 }))
     $('#prox').addEventListener('click', () => ir(atual + 1))
     $('#ant').addEventListener('click', () => ir(atual - 1))
     addEventListener('keydown', e => {
