@@ -11,6 +11,8 @@ import { PainelFrequenciaMeses } from '../../components/PainelFrequenciaMeses'
 import { modoDemo } from './demo'
 import { identificar, agendar, cancelarAgendamento, entrarListaEspera, atualizarTelefone, usePainel, useGrade } from './api'
 import { GradeReposicao } from './GradeReposicao'
+import { AvisoChuvaDomingo, FaixaDomingoExtra, PopupDomingoExtra } from './domingoExtra'
+import { domingoExtraAtivo, ehDomingoExtra, nivelExibido, usePopupDomingo } from './domingoExtraDados'
 import {
   PRAZO_DIAS, WHATSAPP_EXIBIDO, linkWhats, DIAS_SEMANA, FAIXAS_HORARIO, nomeDiaSemana, ordenarTurmas,
   dataCurta, diaCurto, diaLongo, plural, primeiroNome, resumoCreditos, partesNivel, separarCompetitivo,
@@ -33,7 +35,7 @@ function BotaoWhats({ texto, children = 'Falar com a Procopio no WhatsApp', vari
 
 // ---- 1. identificação ---------------------------------------------------------------------
 
-function EtapaIdentificar({ form, setForm, onResultado }) {
+function EtapaIdentificar({ form, setForm, onResultado, onVerDomingo }) {
   const [enviando, setEnviando] = useState(false)
   const [erro, setErro] = useState('')
 
@@ -57,6 +59,8 @@ function EtapaIdentificar({ form, setForm, onResultado }) {
       <Titulo kicker="Reposição de aulas · Tênis" sub="Este é o canal oficial da Procopio para você agendar a reposição das aulas de Tênis canceladas por chuva ou perdidas com falta justificada, direto na nossa grade de aulas.">
         Agende a sua reposição
       </Titulo>
+
+      {domingoExtraAtivo() && <FaixaDomingoExtra onAbrir={onVerDomingo} />}
 
       <Cartao style={{ display: 'flex', flexDirection: 'column', gap: '16px', marginBottom: '14px' }}>
         <Campo label="Nome completo do aluno">
@@ -381,7 +385,7 @@ function EtapaPainel({ painel, form, onEscolher, onCancelar }) {
               <div key={a.aula_id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', padding: '10px 0', borderBottom: '1px solid var(--color-border-light-subtle)', fontSize: '13.5px' }}>
                 <div style={{ minWidth: 0 }}>
                   <strong>{diaCurto(a.data)} · {a.horario}</strong>
-                  <div style={{ color: 'var(--color-text-light-secondary)', fontSize: '12.5px' }}>{partesNivel(a.nivel).titulo}{a.professor ? ` · Prof. ${primeiroNome(a.professor)}` : ''}</div>
+                  <div style={{ color: 'var(--color-text-light-secondary)', fontSize: '12.5px' }}>{partesNivel(nivelExibido(a.nivel, a.data)).titulo}{a.professor ? ` · Prof. ${primeiroNome(a.professor)}` : ''}</div>
                 </div>
                 {a.pode_cancelar ? (
                   <button type="button" onClick={() => setCancelando(a)} style={{
@@ -595,11 +599,23 @@ function ListaAulas({ aulas }) {
         <div key={a.aula_id} style={{ padding: '12px 0', borderBottom: '1px solid var(--color-border-light-subtle)' }}>
           <div style={{ fontSize: '15px', fontWeight: 800 }}>{diaLongo(a.data_aula ?? a.data)} · {a.horario}</div>
           <div style={{ fontSize: '13px', color: 'var(--color-text-light-secondary)', marginTop: '2px' }}>
-            {a.nivel}{a.professor ? ` · Prof. ${a.professor}` : ''}{a.extra ? ' · Aula extra' : ''}
+            {nivelExibido(a.nivel, a.data_aula ?? a.data)}{a.professor ? ` · Prof. ${a.professor}` : ''}{a.extra ? ' · Aula extra' : ''}
           </div>
         </div>
       ))}
     </Cartao>
+  )
+}
+
+// Aviso de chuva na revisão e na confirmação: sempre que a aula for ao ar livre a regra vale,
+// mas no domingo extra ganha destaque (é o que o aluno mais pergunta).
+function AvisoChuva({ aulas }) {
+  const domingo = aulas.some(a => ehDomingoExtra(a.data_aula ?? a.data))
+  if (domingo) return <AvisoChuvaDomingo style={{ marginTop: '10px' }} />
+  return (
+    <Nota style={{ marginTop: '10px' }} icone={<CloudRain size={16} />}>
+      Se chover, a aula é cancelada e a reposição volta automaticamente para o seu saldo.
+    </Nota>
   )
 }
 
@@ -611,6 +627,7 @@ function EtapaRevisar({ selecionadas, enviando, onConfirmar, onVoltar }) {
       <Nota style={{ marginTop: '12px' }} icone={<CalendarClock size={16} />}>
         Ao confirmar, a vaga fica reservada no seu nome e a aula já aparece na grade do professor.
       </Nota>
+      <AvisoChuva aulas={selecionadas} />
       <BarraInferior>
         <Botao disabled={enviando} onClick={onConfirmar}>{enviando ? 'Confirmando…' : 'Confirmar agendamento'}</Botao>
         <Botao variante="suave" onClick={onVoltar}>Voltar e alterar</Botao>
@@ -620,7 +637,7 @@ function EtapaRevisar({ selecionadas, enviando, onConfirmar, onVoltar }) {
 }
 
 function EtapaFinal({ aluno, agendadas, saldoRestante, onAgendarMais }) {
-  const resumo = agendadas.map(a => `• ${diaCurto(a.data)} às ${a.horario} (${partesNivel(a.nivel).titulo})`).join('\n')
+  const resumo = agendadas.map(a => `• ${diaCurto(a.data)} às ${a.horario} (${partesNivel(nivelExibido(a.nivel, a.data)).titulo})`).join('\n')
   return (
     <div style={{ animation: 'repoSobe 0.25s ease-out' }}>
       <div style={{ textAlign: 'center', marginBottom: '18px' }}>
@@ -637,6 +654,7 @@ function EtapaFinal({ aluno, agendadas, saldoRestante, onAgendarMais }) {
         vaga para outro aluno.
         {saldoRestante > 0 && <> Você ainda tem <strong>{plural(saldoRestante, 'reposição disponível', 'reposições disponíveis')}</strong>.</>}
       </Nota>
+      <AvisoChuva aulas={agendadas} />
       <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '16px' }}>
         {saldoRestante > 0 && <Botao onClick={onAgendarMais}>Agendar outra reposição</Botao>}
         <BotaoWhats variante="secundario" texto={`Olá! Sou ${aluno.nome}. Agendei minha reposição pelo link:\n${resumo}`}>
@@ -732,6 +750,7 @@ export function ReposicaoOficialPage() {
   const [enviando, setEnviando] = useState(false)
   const [resultado, setResultado] = useState(null)
   const [nivelDeclarado, setNivelDeclarado] = useState(null)
+  const popupDomingo = usePopupDomingo()
 
   // Painel/grade só abrem depois da etapa do telefone (quando ela existe).
   const alunoId = escolhido && etapa !== 'telefone' ? escolhido.id : null
@@ -809,7 +828,8 @@ export function ReposicaoOficialPage() {
           terminado em 9999 entra direto, outro número mostra a confirmação de telefone.
         </Nota>
       )}
-      {etapa === 'identificar' && <EtapaIdentificar form={form} setForm={setForm} onResultado={aoIdentificar} />}
+      {etapa === 'identificar' && <EtapaIdentificar form={form} setForm={setForm} onResultado={aoIdentificar} onVerDomingo={popupDomingo.abrir} />}
+      {etapa === 'identificar' && popupDomingo.aberto && <PopupDomingoExtra onFechar={popupDomingo.fechar} />}
 
       {etapa === 'confirmar' && (
         <EtapaConfirmarNome candidatos={candidatos}

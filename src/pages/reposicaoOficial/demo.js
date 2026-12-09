@@ -54,18 +54,19 @@ function montarGrade() {
   for (let n = 0; n < 7; n++) {
     const d = addDays(hoje, n)
     const dow = d.getDay()
+    // Domingo: grade extra (aluno demo é Intermediário 1, então vê as turmas de Intermediário 1 e 2).
     const slots = dow === 0
-      ? [['09:00', 'Intermediário 1', true], ['10:00', 'Iniciante 2', true]]
+      ? [['08:00', 'Intermediário 1', true, 'Gustavo'], ['12:00', 'Intermediário 1', true, 'Gustavo']]
       : [['07:00', 'Individual'], ['08:00', 'Iniciante 2'], ['10:00', 'Individual'], ['18:00', 'Intermediário 1'],
          ['19:00', 'Iniciante 2'], ['20:00', 'Intermediário 1'], ['21:00', 'Individual']].filter((_, k) => (k + n) % 3 !== 0)
-    slots.forEach(([h, nivel, extra], k) => {
+    slots.forEach(([h, nivel, extra, prof], k) => {
       const inicio = new Date(`${iso(d)}T${h}`)
       if (inicio - agora < 2 * 3600000) return
       const ind = nivel === 'Individual'
       const ocupadas = ind ? 0 : extra ? (k % 2) : 1 + ((n + k) % 3)
       aulas.push({
-        aula_id: `demo-${iso(d)}-${h}`, data_aula: iso(d), horario: h, nivel, formato: ind ? 'individual' : 'grupo',
-        professor: PROFS[(n + k) % PROFS.length], professor_foto: null,
+        aula_id: `demo-${iso(d)}-${h}-${k}`, data_aula: iso(d), horario: h, nivel, formato: ind ? 'individual' : 'grupo',
+        professor: prof || PROFS[(n + k) % PROFS.length], professor_foto: null,
         capacidade: ind ? 1 : 4, ocupadas, vagas: (ind ? 1 : 4) - ocupadas, extra: !!extra,
       })
     })
