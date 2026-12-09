@@ -125,6 +125,10 @@ function CabecalhoDomingo() {
       </div>
       <div style={{ fontFamily: 'var(--font-display)', fontSize: '21px', fontWeight: 700, marginTop: '4px' }}>{DOMINGO_EXTRA.titulo}</div>
       <div style={{ fontSize: '12.5px', color: 'var(--color-text-dark-secondary)', marginTop: '2px' }}>Aulas extras só para reposição · {DOMINGO_EXTRA.faixa}</div>
+      <div style={{
+        display: 'inline-block', marginTop: '10px', fontSize: '12px', fontWeight: 700, padding: '5px 10px', borderRadius: '8px',
+        backgroundColor: 'var(--color-surface-dark-overlay)', color: 'var(--color-brand-lima)',
+      }}>{DOMINGO_EXTRA.limitePorAluno === 1 ? '1 aula por aluno no domingo' : `Até ${DOMINGO_EXTRA.limitePorAluno} aulas por aluno no domingo`}</div>
       <div style={{ display: 'flex', gap: '14px', marginTop: '12px', paddingTop: '12px', borderTop: '1px solid var(--color-border-dark)', flexWrap: 'wrap' }}>
         {DOMINGO_EXTRA.quadras.map(q => (
           <span key={q.nome} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>

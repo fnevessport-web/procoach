@@ -12,7 +12,7 @@ import { modoDemo } from './demo'
 import { identificar, agendar, cancelarAgendamento, entrarListaEspera, atualizarTelefone, usePainel, useGrade } from './api'
 import { GradeReposicao } from './GradeReposicao'
 import { AvisoChuvaDomingo, FaixaDomingoExtra, PopupDomingoExtra } from './domingoExtra'
-import { domingoExtraAtivo, ehDomingoExtra, nivelExibido, usePopupDomingo } from './domingoExtraDados'
+import { DOMINGO_EXTRA, domingoExtraAtivo, ehDomingoExtra, nivelExibido, usePopupDomingo } from './domingoExtraDados'
 import {
   PRAZO_DIAS, WHATSAPP_EXIBIDO, linkWhats, DIAS_SEMANA, FAIXAS_HORARIO, nomeDiaSemana, ordenarTurmas,
   dataCurta, diaCurto, diaLongo, plural, primeiroNome, resumoCreditos, partesNivel, separarCompetitivo,
@@ -528,7 +528,15 @@ function EtapaGrade({ painel, grade, carregando, selecionadas, setSelecionadas, 
   const qtdInd = selecionadas.filter(s => s.formato === 'individual').length
   const qtdGrupo = selecionadas.length - qtdInd
 
+  // Domingo extra: limite de aulas por aluno (conta as já agendadas e as escolhidas agora).
+  const domingoJa = (painel.agendadas || []).filter(a => ehDomingoExtra(a.data)).length
+    + selecionadas.filter(s => ehDomingoExtra(s.data_aula)).length
+  const limiteDomingo = DOMINGO_EXTRA.limitePorAluno
+
   function motivoBloqueio(a) {
+    if (ehDomingoExtra(a.data_aula) && domingoJa >= limiteDomingo) {
+      return `No domingo extra, cada aluno pode agendar ${plural(limiteDomingo, 'aula', 'aulas')}, para que mais gente consiga repor.`
+    }
     if (selecionadas.length >= saldo.total) return `Você tem ${plural(saldo.total, 'reposição', 'reposições')} para agendar.`
     if (selecionadas.some(s => s.data_aula === a.data_aula && s.horario === a.horario)) return 'Você já escolheu uma aula neste mesmo horário.'
     if (a.formato === 'individual' && qtdInd >= saldo.individual) return 'Suas reposições individuais já foram escolhidas.'

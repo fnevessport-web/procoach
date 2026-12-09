@@ -7,6 +7,9 @@ export const DOMINGO_EXTRA = {
   data: '2026-12-13',
   titulo: 'Domingo, 13 de dezembro',
   faixa: 'das 7h às 14h',
+  // Aulas por aluno no domingo. O banco tem a mesma trava (repo_limite_dia_extra,
+  // scripts/2026-12-09_domingo_extra_limite_por_aluno.sql): para liberar, mudar nos dois.
+  limitePorAluno: 1,
   quadras: [
     { nome: 'Quadra 1', professor: 'Kleber', foto: `${FOTO}/385cea4d-51e0-4705-81d6-0785191e06c4/foto_1794961736165.png` },
     { nome: 'Quadra 2', professor: 'Gustavo', foto: `${FOTO}/baa4d7f3-b963-4ca6-8fef-562cf5403f0a/foto_1795783549696.png` },
