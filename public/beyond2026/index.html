@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Lexend+Exa:wght@300;400;500&family=Lexend:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="/beyond2026/img/gate-full.webp">
+<link rel="preload" as="image" href="/beyond2026/img/hero-bola.webp">
 <link rel="stylesheet" href="/beyond2026/css/s.css">
 <script>
   // Celular em pé vira rolagem vertical; tablet e computador ficam no palco 16:9.
@@ -31,15 +31,6 @@
 </script>
 </head>
 <body>
-
-<!-- ENTRADA -->
-<div class="gate" id="gate">
-  <div class="gate-foto"><img src="/beyond2026/img/gate-full.webp" alt="Piscina de ondas do Beyond"></div>
-  <div class="gate-in">
-    <button class="gate-btn" id="entrar">Entrar</button>
-    <button class="gate-q" id="entrar-cheia" aria-label="Entrar em tela cheia" title="Tela cheia"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
-  </div>
-</div>
 
 <!-- MOLDURA FIXA -->
 <header class="chrome">
@@ -126,7 +117,7 @@
       <span class="k" data-a>Evolução mês a mês</span>
       <h2 class="h" data-a>A quadra<br><em>foi enchendo.</em></h2>
       <div class="evo-big" data-a><b>+69%</b><span>de alunos matriculados entre julho e novembro, de <strong>176 para 298</strong> alunos</span></div>
-      <p data-a>Crescimento mesmo com <b>539 aulas canceladas por chuva</b> de agosto a novembro.</p>
+      <p data-a>Crescimento mesmo com <b>539 aulas canceladas por chuva</b> de agosto a novembro. Cada turma cancelada conta como 1 aula; juntas, elas somavam <b>1.160 alunos inscritos</b>.</p>
       <div class="leg" data-a><span><i class="lg-t"></i>Tênis</span><span><i class="lg-o"></i>Padel e squash</span><span><i class="lg-c"></i>Aulas canceladas por chuva</span></div>
     </div>
     <div class="evo-graf" id="evo" data-a></div>
@@ -142,7 +133,18 @@
         <span class="k" data-a>03 · Mapa de calor</span>
         <h2 class="h" data-a>Quem joga <em>e quando.</em></h2>
       </div>
-      <p class="lead lead-p" data-a><b>64% dos horários</b> com turma já operam acima de 60% de ocupação, e <b>16 estão lotados</b>. A demanda está aí: é hora de abrir mais horários.</p>
+      <div class="mapa-dir">
+        <p class="lead lead-p" data-a><b>64% dos horários</b> com turma já operam acima de 60% de ocupação, e <b>16 estão lotados</b>.</p>
+        <div class="mapa-dia" data-a>
+          <span class="md-k">Grade de tênis por dia · média de nov e dez</span>
+          <div><span>Seg</span><b>42</b><small>aulas</small><em>11 sem aluno</em></div>
+          <div><span>Ter</span><b>38</b><small>aulas</small><em>8 sem aluno</em></div>
+          <div><span>Qua</span><b>41</b><small>aulas</small><em>6 sem aluno</em></div>
+          <div><span>Qui</span><b>38</b><small>aulas</small><em>10 sem aluno</em></div>
+          <div><span>Sex</span><b>44</b><small>aulas</small><em>10 sem aluno</em></div>
+          <div><span>Sáb</span><b>30</b><small>aulas</small><em>2 sem aluno</em></div>
+        </div>
+      </div>
     </div>
     <div class="mapa-corpo">
       <div>
@@ -525,12 +527,13 @@
       <div class="cl cl-x" data-a><span class="cl-m">Dezembro</span><b>Festival do Ranking</b><p>Finais com os melhores de cada nível e premiação.</p></div>
     </div>
     <div class="cal-ano" data-a>O ano todo:<span>Ranking e Pontos</span><span>Interclubes</span><span>Time Beyond de Tênis</span></div>
+    <div class="cal-ano cal-dom" data-a>A cada 2 meses:<span>Domingo de Aulão avulso</span><small>Resposta aos muitos pedidos de aula avulsa no domingo.</small></div>
     <p class="nota-pe" data-a>Datas a definir com o clube.</p>
   </div>
 </section>
 
 <!-- 19 IMG -->
-<section class="sl sl-img" data-cap="08 · 2027">
+<section class="sl sl-img esc" data-cap="08 · 2027">
   <div class="bg bg-lado kb"><img src="/beyond2026/img/wilson-tenis.webp" alt=""></div>
   <div class="veu veu-lado"></div>
   <div class="fr">

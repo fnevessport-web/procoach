@@ -217,7 +217,6 @@
     $('#prox').addEventListener('click', () => ir(atual + 1))
     $('#ant').addEventListener('click', () => ir(atual - 1))
     addEventListener('keydown', e => {
-      if ($('#gate') && !STATIC) return
       if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); ir(atual + 1) }
       if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); ir(atual - 1) }
       if (e.key === 'Home') ir(0)
@@ -250,16 +249,4 @@
     else (el.requestFullscreen || el.webkitRequestFullscreen || (() => {})).call(el)
   }
   $('#cheia').addEventListener('click', telaCheia)
-  function abrir(cheia) {
-    if (cheia) telaCheia()
-    const g = $('#gate'); g.classList.add('sai')
-    gsap.to(g, { opacity: 0, duration: 0.8, ease: 'power2.inOut', onComplete: () => g.remove() })
-    if (!MOB) { const s = slides[atual]; entrar(s) }
-  }
-  if (STATIC) $('#gate').remove()
-  else {
-    $('#entrar').addEventListener('click', () => abrir(false))
-    $('#entrar-cheia').addEventListener('click', () => abrir(true))
-    if (MOB) $('#entrar-cheia').style.display = 'none'
-  }
 })()
