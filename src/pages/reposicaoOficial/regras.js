@@ -1,5 +1,6 @@
 import { format, parse } from 'date-fns'
 import { ptBR } from 'date-fns/locale'
+import { domingoExtraAtivo } from './domingoExtraDados'
 
 export const PRAZO_DIAS = 60
 export const WHATSAPP_EXIBIDO = '(11) 96913-0246'
@@ -60,8 +61,17 @@ export const primeiroNome = nome => (nome || '').trim().split(/\s+/)[0] || ''
 // nem turma de lá aparece na grade (servidor: script 2026-10-30b; aqui é a segunda trava).
 export const ehCompetitivo = nivel => /^Kids.*Competitivo/i.test((nivel || '').trim())
 
+// Exceção: até o domingo extra (13/12) o crédito do Competitivo entra no saldo normal, porque as
+// duas turmas de Competitivo das 13h abrem no link (script 2026-12-09b). Depois volta o WhatsApp.
 export function separarCompetitivo(painel) {
   const creditos = painel.creditos || []
+  if (domingoExtraAtivo()) {
+    return {
+      ...painel,
+      creditos: [...creditos, ...(painel.creditos_competitivo || []).map(c => ({ ...c, formato: 'grupo' }))],
+      creditos_competitivo: [],
+    }
+  }
   return {
     ...painel,
     creditos: creditos.filter(c => !ehCompetitivo(c.nivel_origem)),

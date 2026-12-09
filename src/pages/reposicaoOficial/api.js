@@ -3,6 +3,7 @@ import { supabase } from '../../lib/supabase'
 import { ehFeriado } from '../../constants/feriados'
 import { demo, modoDemo } from './demo'
 import { ehCompetitivo } from './regras'
+import { ehDomingoExtra } from './domingoExtraDados'
 
 // Link oficial de reposição (/reposicao): tudo passa pelas funções repo_* do banco
 // (scripts/2026-10-29_reposicao_link_oficial.sql e 2026-10-29b), que revalidam aluno + chave de
@@ -52,8 +53,9 @@ export function useGrade(alunoId, telefone, nivelDeclarado = null) {
     queryFn: async () => {
       const r = await (modoDemo() ? demo.grade() : chamar('repo_grade', { p_aluno_id: alunoId, p_telefone: telefone, p_nivel_declarado: nivelDeclarado }))
       // Feriado não tem aula e Kids Competitivo é só pelo WhatsApp: o servidor já tira
-      // (scripts 2026-10-30 e 2026-10-30b), aqui é a segunda trava.
-      if (r?.ok && Array.isArray(r.aulas)) return { ...r, aulas: r.aulas.filter(a => !ehFeriado(a.data_aula) && !ehCompetitivo(a.nivel)) }
+      // (scripts 2026-10-30 e 2026-10-30b), aqui é a segunda trava. Exceção: as turmas de
+      // Competitivo do domingo extra abrem no link (script 2026-12-09b).
+      if (r?.ok && Array.isArray(r.aulas)) return { ...r, aulas: r.aulas.filter(a => !ehFeriado(a.data_aula) && (!ehCompetitivo(a.nivel) || ehDomingoExtra(a.data_aula))) }
       return r
     },
   })

@@ -109,8 +109,8 @@ export function PopupDomingoExtra({ onFechar }) {
         <div style={{ padding: '16px 14px 18px' }}>
           <GradeDomingoCompleta />
           <div style={{ fontSize: '12px', lineHeight: 1.55, color: 'var(--color-text-light-muted)', margin: '10px 4px 12px' }}>
-            Aulas de 1 hora. {DOMINGO_EXTRA.limitePorAluno === 1 ? 'Cada aluno pode agendar 1 aula no domingo.' : `Cada aluno pode agendar até ${DOMINGO_EXTRA.limitePorAluno} aulas no domingo.`} Kids com até 6 alunos por turma. No Kids Competitivo, todos chegam às 13h e os professores dividem por nível
-            (agendamento pelo WhatsApp). Na grade aparecem só as aulas do seu nível.
+            Aulas de 1 hora. {DOMINGO_EXTRA.limitePorAluno === 1 ? 'Cada aluno pode agendar 1 aula no domingo.' : `Cada aluno pode agendar até ${DOMINGO_EXTRA.limitePorAluno} aulas no domingo.`} Kids com até 6 alunos por turma. No Kids Competitivo, todos chegam às 13h e os professores dividem
+            as crianças por nível entre as duas quadras. Na grade aparecem só as aulas do seu nível.
           </div>
           <AvisoChuvaDomingo style={{ marginBottom: '14px' }} />
           <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
