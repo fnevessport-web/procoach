@@ -76,7 +76,7 @@ function CardAula({ aula, selecionado, bloqueado, onClick }) {
 function CardAulaDomingo({ aula, selecionado, bloqueado, onClick }) {
   const cor = corNivel(aula.nivel)
   const { titulo, sub } = partesNivel(nivelExibido(aula.nivel, aula.data_aula))
-  const quadra = DOMINGO_EXTRA.quadras.find(q => primeiroNome(aula.professor).toLowerCase() === q.professor.toLowerCase())
+  const quadra = DOMINGO_EXTRA.quadras.find(q => primeiroNome(aula.professor).toLowerCase() === primeiroNome(q.professor).toLowerCase())
   return (
     <button type="button" onClick={() => onClick(aula)} style={{
       position: 'relative', textAlign: 'left', cursor: bloqueado ? 'not-allowed' : 'pointer', width: '100%', boxSizing: 'border-box',
@@ -89,7 +89,7 @@ function CardAulaDomingo({ aula, selecionado, bloqueado, onClick }) {
       <span style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: '6px', backgroundColor: cor }} />
       <span style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px', width: '62px', flexShrink: 0 }}>
         <FotoProf url={aula.professor_foto || quadra?.foto} size={48} borda={cor} />
-        <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--color-text-light-secondary)', textAlign: 'center', lineHeight: 1.2 }}>Prof. {primeiroNome(aula.professor)}</span>
+        <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--color-text-light-secondary)', textAlign: 'center', lineHeight: 1.2 }}>Prof. {quadra?.professor || primeiroNome(aula.professor)}</span>
       </span>
       <span style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '3px' }}>
         <span style={{ fontFamily: 'var(--font-display)', fontSize: '18px', fontWeight: 700, color: 'var(--color-text-light-primary)', lineHeight: 1.2 }}>{titulo}</span>

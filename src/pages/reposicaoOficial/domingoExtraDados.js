@@ -11,10 +11,10 @@ export const DOMINGO_EXTRA = {
   // scripts/2026-12-09_domingo_extra_limite_por_aluno.sql): para liberar, mudar nos dois.
   limitePorAluno: 1,
   quadras: [
-    { nome: 'Quadra 4', professor: 'Kleber', foto: `${FOTO}/385cea4d-51e0-4705-81d6-0785191e06c4/foto_1794961736165.png` },
+    { nome: 'Quadra 4', professor: 'Lucas Miguel', foto: `${FOTO}/ac1b0483-2d6a-413e-b909-fe9dec54f9e1/foto_1785276844301.png` },
     { nome: 'Quadra 3', professor: 'Gustavo', foto: `${FOTO}/baa4d7f3-b963-4ca6-8fef-562cf5403f0a/foto_1795783549696.png` },
   ],
-  // [horário, aula do Kleber (Quadra 4), aula do Gustavo (Quadra 3)]
+  // [horário, aula do Lucas Miguel (Quadra 4), aula do Gustavo (Quadra 3)]
   horarios: [
     ['7h', 'Iniciante 1 e 2', 'Avançado'],
     ['8h', 'Iniciante 1 e 2', 'Intermediário 1 e 2'],
