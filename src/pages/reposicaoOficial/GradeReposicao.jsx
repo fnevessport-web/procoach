@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Check, Clock, Sparkles, User } from 'lucide-react'
 import { corNivel, diaCurto, partesNivel, plural, primeiroNome } from './regras'
 import { FotoProf, AvisoChuvaDomingo } from './domingoExtra'
-import { DOMINGO_EXTRA, ehDomingoExtra, nivelExibido } from './domingoExtraDados'
+import { DOMINGO_EXTRA, ehDomingoExtra, nivelExibido, reais } from './domingoExtraDados'
 
 function FotoProfessor({ url, size = 22 }) {
   if (url) return <img src={url} alt="" style={{ width: size, height: size, borderRadius: '50%', objectFit: 'cover', flexShrink: 0 }} />
@@ -114,7 +114,7 @@ function CardAulaDomingo({ aula, selecionado, bloqueado, onClick }) {
   )
 }
 
-function CabecalhoDomingo() {
+function CabecalhoDomingo({ avulsa }) {
   return (
     <div style={{
       borderRadius: '16px', padding: '16px', marginBottom: '14px', color: 'var(--color-text-dark-primary)',
@@ -124,7 +124,7 @@ function CabecalhoDomingo() {
         <Sparkles size={12} /> Grade extra de domingo
       </div>
       <div style={{ fontFamily: 'var(--font-display)', fontSize: '21px', fontWeight: 700, marginTop: '4px' }}>{DOMINGO_EXTRA.titulo}</div>
-      <div style={{ fontSize: '12.5px', color: 'var(--color-text-dark-secondary)', marginTop: '2px' }}>Aulas extras só para reposição · {DOMINGO_EXTRA.faixa}</div>
+      <div style={{ fontSize: '12.5px', color: 'var(--color-text-dark-secondary)', marginTop: '2px' }}>{avulsa ? `Aula avulsa · ${reais(DOMINGO_EXTRA.valorAvulsa)} por aula` : 'Reposição'} · {DOMINGO_EXTRA.faixa}</div>
       <div style={{
         display: 'inline-block', marginTop: '10px', fontSize: '12px', fontWeight: 700, padding: '5px 10px', borderRadius: '8px',
         backgroundColor: 'var(--color-surface-dark-overlay)', color: 'var(--color-brand-lima)',
@@ -146,7 +146,7 @@ function CabecalhoDomingo() {
 
 // Próximos 7 dias: faixa de dias no topo (com a quantidade de horários de cada um) e, embaixo,
 // os horários do dia escolhido. `podeSelecionar(aula)` devolve '' ou o motivo do bloqueio.
-export function GradeReposicao({ aulas, selecionadas, onAlternar, motivoBloqueio }) {
+export function GradeReposicao({ aulas, selecionadas, onAlternar, motivoBloqueio, avulsa = false }) {
   const dias = useMemo(() => [...new Set(aulas.map(a => a.data_aula))].sort(), [aulas])
   const [dia, setDia] = useState(dias[0])
   useEffect(() => { if (!dias.includes(dia)) setDia(dias[0]) }, [dias, dia])
@@ -193,7 +193,7 @@ export function GradeReposicao({ aulas, selecionadas, onAlternar, motivoBloqueio
 
       {ehDomingoExtra(dia) ? (
         <div>
-          <CabecalhoDomingo />
+          <CabecalhoDomingo avulsa={avulsa} />
           <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
             {[...new Set(doDia.map(a => a.horario))].sort().map(h => (
               <div key={h}>

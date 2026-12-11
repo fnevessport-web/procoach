@@ -65,3 +65,57 @@ export function useGrade(alunoId, telefone, nivelDeclarado = null) {
 // fila da equipe aplicar (repo_telefone_atualizacoes), não sobrescreve o cadastro direto.
 export const atualizarTelefone = ({ alunoId, chave, telefoneNovo }) => modoDemo() ? demo.ok() :
   chamar('repo_atualizar_telefone', { p_aluno_id: alunoId, p_telefone: chave, p_telefone_novo: telefoneNovo })
+
+// ---- Aula avulsa no domingo extra (script 2026-12-11_domingo_extra_aula_avulsa.sql) ---------
+// Qualquer aluno identificado agenda, com ou sem crédito; o valor é cobrado na próxima
+// mensalidade do clube e o aceite fica gravado no banco (repo_avulsas_link).
+
+const demoAvulsas = []
+
+export function useGradeAvulsa(alunoId, telefone) {
+  return useQuery({
+    queryKey: ['repo-grade-avulsa', alunoId],
+    enabled: !!alunoId,
+    refetchInterval: 20000,
+    refetchOnWindowFocus: true,
+    staleTime: 5000,
+    queryFn: async () => {
+      if (modoDemo()) {
+        const r = await demo.grade()
+        return { ok: true, aulas: r.aulas.filter(a => ehDomingoExtra(a.data_aula) && a.formato === 'grupo' && !demoAvulsas.some(x => x.aula_id === a.aula_id)).map(a => ({ ...a, valor: 150 })) }
+      }
+      return chamar('repo_grade_avulsa', { p_aluno_id: alunoId, p_telefone: telefone })
+    },
+  })
+}
+
+export function useMinhasAvulsas(alunoId, telefone) {
+  return useQuery({
+    queryKey: ['repo-avulsas', alunoId],
+    enabled: !!alunoId,
+    staleTime: 10000,
+    queryFn: async () => {
+      if (modoDemo()) return { ok: true, avulsas: [...demoAvulsas] }
+      // Se o script do banco ainda não rodou, a função não existe: segue sem a lista.
+      try { return await chamar('repo_minhas_avulsas', { p_aluno_id: alunoId, p_telefone: telefone }) } catch { return { ok: true, avulsas: [] } }
+    },
+  })
+}
+
+export async function agendarAvulsa({ alunoId, telefone, aulas }) {
+  if (modoDemo()) {
+    const feitos = aulas.map(a => ({ aula_id: a.aula_id, data: a.data_aula, horario: a.horario, nivel: a.nivel, professor: a.professor, extra: true, valor: 150, pode_cancelar: true }))
+    demoAvulsas.push(...feitos)
+    return { ok: true, agendadas: feitos, total: 150 * feitos.length }
+  }
+  return chamar('repo_agendar_avulsa', { p_aluno_id: alunoId, p_telefone: telefone, p_aula_ids: aulas.map(a => a.aula_id), p_aceite: true })
+}
+
+export async function cancelarAvulsa({ alunoId, telefone, aulaId }) {
+  if (modoDemo()) {
+    const i = demoAvulsas.findIndex(x => x.aula_id === aulaId)
+    if (i >= 0) demoAvulsas.splice(i, 1)
+    return { ok: true }
+  }
+  return chamar('repo_cancelar_avulsa', { p_aluno_id: alunoId, p_telefone: telefone, p_aula_id: aulaId })
+}

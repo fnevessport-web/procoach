@@ -1,7 +1,7 @@
 import { CalendarCheck, CloudRain, Sparkles, User, X } from 'lucide-react'
 import { Botao } from '../reposicao/ui'
 import { corNivel } from './regras'
-import { DOMINGO_EXTRA } from './domingoExtraDados'
+import { DOMINGO_EXTRA, reais } from './domingoExtraDados'
 
 // Grade extra de domingo (reposição concentrada num domingo, 2 quadras, 1 professor por quadra).
 // Este arquivo é a vitrine do link: popup de aviso na entrada, faixa fixa pra reabrir e a grade
@@ -71,7 +71,7 @@ export function AvisoChuvaDomingo({ style }) {
       color: 'var(--color-text-light-primary)', ...style,
     }}>
       <CloudRain size={17} style={{ color: 'var(--color-state-info)', flexShrink: 0, marginTop: '2px' }} />
-      <div><strong>Se chover, as aulas serão canceladas</strong> e a reposição volta automaticamente para o seu saldo, para você agendar em outro dia.</div>
+      <div><strong>Se chover, as aulas serão canceladas.</strong> A reposição volta automaticamente para o seu saldo, para você agendar em outro dia, e a aula avulsa não é cobrada.</div>
     </div>
   )
 }
@@ -102,7 +102,7 @@ export function PopupDomingoExtra({ onFechar }) {
             <strong style={{ color: 'var(--color-brand-lima)' }}>{DOMINGO_EXTRA.titulo}</strong> · {DOMINGO_EXTRA.faixa}
           </div>
           <div style={{ fontSize: '13.5px', lineHeight: 1.6, color: 'var(--color-text-dark-secondary)', marginTop: '10px' }}>
-            Abrimos aulas extras de Tênis só para reposição, de adulto e Kids. Aproveite e agende a sua reposição!
+            Abrimos aulas extras de Tênis, de adulto e Kids. Use a sua reposição ou agende uma <strong style={{ color: 'var(--color-text-dark-primary)' }}>aula avulsa por {reais(DOMINGO_EXTRA.valorAvulsa)}</strong>, cobrada na próxima mensalidade do clube.
           </div>
         </div>
 
@@ -114,7 +114,7 @@ export function PopupDomingoExtra({ onFechar }) {
           </div>
           <AvisoChuvaDomingo style={{ marginBottom: '14px' }} />
           <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-            <Botao onClick={onFechar}><CalendarCheck size={17} /> Agendar minha reposição</Botao>
+            <Botao onClick={onFechar}><CalendarCheck size={17} /> Agendar reposição ou aula avulsa</Botao>
           </div>
         </div>
       </div>
@@ -137,7 +137,7 @@ export function FaixaDomingoExtra({ onAbrir }) {
       <span style={{ flex: 1, minWidth: 0 }}>
         <span style={{ display: 'block', fontSize: '10.5px', fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--color-brand-lima)' }}>Grade extra de domingo</span>
         <span style={{ display: 'block', fontSize: '14.5px', fontWeight: 700 }}>{DOMINGO_EXTRA.titulo}</span>
-        <span style={{ display: 'block', fontSize: '12px', color: 'var(--color-text-dark-secondary)' }}>{DOMINGO_EXTRA.faixa} · aulas só para reposição</span>
+        <span style={{ display: 'block', fontSize: '12px', color: 'var(--color-text-dark-secondary)' }}>{DOMINGO_EXTRA.faixa} · reposição ou aula avulsa</span>
       </span>
       <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--color-brand-lima)', whiteSpace: 'nowrap' }}>Ver grade</span>
     </button>

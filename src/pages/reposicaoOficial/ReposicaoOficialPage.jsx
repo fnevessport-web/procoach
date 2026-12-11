@@ -2,17 +2,17 @@ import { useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import toast from 'react-hot-toast'
 import {
-  AlertCircle, CalendarCheck, CalendarClock, CheckCircle2, ClipboardCheck, CloudRain, ListPlus, MessageCircle, RefreshCw, Search, UserCheck,
+  AlertCircle, CalendarCheck, CalendarClock, CheckCircle2, ClipboardCheck, CloudRain, ListPlus, MessageCircle, Receipt, RefreshCw, Search, Sparkles, UserCheck,
 } from 'lucide-react'
 import { Pagina, Titulo, Cartao, Nota, Botao, Campo, Chip, BarraInferior, ModalAviso, AoVivo } from '../reposicao/ui'
 import { estiloInput } from '../reposicao/constantes'
 import { mascararTelefoneBR, apenasDigitosTelefone } from '../../lib/telefone'
 import { PainelFrequenciaMeses } from '../../components/PainelFrequenciaMeses'
 import { modoDemo } from './demo'
-import { identificar, agendar, cancelarAgendamento, entrarListaEspera, atualizarTelefone, usePainel, useGrade } from './api'
+import { identificar, agendar, cancelarAgendamento, entrarListaEspera, atualizarTelefone, usePainel, useGrade, useGradeAvulsa, useMinhasAvulsas, agendarAvulsa, cancelarAvulsa } from './api'
 import { GradeReposicao } from './GradeReposicao'
 import { AvisoChuvaDomingo, FaixaDomingoExtra, PopupDomingoExtra } from './domingoExtra'
-import { DOMINGO_EXTRA, domingoExtraAtivo, ehDomingoExtra, nivelExibido, usePopupDomingo } from './domingoExtraDados'
+import { DOMINGO_EXTRA, domingoExtraAtivo, ehDomingoExtra, nivelExibido, reais, usePopupDomingo } from './domingoExtraDados'
 import {
   PRAZO_DIAS, WHATSAPP_EXIBIDO, linkWhats, DIAS_SEMANA, FAIXAS_HORARIO, nomeDiaSemana, ordenarTurmas,
   dataCurta, diaCurto, diaLongo, plural, primeiroNome, resumoCreditos, partesNivel, separarCompetitivo,
@@ -257,7 +257,45 @@ function AvisoCompetitivo({ aluno, form, creditos }) {
   )
 }
 
-function EtapaPainel({ painel, form, onEscolher, onCancelar }) {
+// Domingo extra: o aluno escolhe se usa a reposição (se tiver) ou se agenda aula avulsa paga.
+function CartaoDomingo({ temCredito, vagasDomingo, onReposicao, onAvulsa }) {
+  return (
+    <div style={{
+      borderRadius: '18px', padding: '18px', boxSizing: 'border-box', marginBottom: '12px', color: 'var(--color-text-dark-primary)',
+      background: 'linear-gradient(140deg, var(--color-brand-verde-court), var(--color-brand-verde-card))',
+    }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '10.5px', fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--color-brand-lima)' }}>
+        <Sparkles size={12} /> Grade extra de domingo
+      </div>
+      <div style={{ fontFamily: 'var(--font-display)', fontSize: '21px', fontWeight: 700, marginTop: '4px' }}>{DOMINGO_EXTRA.titulo}</div>
+      <div style={{ fontSize: '13px', lineHeight: 1.6, color: 'var(--color-text-dark-secondary)', marginTop: '4px' }}>
+        {temCredito ? 'Use a sua reposição ou agende uma aula avulsa.' : 'Mesmo sem reposição, você pode agendar uma aula avulsa.'}
+        {' '}A aula avulsa custa <strong style={{ color: 'var(--color-text-dark-primary)' }}>{reais(DOMINGO_EXTRA.valorAvulsa)}</strong> e é cobrada na próxima mensalidade do clube.
+        {' '}Até {plural(DOMINGO_EXTRA.limitePorAluno, 'aula', 'aulas')} por aluno no domingo.
+      </div>
+      {vagasDomingo > 0 ? (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '14px' }}>
+          {temCredito && <Botao onClick={onReposicao}><CalendarCheck size={17} /> Agendar reposição</Botao>}
+          <Botao variante={temCredito ? 'secundario' : 'primario'} onClick={onAvulsa}><Receipt size={17} /> Agendar aula avulsa · {reais(DOMINGO_EXTRA.valorAvulsa)}</Botao>
+        </div>
+      ) : (
+        <div style={{ marginTop: '12px', fontSize: '13px', fontWeight: 700, color: 'var(--color-brand-lima)' }}>
+          Você já agendou {plural(DOMINGO_EXTRA.limitePorAluno, 'aula', 'aulas')} no domingo, o máximo por aluno.
+        </div>
+      )}
+    </div>
+  )
+}
+
+// Quantas aulas o aluno ainda pode marcar no domingo extra (reposição + avulsa somadas).
+function vagasNoDomingo(painel, avulsas, selecionadas = []) {
+  const ja = (painel.agendadas || []).filter(a => ehDomingoExtra(a.data)).length
+    + (avulsas || []).filter(a => ehDomingoExtra(a.data)).length
+    + selecionadas.filter(s => ehDomingoExtra(s.data_aula)).length
+  return Math.max(0, DOMINGO_EXTRA.limitePorAluno - ja)
+}
+
+function EtapaPainel({ painel, form, avulsas, onEscolher, onCancelar, onAvulsa, onCancelarAvulsa }) {
   const { aluno, turmas, creditos, agendadas, frequencia, outros_pendentes: outros } = painel
   const [cancelando, setCancelando] = useState(null)
   const [enviandoCancelamento, setEnviandoCancelamento] = useState(false)
@@ -269,6 +307,11 @@ function EtapaPainel({ painel, form, onEscolher, onCancelar }) {
   }
   const competitivo = painel.creditos_competitivo || []
   const saldo = resumoCreditos(creditos)
+  const [cancelandoAvulsa, setCancelandoAvulsa] = useState(null)
+  async function confirmarCancelamentoAvulsa() {
+    setEnviandoCancelamento(true)
+    try { await onCancelarAvulsa(cancelandoAvulsa) } finally { setEnviandoCancelamento(false); setCancelandoAvulsa(null) }
+  }
   const nome = primeiroNome(aluno.nome)
   const textoSemCredito = `Olá! Sou ${aluno.nome} (${mascararTelefoneBR(form.telefone)}). Entrei no link de reposição e não aparece nenhuma aula para repor. Gostaria de verificar a minha situação.`
 
@@ -321,6 +364,10 @@ function EtapaPainel({ painel, form, onEscolher, onCancelar }) {
           </div>
         )}
       </div>
+
+      {domingoExtraAtivo() && (
+        <CartaoDomingo temCredito={saldo.total > 0} vagasDomingo={vagasNoDomingo(painel, avulsas)} onReposicao={onEscolher} onAvulsa={onAvulsa} />
+      )}
 
       {competitivo.length > 0 && <AvisoCompetitivo aluno={aluno} form={form} creditos={competitivo} />}
 
@@ -402,6 +449,42 @@ function EtapaPainel({ painel, form, onEscolher, onCancelar }) {
             Não vai conseguir ir? Cancele aqui até 2 horas antes da aula. A reposição volta para o seu saldo na hora.
           </div>
         </Bloco>
+      )}
+
+      {avulsas.length > 0 && (
+        <Bloco titulo="Aulas avulsas agendadas" icone={<Receipt size={18} />}>
+          <Cartao style={{ padding: '6px 16px' }}>
+            {avulsas.map(a => (
+              <div key={a.aula_id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', padding: '10px 0', borderBottom: '1px solid var(--color-border-light-subtle)', fontSize: '13.5px' }}>
+                <div style={{ minWidth: 0 }}>
+                  <strong>{diaCurto(a.data)} · {a.horario}</strong>
+                  <div style={{ color: 'var(--color-text-light-secondary)', fontSize: '12.5px' }}>{partesNivel(nivelExibido(a.nivel, a.data)).titulo}{a.professor ? ` · Prof. ${primeiroNome(a.professor)}` : ''} · {reais(a.valor)}</div>
+                </div>
+                {a.pode_cancelar ? (
+                  <button type="button" onClick={() => setCancelandoAvulsa(a)} style={{
+                    flexShrink: 0, fontSize: '12.5px', fontWeight: 700, padding: '7px 12px', borderRadius: '999px', cursor: 'pointer',
+                    border: '1px solid var(--color-state-danger)', backgroundColor: 'transparent', color: 'var(--color-state-danger)',
+                  }}>Cancelar</button>
+                ) : (
+                  <span style={{ flexShrink: 0, fontSize: '11.5px', color: 'var(--color-text-light-muted)', textAlign: 'right', maxWidth: '120px' }}>Faltam menos de 2h, fale com a equipe</span>
+                )}
+              </div>
+            ))}
+          </Cartao>
+          <div style={{ fontSize: '12px', color: 'var(--color-text-light-muted)', marginTop: '6px', lineHeight: 1.5 }}>
+            Cobradas na próxima mensalidade do clube. Cancelando aqui até 2 horas antes, a aula não é cobrada.
+          </div>
+        </Bloco>
+      )}
+
+      {cancelandoAvulsa && (
+        <ModalAviso icone={<AlertCircle size={22} />} titulo="Cancelar esta aula avulsa?"
+          acoes={<>
+            <Botao disabled={enviandoCancelamento} onClick={confirmarCancelamentoAvulsa}>{enviandoCancelamento ? 'Cancelando…' : 'Sim, cancelar'}</Botao>
+            <Botao variante="secundario" disabled={enviandoCancelamento} onClick={() => setCancelandoAvulsa(null)}>Manter agendada</Botao>
+          </>}>
+          Você vai sair da aula de <strong>{diaLongo(cancelandoAvulsa.data)} às {cancelandoAvulsa.horario}</strong> e ela <strong>não será cobrada</strong>.
+        </ModalAviso>
       )}
 
       {cancelando && (
@@ -521,7 +604,7 @@ function EtapaNivel({ painel, nivelInicial, onContinuar, onVoltar }) {
 
 // ---- 3. grade ---------------------------------------------------------------------------
 
-function EtapaGrade({ painel, grade, carregando, selecionadas, setSelecionadas, onRevisar, onVoltar, onNenhum }) {
+function EtapaGrade({ painel, avulsas, grade, carregando, selecionadas, setSelecionadas, onRevisar, onVoltar, onNenhum }) {
   const saldo = resumoCreditos(painel.creditos)
   const [avisoIndividual, setAvisoIndividual] = useState(null)
 
@@ -529,12 +612,10 @@ function EtapaGrade({ painel, grade, carregando, selecionadas, setSelecionadas, 
   const qtdGrupo = selecionadas.length - qtdInd
 
   // Domingo extra: limite de aulas por aluno (conta as já agendadas e as escolhidas agora).
-  const domingoJa = (painel.agendadas || []).filter(a => ehDomingoExtra(a.data)).length
-    + selecionadas.filter(s => ehDomingoExtra(s.data_aula)).length
   const limiteDomingo = DOMINGO_EXTRA.limitePorAluno
 
   function motivoBloqueio(a) {
-    if (ehDomingoExtra(a.data_aula) && domingoJa >= limiteDomingo) {
+    if (ehDomingoExtra(a.data_aula) && vagasNoDomingo(painel, avulsas, selecionadas) <= 0) {
       return `No domingo extra, cada aluno pode agendar ${plural(limiteDomingo, 'aula', 'aulas')}, para que mais gente consiga repor.`
     }
     if (selecionadas.length >= saldo.total) return `Você tem ${plural(saldo.total, 'reposição', 'reposições')} para agendar.`
@@ -600,7 +681,7 @@ function EtapaGrade({ painel, grade, carregando, selecionadas, setSelecionadas, 
 
 // ---- 4. revisar e confirmar ----------------------------------------------------------------
 
-function ListaAulas({ aulas }) {
+function ListaAulas({ aulas, valor = false }) {
   return (
     <Cartao style={{ padding: '4px 16px' }}>
       {[...aulas].sort((a, b) => `${a.data_aula ?? a.data}${a.horario}`.localeCompare(`${b.data_aula ?? b.data}${b.horario}`)).map(a => (
@@ -608,6 +689,7 @@ function ListaAulas({ aulas }) {
           <div style={{ fontSize: '15px', fontWeight: 800 }}>{diaLongo(a.data_aula ?? a.data)} · {a.horario}</div>
           <div style={{ fontSize: '13px', color: 'var(--color-text-light-secondary)', marginTop: '2px' }}>
             {nivelExibido(a.nivel, a.data_aula ?? a.data)}{a.professor ? ` · Prof. ${a.professor}` : ''}{a.extra ? ' · Aula extra' : ''}
+            {valor && <strong style={{ color: 'var(--color-text-light-primary)' }}> · Aula avulsa {reais(a.valor ?? DOMINGO_EXTRA.valorAvulsa)}</strong>}
           </div>
         </div>
       ))}
@@ -666,6 +748,117 @@ function EtapaFinal({ aluno, agendadas, saldoRestante, onAgendarMais }) {
       <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '16px' }}>
         {saldoRestante > 0 && <Botao onClick={onAgendarMais}>Agendar outra reposição</Botao>}
         <BotaoWhats variante="secundario" texto={`Olá! Sou ${aluno.nome}. Agendei minha reposição pelo link:\n${resumo}`}>
+          Estamos à disposição: {WHATSAPP_EXIBIDO}
+        </BotaoWhats>
+      </div>
+    </div>
+  )
+}
+
+// ---- aula avulsa no domingo extra ------------------------------------------------------------
+
+function EtapaGradeAvulsa({ painel, avulsas, grade, carregando, selecionadas, setSelecionadas, onRevisar, onVoltar }) {
+  const restantes = vagasNoDomingo(painel, avulsas, selecionadas)
+  const total = selecionadas.reduce((t, a) => t + Number(a.valor ?? DOMINGO_EXTRA.valorAvulsa), 0)
+
+  function motivoBloqueio(a) {
+    if (restantes <= 0) return `No domingo extra, cada aluno pode agendar até ${plural(DOMINGO_EXTRA.limitePorAluno, 'aula', 'aulas')}.`
+    if (selecionadas.some(s => s.data_aula === a.data_aula && s.horario === a.horario)) return 'Você já escolheu uma aula neste mesmo horário.'
+    return ''
+  }
+  function alternar(a) {
+    if (selecionadas.some(s => s.aula_id === a.aula_id)) { setSelecionadas(selecionadas.filter(s => s.aula_id !== a.aula_id)); return }
+    const motivo = motivoBloqueio(a)
+    if (motivo) { toast(motivo, { icon: 'ℹ️' }); return }
+    setSelecionadas([...selecionadas, a])
+  }
+
+  return (
+    <div style={{ animation: 'repoSobe 0.25s ease-out' }}>
+      <Titulo kicker="Aula avulsa · domingo extra" sub={`Cada aula avulsa custa ${reais(DOMINGO_EXTRA.valorAvulsa)} e é cobrada na próxima mensalidade do clube. Aparecem só as turmas do seu nível.`}>
+        Escolha a sua aula
+      </Titulo>
+      <div style={{ marginBottom: '14px' }}><AoVivo /></div>
+      {carregando ? (
+        <Cartao style={{ textAlign: 'center', color: 'var(--color-text-light-muted)', fontSize: '14px' }}>Carregando a grade…</Cartao>
+      ) : grade.length === 0 ? (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+          <Nota icone={<AlertCircle size={16} />}>No momento não há aula com vaga no domingo para o seu nível.</Nota>
+          <BotaoWhats variante="secundario" texto={`Olá! Sou ${painel.aluno.nome}. Queria fazer uma aula avulsa no domingo extra (${DOMINGO_EXTRA.titulo}) e não encontrei vaga para o meu nível.`} />
+        </div>
+      ) : (
+        <GradeReposicao aulas={grade} selecionadas={selecionadas} onAlternar={alternar} motivoBloqueio={motivoBloqueio} avulsa />
+      )}
+      <BarraInferior>
+        <Botao disabled={!selecionadas.length} onClick={onRevisar}>
+          {selecionadas.length ? `Continuar com ${plural(selecionadas.length, 'aula', 'aulas')} · ${reais(total)}` : 'Escolha a aula'}
+        </Botao>
+        <Botao variante="suave" onClick={onVoltar}>Voltar</Botao>
+      </BarraInferior>
+    </div>
+  )
+}
+
+function EtapaRevisarAvulsa({ selecionadas, enviando, onConfirmar, onVoltar }) {
+  const [perguntando, setPerguntando] = useState(false)
+  const total = selecionadas.reduce((t, a) => t + Number(a.valor ?? DOMINGO_EXTRA.valorAvulsa), 0)
+  const n = selecionadas.length
+  return (
+    <div style={{ animation: 'repoSobe 0.25s ease-out' }}>
+      <Titulo kicker="Revisão · aula avulsa">Confira a sua aula avulsa</Titulo>
+      <ListaAulas aulas={selecionadas} valor />
+      <Cartao style={{ marginTop: '12px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <span style={{ fontSize: '14px', color: 'var(--color-text-light-secondary)' }}>{n > 1 ? `${n} aulas × ${reais(DOMINGO_EXTRA.valorAvulsa)}` : 'Total'}</span>
+        <span style={{ fontFamily: 'var(--font-display)', fontSize: '24px', fontWeight: 700 }}>{reais(total)}</span>
+      </Cartao>
+      <Nota style={{ marginTop: '12px' }} icone={<Receipt size={16} />}>
+        <strong>A cobrança será feita na próxima mensalidade do clube.</strong> Você não paga nada agora.
+        Se precisar desmarcar, cancele aqui no link até 2 horas antes da aula e ela não é cobrada.
+      </Nota>
+      <AvisoChuvaDomingo style={{ marginTop: '10px' }} />
+      <BarraInferior>
+        <Botao disabled={enviando} onClick={() => setPerguntando(true)}>{enviando ? 'Confirmando…' : 'Finalizar agendamento'}</Botao>
+        <Botao variante="suave" onClick={onVoltar}>Voltar e alterar</Botao>
+      </BarraInferior>
+
+      {perguntando && (
+        <ModalAviso icone={<Receipt size={22} />} titulo="Confirma a cobrança?"
+          acoes={<>
+            <Botao disabled={enviando} onClick={async () => { await onConfirmar(); setPerguntando(false) }}>{enviando ? 'Confirmando…' : 'Sim, estou de acordo'}</Botao>
+            <Botao variante="secundario" disabled={enviando} onClick={() => setPerguntando(false)}>Não, voltar</Botao>
+          </>}>
+          {n === 1
+            ? <>Você está de acordo com a cobrança de <strong>{reais(total)}</strong> para uma aula avulsa?</>
+            : <>Você está de acordo com a cobrança de <strong>{reais(total)}</strong> para {n} aulas avulsas ({reais(DOMINGO_EXTRA.valorAvulsa)} cada)?</>}
+          {' '}O valor será lançado na próxima mensalidade do clube.
+        </ModalAviso>
+      )}
+    </div>
+  )
+}
+
+function EtapaFinalAvulsa({ aluno, resultado, onVoltar }) {
+  const agendadas = resultado.agendadas || []
+  const resumo = agendadas.map(a => `• ${diaCurto(a.data)} às ${a.horario} (${partesNivel(nivelExibido(a.nivel, a.data)).titulo})`).join('\n')
+  return (
+    <div style={{ animation: 'repoSobe 0.25s ease-out' }}>
+      <div style={{ textAlign: 'center', marginBottom: '18px' }}>
+        <div style={{
+          width: '64px', height: '64px', borderRadius: '50%', margin: '0 auto 12px', display: 'flex', alignItems: 'center', justifyContent: 'center',
+          backgroundColor: 'color-mix(in srgb, var(--color-state-success) 14%, transparent)', color: 'var(--color-state-success)',
+        }}><CheckCircle2 size={34} /></div>
+        <div style={{ fontFamily: 'var(--font-display)', fontSize: '26px', fontWeight: 700 }}>{agendadas.length > 1 ? 'Aulas avulsas agendadas!' : 'Aula avulsa agendada!'}</div>
+        <div style={{ fontSize: '14px', color: 'var(--color-text-light-secondary)', marginTop: '4px' }}>{aluno.nome}</div>
+      </div>
+      <ListaAulas aulas={agendadas} valor />
+      <Nota style={{ marginTop: '12px' }} icone={<Receipt size={16} />}>
+        O valor de <strong>{reais(resultado.total)}</strong> será cobrado na próxima mensalidade do clube.
+        Se surgir algum imprevisto, cancele aqui no link até 2 horas antes da aula e ela não é cobrada.
+      </Nota>
+      <AvisoChuvaDomingo style={{ marginTop: '10px' }} />
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '16px' }}>
+        <Botao onClick={onVoltar}>Voltar para o início</Botao>
+        <BotaoWhats variante="secundario" texto={`Olá! Sou ${aluno.nome}. Agendei aula avulsa no domingo extra pelo link:\n${resumo}`}>
           Estamos à disposição: {WHATSAPP_EXIBIDO}
         </BotaoWhats>
       </div>
@@ -758,6 +951,8 @@ export function ReposicaoOficialPage() {
   const [enviando, setEnviando] = useState(false)
   const [resultado, setResultado] = useState(null)
   const [nivelDeclarado, setNivelDeclarado] = useState(null)
+  const [selAvulsa, setSelAvulsa] = useState([])
+  const [resultadoAvulsa, setResultadoAvulsa] = useState(null)
   const popupDomingo = usePopupDomingo()
 
   // Painel/grade só abrem depois da etapa do telefone (quando ela existe).
@@ -766,6 +961,10 @@ export function ReposicaoOficialPage() {
   const { data: painel, isLoading: carregandoPainel } = usePainel(alunoId, chave)
   const { data: gradeResp, isLoading: carregandoGrade } = useGrade(etapa === 'grade' || etapa === 'revisar' ? alunoId : null, chave, nivelDeclarado)
   const grade = gradeResp?.ok ? gradeResp.aulas : []
+  const { data: avulsasResp } = useMinhasAvulsas(alunoId, chave)
+  const avulsas = avulsasResp?.ok ? avulsasResp.avulsas : []
+  const { data: gradeAvResp, isLoading: carregandoGradeAv } = useGradeAvulsa(etapa === 'avulsa_grade' || etapa === 'avulsa_revisar' ? alunoId : null, chave)
+  const gradeAvulsa = gradeAvResp?.ok ? gradeAvResp.aulas : []
 
   function aoIdentificar(r) {
     if (r?.ok && r.candidatos?.length) { setCandidatos(r.candidatos); setEtapa('confirmar'); return }
@@ -776,6 +975,48 @@ export function ReposicaoOficialPage() {
   function recarregar() {
     qc.invalidateQueries({ queryKey: ['repo-painel'] })
     qc.invalidateQueries({ queryKey: ['repo-grade'] })
+    qc.invalidateQueries({ queryKey: ['repo-grade-avulsa'] })
+    qc.invalidateQueries({ queryKey: ['repo-avulsas'] })
+  }
+
+  async function confirmarAvulsa() {
+    setEnviando(true)
+    try {
+      const r = await agendarAvulsa({ alunoId, telefone: chave, aulas: selAvulsa })
+      if (r?.ok) {
+        setResultadoAvulsa(r)
+        setSelAvulsa([])
+        recarregar()
+        setEtapa('avulsa_final')
+        return
+      }
+      if (r?.codigo === 'esgotado') {
+        const ids = r.aula_ids || []
+        setSelAvulsa(sel => sel.filter(s => !ids.includes(s.aula_id)))
+        toast.error('Um horário acabou de lotar ou você chegou ao limite do domingo. Confira e escolha de novo.')
+      } else {
+        toast.error('Não foi possível concluir agora. Tente novamente.')
+      }
+      recarregar()
+      setEtapa('avulsa_grade')
+    } catch (err) {
+      toast.error(err.message)
+    } finally {
+      setEnviando(false)
+    }
+  }
+
+  async function cancelarAvulsaAgendada(a) {
+    try {
+      const r = await cancelarAvulsa({ alunoId, telefone: chave, aulaId: a.aula_id })
+      if (r?.ok) toast.success('Aula avulsa cancelada. Ela não será cobrada.')
+      else if (r?.codigo === 'fora_do_prazo') toast.error('Faltam menos de 2 horas para a aula. Fale com a equipe no WhatsApp.')
+      else toast.error('Essa aula não foi encontrada. Atualize a página.')
+    } catch (err) {
+      toast.error(err.message)
+    } finally {
+      recarregar()
+    }
   }
 
   async function confirmar() {
@@ -822,11 +1063,12 @@ export function ReposicaoOficialPage() {
 
   function recomecar() {
     setForm(FORM_VAZIO); setCandidatos([]); setEscolhido(null); setSelecionadas([]); setResultado(null); setNivelDeclarado(null)
+    setSelAvulsa([]); setResultadoAvulsa(null)
     setEtapa('identificar')
   }
 
   const painelOk = painel?.ok ? separarCompetitivo(painel) : null
-  const precisaPainel = ['painel', 'nivel', 'grade', 'revisar', 'sem_horario', 'final'].includes(etapa)
+  const precisaPainel = ['painel', 'nivel', 'grade', 'revisar', 'sem_horario', 'final', 'avulsa_grade', 'avulsa_revisar', 'avulsa_final'].includes(etapa)
 
   return (
     <Pagina resetKey={etapa} largura={640}>
@@ -859,7 +1101,23 @@ export function ReposicaoOficialPage() {
           : <EtapaNaoEncontrado form={form} motivo="nao_encontrado" onTentarDeNovo={recomecar} />
       )}
 
-      {painelOk && etapa === 'painel' && <EtapaPainel painel={painelOk} form={form} onCancelar={cancelarAgendada} onEscolher={() => setEtapa(precisaPerguntarNivel(painelOk) ? 'nivel' : 'grade')} />}
+      {painelOk && etapa === 'painel' && (
+        <EtapaPainel painel={painelOk} form={form} avulsas={avulsas} onCancelar={cancelarAgendada} onCancelarAvulsa={cancelarAvulsaAgendada}
+          onEscolher={() => setEtapa(precisaPerguntarNivel(painelOk) ? 'nivel' : 'grade')} onAvulsa={() => setEtapa('avulsa_grade')} />
+      )}
+
+      {painelOk && etapa === 'avulsa_grade' && (
+        <EtapaGradeAvulsa painel={painelOk} avulsas={avulsas} grade={gradeAvulsa} carregando={carregandoGradeAv} selecionadas={selAvulsa} setSelecionadas={setSelAvulsa}
+          onRevisar={() => setEtapa('avulsa_revisar')} onVoltar={() => setEtapa('painel')} />
+      )}
+
+      {painelOk && etapa === 'avulsa_revisar' && (
+        <EtapaRevisarAvulsa selecionadas={selAvulsa} enviando={enviando} onConfirmar={confirmarAvulsa} onVoltar={() => setEtapa('avulsa_grade')} />
+      )}
+
+      {painelOk && etapa === 'avulsa_final' && resultadoAvulsa && (
+        <EtapaFinalAvulsa aluno={painelOk.aluno} resultado={resultadoAvulsa} onVoltar={() => setEtapa('painel')} />
+      )}
 
       {painelOk && etapa === 'nivel' && (
         <EtapaNivel painel={painelOk} nivelInicial={nivelDeclarado}
@@ -868,7 +1126,7 @@ export function ReposicaoOficialPage() {
       )}
 
       {painelOk && etapa === 'grade' && (
-        <EtapaGrade painel={painelOk} grade={grade} carregando={carregandoGrade} selecionadas={selecionadas} setSelecionadas={setSelecionadas}
+        <EtapaGrade painel={painelOk} avulsas={avulsas} grade={grade} carregando={carregandoGrade} selecionadas={selecionadas} setSelecionadas={setSelecionadas}
           onRevisar={() => setEtapa('revisar')} onVoltar={() => setEtapa(precisaPerguntarNivel(painelOk) ? 'nivel' : 'painel')} onNenhum={() => setEtapa('sem_horario')} />
       )}
 
