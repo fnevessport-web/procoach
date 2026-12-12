@@ -15,7 +15,7 @@ import { AvisoChuvaDomingo, FaixaDomingoExtra, PopupDomingoExtra } from './domin
 import { DOMINGO_EXTRA, domingoExtraAtivo, ehDomingoExtra, nivelExibido, reais, usePopupDomingo } from './domingoExtraDados'
 import {
   PRAZO_DIAS, WHATSAPP_EXIBIDO, linkWhats, DIAS_SEMANA, FAIXAS_HORARIO, nomeDiaSemana, ordenarTurmas,
-  dataCurta, diaCurto, diaLongo, plural, primeiroNome, resumoCreditos, partesNivel, separarCompetitivo,
+  dataCurta, diaCurto, diaLongo, plural, primeiroNome, resumoCreditos, partesNivel, separarCompetitivo, RECESSO, emRecesso,
 } from './regras'
 
 // Página pública /reposicao (sem login): link OFICIAL de reposição das aulas de Tênis canceladas
@@ -322,6 +322,17 @@ function EtapaPainel({ painel, form, avulsas, onEscolher, onCancelar, onAvulsa, 
         Seja bem-vindo(a) ao sistema de reposição da Procopio. Aqui você acompanha as suas aulas e agenda a reposição
         das aulas canceladas por chuva ou perdidas com falta justificada.
       </p>
+
+      {hojeIso <= RECESSO.fim && (
+        <div style={{
+          padding: '12px 14px', borderRadius: '12px', marginBottom: '14px', fontSize: '13.5px', lineHeight: 1.6,
+          backgroundColor: 'color-mix(in srgb, var(--color-state-warning) 12%, transparent)',
+          border: '1px solid color-mix(in srgb, var(--color-state-warning) 40%, transparent)', color: 'var(--color-text-light-primary)',
+        }}>
+          <strong>Recesso de fim de ano.</strong> A última aula do ano é no {RECESSO.ultimaAula} e voltamos na {RECESSO.volta}.
+          Nesse período não há aulas para agendar.
+        </div>
+      )}
 
       {/* Saldo em destaque */}
       <div style={{
@@ -960,11 +971,11 @@ export function ReposicaoOficialPage() {
   const chave = escolhido?.chave
   const { data: painel, isLoading: carregandoPainel } = usePainel(alunoId, chave)
   const { data: gradeResp, isLoading: carregandoGrade } = useGrade(etapa === 'grade' || etapa === 'revisar' ? alunoId : null, chave, nivelDeclarado)
-  const grade = gradeResp?.ok ? gradeResp.aulas : []
+  const grade = gradeResp?.ok ? gradeResp.aulas.filter(a => !emRecesso(a.data_aula)) : []
   const { data: avulsasResp } = useMinhasAvulsas(alunoId, chave)
   const avulsas = avulsasResp?.ok ? avulsasResp.avulsas : []
   const { data: gradeAvResp, isLoading: carregandoGradeAv } = useGradeAvulsa(etapa === 'avulsa_grade' || etapa === 'avulsa_revisar' ? alunoId : null, chave)
-  const gradeAvulsa = gradeAvResp?.ok ? gradeAvResp.aulas : []
+  const gradeAvulsa = gradeAvResp?.ok ? gradeAvResp.aulas.filter(a => !emRecesso(a.data_aula)) : []
 
   function aoIdentificar(r) {
     if (r?.ok && r.candidatos?.length) { setCandidatos(r.candidatos); setEtapa('confirmar'); return }

@@ -3,6 +3,11 @@ import { ptBR } from 'date-fns/locale'
 import { domingoExtraAtivo } from './domingoExtraDados'
 
 export const PRAZO_DIAS = 60
+
+// Recesso de fim de ano: última aula sáb 19/12/2026, volta seg 04/01/2027. Nenhuma aula nesse
+// intervalo aparece para agendar (reposição ou avulsa); o banco também barra (script 2026-12-12).
+export const RECESSO = { inicio: '2026-12-20', fim: '2027-01-03', ultimaAula: 'sábado, 19/12', volta: 'segunda, 04/01' }
+export const emRecesso = dataAula => !!dataAula && dataAula >= RECESSO.inicio && dataAula <= RECESSO.fim
 export const WHATSAPP_EXIBIDO = '(11) 96913-0246'
 const WHATSAPP_NUMERO = '5511969130246'
 

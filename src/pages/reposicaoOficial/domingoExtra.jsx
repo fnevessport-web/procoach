@@ -81,16 +81,20 @@ export function PopupDomingoExtra({ onFechar }) {
   return (
     <div style={{ position: 'fixed', inset: 0, zIndex: 60, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '14px',
       backgroundColor: 'color-mix(in srgb, var(--color-brand-verde-court) 65%, transparent)' }} onClick={onFechar}>
+      {/* No navegador do WhatsApp/Safari do iPhone, 92vh passa da área visível e o botão ficava
+          atrás da barra de baixo, com o X sumindo na rolagem. Por isso: altura pela área visível
+          (dvh), X fixo no canto do cartão e o botão num rodapé que não rola. */}
       <div onClick={e => e.stopPropagation()} style={{
-        position: 'relative', width: '100%', maxWidth: '460px', maxHeight: '92vh', overflowY: 'auto', boxSizing: 'border-box',
+        position: 'relative', width: '100%', maxWidth: '460px', maxHeight: 'calc(100dvh - 28px)', display: 'flex', flexDirection: 'column', overflow: 'hidden', boxSizing: 'border-box',
         borderRadius: '20px', backgroundColor: 'var(--color-surface-light-overlay)', animation: 'repoSobe 0.22s ease-out',
         boxShadow: '0 24px 60px color-mix(in srgb, var(--color-brand-verde-court) 45%, transparent)',
       }}>
+        <button type="button" onClick={onFechar} aria-label="Fechar" style={{
+          position: 'absolute', top: '12px', right: '12px', zIndex: 2, width: '34px', height: '34px', borderRadius: '50%', border: 'none', cursor: 'pointer',
+          display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: 'var(--color-surface-dark-overlay)', color: 'var(--color-text-dark-primary)',
+        }}><X size={18} /></button>
+        <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', WebkitOverflowScrolling: 'touch' }}>
         <div style={{ padding: '20px 20px 18px', background: 'linear-gradient(140deg, var(--color-brand-verde-court), var(--color-brand-verde-card))', color: 'var(--color-text-dark-primary)' }}>
-          <button type="button" onClick={onFechar} aria-label="Fechar" style={{
-            position: 'absolute', top: '12px', right: '12px', width: '32px', height: '32px', borderRadius: '50%', border: 'none', cursor: 'pointer',
-            display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: 'var(--color-surface-dark-overlay)', color: 'var(--color-text-dark-primary)',
-          }}><X size={17} /></button>
           <span style={{
             display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '10.5px', fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase',
             padding: '4px 9px', borderRadius: '6px', backgroundColor: 'var(--color-brand-lima)', color: 'var(--color-brand-verde-court)',
@@ -112,10 +116,11 @@ export function PopupDomingoExtra({ onFechar }) {
             Aulas de 1 hora. {DOMINGO_EXTRA.limitePorAluno === 1 ? 'Cada aluno pode agendar 1 aula no domingo.' : `Cada aluno pode agendar até ${DOMINGO_EXTRA.limitePorAluno} aulas no domingo.`} Kids com até 6 alunos por turma. No Kids Competitivo, todos chegam às 13h e os professores dividem
             as crianças por nível entre as duas quadras. Na grade aparecem só as aulas do seu nível.
           </div>
-          <AvisoChuvaDomingo style={{ marginBottom: '14px' }} />
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-            <Botao onClick={onFechar}><CalendarCheck size={17} /> Agendar reposição ou aula avulsa</Botao>
-          </div>
+          <AvisoChuvaDomingo />
+        </div>
+        </div>
+        <div style={{ flexShrink: 0, padding: '12px 14px calc(12px + env(safe-area-inset-bottom))', borderTop: '1px solid var(--color-border-light-subtle)', backgroundColor: 'var(--color-surface-light-overlay)' }}>
+          <Botao onClick={onFechar}><CalendarCheck size={17} /> Agendar reposição ou aula avulsa</Botao>
         </div>
       </div>
     </div>
