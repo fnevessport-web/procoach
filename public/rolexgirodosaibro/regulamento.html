@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Regulamento oficial · Rolex Giro do Saibro</title>
+<meta name="description" content="Regulamento oficial do Rolex Giro do Saibro, torneio de duplas mistas no Beyond the Club, 30 e 31 de janeiro de 2027. Organização Procopio.">
+<meta property="og:title" content="Regulamento oficial · Rolex Giro do Saibro">
+<meta property="og:description" content="Torneio de duplas mistas · 30 e 31 de janeiro de 2027 · Beyond the Club. Organização Procopio.">
+<meta property="og:image" content="https://procoachsport.com.br/rolexgirodosaibro/img/og.jpg">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/webp" href="/rolexgirodosaibro/img/logo-rolex-cor.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Lexend:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout Procopio (tom terroso do site): saibro, areia e café. */
+:root{
+  --saibro:#B9572F;--saibro-esc:#8E3E1F;--cobre:#E39B72;
+  --areia:#F3ECE0;--areia-2:#E8DDCB;--papel:#FBF8F2;
+  --cafe:#2A1E17;--cafe-2:#4A3A30;--cinza:#8D8074;--linha:#E3D7C4;
+  --verde:#1E3A2E;
+  --display:'Instrument Serif',Georgia,serif;--sans:'Lexend',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--sans);background:var(--areia-2);color:var(--cafe);font-weight:300;-webkit-font-smoothing:antialiased}
+.barra{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 22px;background:rgba(42,30,23,.92);backdrop-filter:blur(10px);color:var(--areia)}
+.barra a.volta{color:var(--areia);text-decoration:none;font-size:13px;opacity:.8}
+.barra .acoes{display:flex;gap:10px}
+.barra .b{font-family:var(--sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:10px 16px;border-radius:999px;border:1px solid rgba(243,236,224,.35);color:var(--areia);background:none;cursor:pointer;text-decoration:none}
+.barra .b.cheio{background:var(--saibro);border-color:var(--saibro)}
+
+.folha{max-width:880px;margin:34px auto 60px;background:var(--papel);border-radius:6px;box-shadow:0 30px 70px rgba(42,30,23,.14);padding:56px 64px 44px;position:relative;overflow:hidden}
+.folha::before{content:"";position:absolute;inset:0;pointer-events:none;background:conic-gradient(from 0deg,rgba(120,78,52,.025) 0 25%,transparent 0 50%,rgba(120,78,52,.025) 0 75%,transparent 0) 0 0/120px 120px}
+.topo{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;position:relative}
+.marcas{display:flex;align-items:center;gap:18px}
+.marcas img.pc{height:62px}
+.marcas .x{width:1px;height:50px;background:var(--linha)}
+.marcas img.rx{height:66px}
+.oficial{text-align:right;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--cafe-2);font-weight:500;line-height:1.9}
+.oficial span{display:block;letter-spacing:.04em;text-transform:none;color:var(--cinza);font-weight:300;font-size:12px}
+
+.titulo{margin-top:38px;position:relative}
+.ed{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--saibro);font-weight:600}
+h1{font-family:var(--display);font-weight:400;font-size:58px;line-height:.98;margin-top:10px;color:var(--cafe)}
+h1 em{font-style:italic;color:var(--saibro)}
+.sub{font-size:14px;color:var(--cinza);margin-top:10px}
+.faixa{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin:26px 0 30px}
+.faixa i{height:3px;border-radius:2px}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;position:relative}
+.card{background:#fff;border:1px solid var(--linha);border-radius:10px;padding:16px 16px;display:flex;gap:12px;align-items:flex-start}
+.card .ic{flex-shrink:0;width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff}
+.card .ic svg{width:17px;height:17px}
+.card small{display:block;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--cinza);font-weight:500}
+.card b{display:block;font-weight:500;font-size:14.5px;margin-top:3px;color:var(--cafe)}
+.card span{display:block;font-size:12px;color:var(--cinza);margin-top:3px}
+
+.secao{margin-top:28px;position:relative;break-inside:avoid}
+.secao h2{display:flex;align-items:center;gap:12px;background:var(--cafe);color:var(--areia);border-radius:8px;padding:12px 18px;font-family:var(--sans);font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:500}
+.secao h2 .n{font-family:var(--display);font-style:italic;font-size:20px;letter-spacing:0;text-transform:none;color:var(--cobre)}
+.linhas{margin-top:8px;border:1px solid var(--linha);border-radius:10px;overflow:hidden;background:#fff}
+.lin{display:grid;grid-template-columns:200px 1fr;gap:18px;padding:13px 18px;border-bottom:1px solid var(--linha);font-size:13.5px;line-height:1.6}
+.lin:last-child{border-bottom:0}
+.lin dt{font-weight:500;display:flex;gap:9px;align-items:baseline;color:var(--cafe)}
+.lin dt::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--saibro);flex-shrink:0;transform:translateY(-1px)}
+.lin dd{color:var(--cafe-2)}
+.lin dd b{font-weight:600;color:var(--cafe)}
+.lin dd .alerta{color:var(--saibro-esc);font-weight:600}
+
+.rodape{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:38px;padding-top:16px;border-top:1px solid var(--linha);font-size:11px;color:var(--cinza);position:relative}
+.rodape img{height:30px;opacity:.85}
+
+@media(max-width:760px){
+  .folha{margin:0;border-radius:0;padding:34px 20px}
+  .topo{flex-direction:column}.oficial{text-align:left}
+  h1{font-size:42px}
+  .cards{grid-template-columns:1fr 1fr}
+  .lin{grid-template-columns:1fr;gap:4px}
+  .barra .volta{display:none}
+}
+@media(max-width:440px){.cards{grid-template-columns:1fr}}
+
+@page{size:A4;margin:0}
+@media print{
+  body{background:#fff}
+  .barra{display:none}
+  .folha{margin:0;max-width:none;border-radius:0;box-shadow:none;padding:13mm 14mm 10mm;min-height:297mm}
+  h1{font-size:46px}
+  .titulo{margin-top:24px}
+  .faixa{margin:18px 0 20px}
+  .card{padding:12px 13px}
+  .secao{margin-top:17px}
+  .secao h2{padding:9px 16px}
+  .lin{padding:9px 16px;font-size:12.3px;grid-template-columns:180px 1fr}
+  .rodape{margin-top:20px}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="barra">
+  <a class="volta" href="/rolexgirodosaibro">← Voltar à apresentação</a>
+  <div class="acoes">
+    <button class="b" onclick="window.print()">Imprimir</button>
+    <a class="b cheio" href="/rolexgirodosaibro/regulamento.pdf" download="Regulamento_Rolex_Giro_do_Saibro_2027.pdf">Baixar PDF</a>
+  </div>
+</div>
+
+<main class="folha">
+  <div class="topo">
+    <div class="marcas">
+      <img class="pc" src="/rolexgirodosaibro/img/procopio-preto.webp" alt="Procopio">
+      <span class="x"></span>
+      <img class="rx" src="/rolexgirodosaibro/img/logo-rolex-cor.webp" alt="Rolex Giro do Saibro">
+    </div>
+    <div class="oficial">Regulamento oficial<span>Tênis · Beyond the Club</span><span>São Paulo · 2027</span></div>
+  </div>
+
+  <div class="titulo">
+    <div class="ed">Torneio de duplas mistas</div>
+    <h1>Rolex <em>Giro do Saibro</em></h1>
+    <p class="sub">Duplas mistas em quadras de saibro · Organização técnica Procopio</p>
+  </div>
+  <div class="faixa"><i style="background:var(--verde)"></i><i style="background:var(--saibro)"></i><i style="background:var(--cobre)"></i><i style="background:var(--cafe)"></i></div>
+
+  <div class="cards">
+    <div class="card"><div class="ic" style="background:var(--saibro)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg></div><div><small>Data</small><b>30 e 31 de janeiro de 2027</b><span>Sábado e domingo</span></div></div>
+    <div class="card"><div class="ic" style="background:var(--cafe)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><small>Horário</small><b>Sáb 9h às 18h</b><span>Dom 9h às 15h</span></div></div>
+    <div class="card"><div class="ic" style="background:var(--verde)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><div><small>Local</small><b>Beyond the Club</b><span>São Paulo</span></div></div>
+    <div class="card"><div class="ic" style="background:var(--cobre)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2c2.9.2 5.5 2.6 5.5 5.8"/></svg></div><div><small>Categoria</small><b>Duplas mistas</b><span>Definidas por sorteio</span></div></div>
+    <div class="card"><div class="ic" style="background:var(--saibro-esc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 6h3v2a3 3 0 0 1-3 3M7 6H4v2a3 3 0 0 0 3 3"/></svg></div><div><small>Participantes</small><b>64 duplas mistas</b><span>Maiores de 18 anos</span></div></div>
+    <div class="card"><div class="ic" style="background:var(--verde)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M12 4v16M3 12h18"/></svg></div><div><small>Quadras</small><b>3 quadras</b><span>Saibro</span></div></div>
+  </div>
+
+  <section class="secao">
+    <h2><span class="n">1</span>Formato das partidas e regulamento</h2>
+    <dl class="linhas">
+      <div class="lin"><dt>Definição das duplas</dt><dd>Sorteio realizado no dia <b>9 de novembro de 2026</b>.</dd></div>
+      <div class="lin"><dt>Sistema de disputa</dt><dd><b>Eliminatória simples.</b></dd></div>
+      <div class="lin"><dt>Estrutura dos jogos</dt><dd><b>Melhor de 3 sets curtos.</b></dd></div>
+      <div class="lin"><dt>1º e 2º sets</dt><dd>Disputados até <b>4 games</b>, com diferença de 2 games. Em caso de empate em <b>4 a 4</b>, disputa-se um tie-break tradicional (até 7 pontos, com diferença de 2).</dd></div>
+      <div class="lin"><dt>3º set (se houver)</dt><dd>Decidido diretamente em um <b>tie-break</b> (até 7 pontos, com diferença de 2).</dd></div>
+      <div class="lin"><dt>Limite de jogos</dt><dd>Máximo de <b>3 jogos por atleta</b> por dia.</dd></div>
+      <div class="lin"><dt>Aquecimento</dt><dd>O bate-bola de aquecimento não pode ultrapassar <b>5 minutos</b>.</dd></div>
+    </dl>
+  </section>
+
+  <section class="secao">
+    <h2><span class="n">2</span>Horários, atrasos e substituições</h2>
+    <dl class="linhas">
+      <div class="lin"><dt>Horários e tolerância</dt><dd>Os jogos têm horários pré-definidos, com tolerância máxima de <b>15 minutos</b> a partir da chamada oficial do torneio.</dd></div>
+      <div class="lin"><dt>W.O. por atraso</dt><dd>Atrasos superiores a 15 minutos resultam em <span class="alerta">W.O. automático.</span></dd></div>
+      <div class="lin"><dt>Ausências</dt><dd>Na ausência de um dos integrantes da dupla, é permitida a substituição por um <b>suplente associado do clube</b>.</dd></div>
+    </dl>
+  </section>
+
+  <section class="secao">
+    <h2><span class="n">3</span>Normas gerais e casos omissos</h2>
+    <dl class="linhas">
+      <div class="lin"><dt>Elegibilidade</dt><dd>Não são aceitas inscrições de <b>menores de 18 anos</b>, nem de profissionais que exerçam ou tenham exercido a atividade profissional anteriormente.</dd></div>
+      <div class="lin"><dt>Normas técnicas</dt><dd>O torneio segue rigorosamente as normas técnicas da <b>Federação Internacional de Tênis (ITF)</b>.</dd></div>
+      <div class="lin"><dt>Casos omissos</dt><dd>Avaliados e julgados soberanamente pela <b>Organização do Torneio</b> e pelo <b>Árbitro Geral Josué Lima</b>.</dd></div>
+    </dl>
+  </section>
+
+  <div class="rodape">
+    <span>Procopio · Organização técnica</span>
+    <img src="/rolexgirodosaibro/img/beyond-preto.webp" alt="Beyond the Club">
+    <span>Rolex Giro do Saibro · 30 e 31 de janeiro de 2027</span>
+  </div>
+</main>
+</body>
+</html>
