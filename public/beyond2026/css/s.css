@@ -861,3 +861,139 @@ html.mob .sl-img .bg-lado { left: 0; -webkit-mask-image: none; mask-image: none;
 html.mob .mapa-dia { grid-template-columns: repeat(3, 1fr); gap: 14px 0; }
 html.mob .mapa-dia > div:nth-child(5) { border-left: 0; }
 html.mob .mapa-dia > div b { font-size: 28px; }
+
+/* ===== Revisão 17/12/2026 ===== */
+:root { --m-tenis: #E08A57; --m-pickle: #B9D36A; --m-padel: #7FA9DB; --m-squash: #DE93A6; }
+
+/* Jornada: pedido de interclubes */
+.jor-obs { margin-top: 64px; max-width: 1000px; padding: 22px 28px; border-left: 4px solid var(--cobre); border-radius: 0 18px 18px 0; background: var(--card); font-size: 21px; line-height: 1.5; color: var(--tx-2); }
+.jor-obs span { display: block; font-family: var(--rotulo); font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--cobre); margin-bottom: 6px; }
+.jor-obs b { color: var(--tx); font-weight: 500; }
+
+/* Pesquisa: ações maiores e esteira de comentários */
+.sl-pesq .fr { grid-template-columns: 520px 1fr 470px; gap: 64px; }
+.ouv { margin-top: 38px; }
+.ouv ul { grid-template-columns: 1fr; gap: 10px; }
+.ouv li { padding: 16px 22px; }
+.ouv li b { font-size: 25px; font-family: var(--display); font-weight: 400; }
+.ouv li span { font-size: 18px; margin-top: 4px; }
+.pq-dir { padding-top: 0; gap: 12px; }
+.esteira { height: 760px; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent); }
+.esteira-in { animation: esteira 120s linear infinite; }
+.esteira:hover .esteira-in { animation-play-state: paused; }
+.esteira blockquote { margin-bottom: 18px; font-size: 27px; }
+@keyframes esteira { from { transform: translateY(0) } to { transform: translateY(-50%) } }
+html.mob .esteira { height: 520px; }
+html.mob .esteira blockquote { margin-bottom: 12px; }
+
+/* Ajustes juntos (11 + 12) */
+.aj-grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 44px; }
+.aj-grade .cr h3 { font-size: 32px; margin: 10px 0 12px; }
+.aj-grade .cr p { margin-bottom: 18px; }
+.aj-grade .cr-n { font-size: 44px; }
+.aj-4 { grid-column: 1 / -1; display: grid !important; grid-template-columns: 1.05fr 1fr 360px; gap: 40px; align-items: center; --c: var(--saibro) !important; }
+.aj-4 p { margin-bottom: 0 !important; }
+.aj-4 p b { color: var(--tx); font-weight: 500; }
+.aj-ben > span { display: block; font-family: var(--rotulo); font-size: 10.5px; letter-spacing: .22em; text-transform: uppercase; color: var(--cobre); margin-bottom: 10px; }
+.aj-ben ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.aj-ben li { font-size: 17px; line-height: 1.35; padding-left: 22px; position: relative; color: var(--tx); }
+.aj-ben li::before { content: ''; position: absolute; left: 0; top: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--cobre); }
+.aj-anos { display: grid; gap: 10px; }
+.aj-ano { padding: 16px 20px; border-radius: 16px; border: 1px solid var(--borda-2); display: flex; align-items: center; gap: 16px; }
+.aj-ano b { font-family: var(--display); font-weight: 400; font-size: 46px; line-height: 1; }
+.aj-ano span { font-size: 16px; line-height: 1.3; }
+.aj-ano-x { background: var(--espelho); border-color: transparent; color: #FFF8EE; }
+html.mob .aj-grade { grid-template-columns: 1fr; gap: 12px; margin-top: 26px; }
+html.mob .aj-4 { grid-template-columns: 1fr; gap: 18px; }
+html.mob .aj-ben li { font-size: 14.5px; }
+
+/* Experiência: login do aluno */
+.sl-exp .pil { margin-top: 34px; }
+.sl-exp .pl { padding: 20px 24px; }
+.exp-login { margin-top: 16px; padding: 22px 28px; border-radius: 20px; border: 1px dashed rgba(185,87,47,.55); background: rgba(185,87,47,.06); }
+.exp-login span { display: block; font-family: var(--rotulo); font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--saibro); margin-bottom: 8px; }
+.exp-login p { font-size: 18px; line-height: 1.5; color: var(--tx-2); }
+.exp-login p + p { margin-top: 6px; }
+.exp-login b { color: var(--tx); font-weight: 500; }
+html.mob .exp-login p { font-size: 14.5px; }
+
+/* Padel, Squash e Pickleball */
+.raq-grade { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 46px; }
+.rq { position: relative; padding: 0 48px; border-left: 1px solid var(--borda-2); }
+.rq:first-child { padding-left: 0; border-left: 0; }
+.rq:last-child { padding-right: 0; }
+.rq-foto { height: 210px; border-radius: 22px; overflow: hidden; display: flex; align-items: center; justify-content: center; background: radial-gradient(ellipse at 50% 60%, color-mix(in srgb, var(--m) 34%, transparent), transparent 70%), var(--card-2); border: 1px solid color-mix(in srgb, var(--m) 35%, transparent); }
+.rq-foto img { height: 78%; width: auto; filter: drop-shadow(0 0 18px color-mix(in srgb, var(--m) 60%, transparent)); }
+.rq-foto img[src$=".png"] { mix-blend-mode: screen; }
+.rq-foto img.foto { width: 100%; height: 100%; object-fit: cover; filter: none; mix-blend-mode: normal; }
+.rq-tag { display: inline-block; margin-top: 24px; font-family: var(--rotulo); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--m); }
+.rq h3 { font-size: 60px; margin: 8px 0 14px; color: var(--tx); }
+.rq p { font-size: 18px; line-height: 1.5; color: var(--tx-2); }
+.rq p + p { margin-top: 10px; }
+.rq p b { color: var(--tx); font-weight: 500; }
+.rq-obj { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--borda); font-size: 17px; line-height: 1.45; color: var(--tx); }
+.rq-obj span { display: block; font-family: var(--rotulo); font-size: 10.5px; letter-spacing: .22em; text-transform: uppercase; color: var(--m); margin-bottom: 6px; }
+.rq-at { padding: 14px 18px; border: 1px solid rgba(222,147,166,.0); border-radius: 14px; background: rgba(224,138,87,.1); border-top: 0; }
+.rq-at span { color: var(--cobre); }
+html.mob .raq-grade { grid-template-columns: 1fr; gap: 34px; margin-top: 26px; }
+html.mob .rq { padding: 0; border-left: 0; }
+html.mob .rq-foto { height: 160px; }
+html.mob .rq h3 { font-size: 40px; }
+html.mob .rq p, html.mob .rq-obj { font-size: 14.5px; }
+
+/* Calendário 1º semestre */
+.cal-cab { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; }
+.cal-filtro { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.cal-filtro button { display: inline-flex; align-items: center; gap: 10px; padding: 11px 20px; border-radius: 999px; border: 1px solid var(--borda-2); background: rgba(20,14,11,.45); color: var(--tx-2); font-family: var(--rotulo); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; cursor: pointer; transition: .3s var(--mola); backdrop-filter: blur(8px); }
+.cal-filtro button i { width: 10px; height: 10px; border-radius: 50%; background: var(--m); }
+.cal-filtro button:hover { color: var(--tx); border-color: var(--tx-2); }
+.cal-filtro button.on { background: var(--tx); color: #15100D; border-color: var(--tx); }
+.sem { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 44px; position: relative; }
+.sem::before { content: ''; position: absolute; left: 0; right: 0; top: 33px; height: 2px; background: linear-gradient(90deg, var(--m-pickle), var(--m-tenis), var(--m-padel), var(--m-tenis), var(--m-tenis)); opacity: .5; }
+.mes { display: flex; flex-direction: column; gap: 12px; }
+.mes-n { position: relative; display: flex; align-items: baseline; gap: 10px; font-family: var(--display); font-size: 50px; line-height: 1; padding-bottom: 22px; color: var(--tx); }
+.mes-n small { font-family: var(--rotulo); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--tx-3); }
+.ev2 { --m: var(--m-tenis); position: relative; padding: 18px 20px; border-radius: 18px; background: var(--card); border: 1px solid var(--borda); border-left: 5px solid var(--m); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); transition: opacity .45s, transform .45s var(--mola), filter .45s; }
+.ev2[data-m="pickle"] { --m: var(--m-pickle); } .ev2[data-m="padel"] { --m: var(--m-padel); } .ev2[data-m="squash"] { --m: var(--m-squash); }
+.ev2:hover { transform: translateY(-4px); }
+.ev2-m { display: block; font-family: var(--rotulo); font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--m); margin-bottom: 8px; }
+.ev2 b { display: block; font-size: 20px; line-height: 1.25; font-weight: 500; }
+.ev2 p { margin-top: 6px; font-size: 15px; line-height: 1.45; color: var(--tx-2); }
+.ev2-x { background: linear-gradient(160deg, rgba(224,138,87,.22), rgba(20,14,11,.7)); }
+.sl-cal .cal-dom { margin-top: 26px; transition: opacity .45s; }
+.sl-cal .cal-dom span { border-color: var(--m-tenis); color: var(--m-tenis); }
+.sl-cal[data-f]:not([data-f="todos"]) .ev2, .sl-cal[data-f]:not([data-f="todos"]) .cal-dom { opacity: .14; filter: grayscale(.8); }
+.sl-cal[data-f="tenis"] [data-m="tenis"], .sl-cal[data-f="pickle"] [data-m="pickle"], .sl-cal[data-f="padel"] [data-m="padel"], .sl-cal[data-f="squash"] [data-m="squash"] { opacity: 1 !important; filter: none !important; }
+html.mob .cal-cab { display: block; }
+html.mob .cal-filtro { justify-content: flex-start; margin-top: 18px; }
+html.mob .cal-filtro button { padding: 8px 14px; font-size: 10px; }
+html.mob .sem { grid-template-columns: 1fr; gap: 22px; margin-top: 26px; }
+html.mob .sem::before { display: none; }
+html.mob .mes-n { font-size: 34px; padding-bottom: 4px; }
+html.mob .ev2 b { font-size: 16px; }
+html.mob .ev2 p { font-size: 13.5px; }
+
+/* Fechamento: meta */
+.fim-meta { display: flex; align-items: center; gap: 28px; margin-top: 40px; }
+.fim-meta b { font-family: var(--display); font-weight: 400; font-size: 150px; line-height: .85; color: var(--cobre); letter-spacing: -.03em; }
+.fim-meta span { font-size: 26px; line-height: 1.3; color: var(--tx); max-width: 380px; }
+.fim-meta small { display: block; margin-top: 8px; font-size: 17px; color: var(--tx-2); }
+html.mob .fim-meta { gap: 16px; }
+html.mob .fim-meta b { font-size: 84px; }
+html.mob .fim-meta span { font-size: 17px; }
+html.mob .fim-meta small { font-size: 13px; }
+/* ajustes finos 17/12 */
+.sl-jornada .tl { margin-top: 56px; row-gap: 40px; }
+.jor-obs { margin: 34px auto 0; font-size: 19px; padding: 16px 24px; }
+.sem::before { display: none; }
+.mes-n { font-size: 58px; padding-bottom: 14px; border-bottom: 2px solid var(--borda-2); margin-bottom: 6px; }
+.ev2 { padding: 22px 24px; }
+.ev2-m { font-size: 11.5px; }
+.ev2 b { font-size: 24px; }
+.ev2 p { font-size: 17px; }
+.sl-cal .cal-dom { font-size: 19px; }
+.rq-foto { height: 250px; }
+.rq h3 { font-size: 66px; }
+.rq p { font-size: 20px; }
+.rq-obj { font-size: 18.5px; }
+.rq-foto { height: 215px; } .rq-tag { margin-top: 20px; }
