@@ -997,3 +997,4 @@ html.mob .fim-meta small { font-size: 13px; }
 .rq p { font-size: 20px; }
 .rq-obj { font-size: 18.5px; }
 .rq-foto { height: 215px; } .rq-tag { margin-top: 20px; }
+.rq-foto { height: 200px; } .rq-foto img.foto { height: 100%; }
