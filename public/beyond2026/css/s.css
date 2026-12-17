@@ -983,7 +983,6 @@ html.mob .fim-meta b { font-size: 84px; }
 html.mob .fim-meta span { font-size: 17px; }
 html.mob .fim-meta small { font-size: 13px; }
 /* ajustes finos 17/12 */
-.sl-jornada .tl { margin-top: 56px; row-gap: 40px; }
 .jor-obs { margin: 34px auto 0; font-size: 19px; padding: 16px 24px; }
 .sem::before { display: none; }
 .mes-n { font-size: 58px; padding-bottom: 14px; border-bottom: 2px solid var(--borda-2); margin-bottom: 6px; }
@@ -998,3 +997,9 @@ html.mob .fim-meta small { font-size: 13px; }
 .rq-obj { font-size: 18.5px; }
 .rq-foto { height: 215px; } .rq-tag { margin-top: 20px; }
 .rq-foto { height: 200px; } .rq-foto img.foto { height: 100%; }
+
+.tm-obs { margin: 26px 0 0; max-width: 760px; text-align: left; background: rgba(20,14,11,.72); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+html.mob .tm-obs { font-size: 14.5px; }
+.sl-time .tm-it { flex-direction: row; margin-top: 36px; }
+.sl-time .tm-it > div { flex: 1; }
+html.mob .sl-time .tm-it { flex-direction: column; }
