@@ -12,7 +12,7 @@
   // Inscritos distintos em Beach Tennis por mês (listas e cobranças do clube).
   const MESES = ['Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez']
   const BT = [16, 15, 16, 28, 35, 34, 30]
-  const MARCO = 2 // fim do 2x obrigatório: agosto
+  const MARCO = 3 // fim do 2x obrigatório: setembro
 
   // ---------------- CONSTRUÇÃO ----------------
   const NS = 'http://www.w3.org/2000/svg'
