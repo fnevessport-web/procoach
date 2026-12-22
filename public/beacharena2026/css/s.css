@@ -960,3 +960,23 @@ html.mob .clin-cab { flex-direction: column; gap: 4px; }
 html.mob .clin-grade { grid-template-columns: 1fr; gap: 10px; }
 html.mob .profs img { height: 80px; }
 html.mob .pq-ponto p, html.mob .pq-sug p { font-size: 15px; }
+
+/* 22/12 b: agenda só com a clínica, maior */
+.sl-cal .clin { margin-top: 44px; padding: 34px 38px 38px; }
+.sl-cal .clin-cab { margin-bottom: 26px; }
+.sl-cal .clin-cab .cl-m { font-size: 58px; }
+.sl-cal .clin-cab b { font-size: 36px; }
+.sl-cal .clin-grade { gap: 22px; }
+.sl-cal .mq { padding: 30px 30px 32px; border-radius: 20px; min-height: 330px; }
+.sl-cal .mq b { font-size: 24px; margin-bottom: 14px; }
+.sl-cal .mq p { font-size: 21px; }
+.sl-cal .mq-bt { grid-template-columns: 1fr; align-items: start; }
+.sl-cal .profs { grid-column: 1; grid-row: auto; margin-top: 18px; gap: 22px; }
+.sl-cal .profs img { height: 150px; }
+.sl-cal .profs figcaption { font-size: 15px; }
+html.mob .sl-cal .mq { min-height: 0; padding: 18px; }
+html.mob .sl-cal .clin-cab .cl-m { font-size: 34px; }
+html.mob .sl-cal .clin-cab b { font-size: 22px; }
+html.mob .sl-cal .mq p { font-size: 15px; }
+html.mob .sl-cal .profs img { height: 100px; }
+.sl-img .bg video { object-position: 50% 30%; }
