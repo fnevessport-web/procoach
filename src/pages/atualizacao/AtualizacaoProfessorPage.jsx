@@ -202,7 +202,7 @@ function EtapaJaneiro({ diasSemana, fora, onToggle, onVoltar, onConfirmado }) {
       <Cartao estilo={{ background: 'var(--color-surface-light-raised)' }}>
         <div style={{ display: 'flex', gap: '10px', alignItems: 'flex-start', fontSize: '13.5px', color: 'var(--color-text-light-primary)', lineHeight: 1.5 }}>
           <Plane size={18} color="var(--color-action-primary)" style={{ flexShrink: 0, marginTop: '2px' }} />
-          <span><b>Toque nos dias em que você vai estar fora.</b> Os dias em destaque são os dias em que você tem aula na sua grade.</span>
+          <span><b>Toque nos dias em que você vai estar fora.</b>{diasSemana.length > 0 && ' Os dias em destaque são os dias em que você tem aula na sua grade.'}</span>
         </div>
       </Cartao>
       <Cartao estilo={{ padding: '14px 10px' }}>
@@ -232,7 +232,7 @@ function EtapaJaneiro({ diasSemana, fora, onToggle, onVoltar, onConfirmado }) {
           })}
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '14px', fontSize: '11.5px', color: 'var(--color-text-light-secondary)', justifyContent: 'center' }}>
-          <Legenda cor="color-mix(in srgb, var(--color-state-success) 16%, transparent)" borda="color-mix(in srgb, var(--color-state-success) 35%, transparent)">Dia com aula</Legenda>
+          {diasSemana.length > 0 && <Legenda cor="color-mix(in srgb, var(--color-state-success) 16%, transparent)" borda="color-mix(in srgb, var(--color-state-success) 35%, transparent)">Dia com aula</Legenda>}
           <Legenda cor="var(--color-action-primary)" borda="var(--color-action-primary)">Vou estar fora</Legenda>
           <Legenda cor="transparent" borda="var(--color-border-light)" tracejado>Recesso</Legenda>
         </div>

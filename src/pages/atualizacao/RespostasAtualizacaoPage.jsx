@@ -59,7 +59,7 @@ function Professor({ p }) {
         cursor: r ? 'pointer' : 'default', textAlign: 'left', color: 'var(--text-primary)', fontFamily: 'inherit',
       }}>
         {r ? <CheckCircle2 size={17} color="var(--color-state-success)" /> : <Clock size={17} color="var(--color-state-warning)" />}
-        <span style={{ flex: 1, fontSize: '14.5px', fontWeight: 600 }}>{p.nome}</span>
+        <span style={{ flex: 1, fontSize: '14.5px', fontWeight: 600 }}>{p.nome}{p.funcao === 'auxiliar_quadra' && <span style={{ fontWeight: 400, color: 'var(--text-muted)' }}> · auxiliar de quadra</span>}</span>
         <span style={{ fontSize: '12.5px', color: r ? 'var(--text-secondary)' : 'var(--color-state-warning)' }}>
           {r ? `Respondeu ${new Date(p.resposta.respondido_em).toLocaleDateString('pt-BR')}` : p.sem_login ? 'Pendente · sem login no ProCoach' : 'Pendente'}
         </span>
@@ -111,7 +111,7 @@ export function RespostasAtualizacaoPage() {
         <div>
           <div style={{ fontFamily: 'var(--font-display)', fontSize: '26px', fontWeight: 700, color: 'var(--text-primary)' }}>Atualização de cadastro 2027</div>
           <div style={{ fontSize: '14px', color: 'var(--text-secondary)', marginTop: '4px' }}>
-            <b style={{ color: 'var(--text-primary)' }}>{respondidos.length} de {lista.length}</b> professores da Procopio responderam. O questionário aparece para cada um ao entrar no ProCoach.
+            <b style={{ color: 'var(--text-primary)' }}>{respondidos.length} de {lista.length}</b> professores e auxiliares de quadra da Procopio responderam. O questionário aparece para cada um ao entrar no ProCoach.
           </div>
         </div>
         <button type="button" onClick={() => exportarCSV(lista)} style={{

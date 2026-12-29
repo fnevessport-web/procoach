@@ -41,7 +41,7 @@ export function useRespostasAtualizacao() {
       // sem perfil vinculado = sem login no ProCoach, nunca vai ver o questionário
       const comLogin = perfis?.length ? new Set(perfis.map(x => x.professor_id)) : null
       return (profs || [])
-        .filter(p => (p.funcao || 'professor') === 'professor' && p.trabalha_procopio && !p.eh_substituto)
+        .filter(p => ['professor', 'auxiliar_quadra'].includes(p.funcao || 'professor') && p.trabalha_procopio && !p.eh_substituto)
         .filter(p => !/^professor substituto|\(teste\)/i.test(p.nome))
         .filter(p => !porProf[p.id]?.respostas?.dispensado)
         .map(p => ({ ...p, resposta: porProf[p.id] || null, sem_login: comLogin ? !comLogin.has(p.id) : false }))

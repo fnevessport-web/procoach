@@ -88,9 +88,9 @@ function AppRouter() {
   const { empresaSelecionada, setEmpresaSelecionada, sessaoRecuperacao } = useAppStore()
   const { data: empresas = [], isLoading: loadingEmpresas } = useMinhasEmpresas(user?.id)
   const permissoes = usePermissions()
-  // Atualização de cadastro 2027: professor da Procopio que ainda não respondeu passa por ela
+  // Atualização de cadastro 2027: professor/auxiliar de quadra da Procopio que ainda não respondeu passa por ela
   // antes de entrar no app (ver hooks/useAtualizacaoCadastro.js)
-  const precisaChecarAtualizacao = !!user && !perfil?.primeiro_acesso && !sessaoRecuperacao && permissoes.role === 'professor' && empresaSelecionada?.tipo !== 'particular'
+  const precisaChecarAtualizacao = !!user && !perfil?.primeiro_acesso && !sessaoRecuperacao && ['professor', 'auxiliar_quadra'].includes(permissoes.role) && empresaSelecionada?.tipo !== 'particular'
   const { data: atualizacao, isLoading: loadingAtualizacao } = useAtualizacaoPendente(user?.id, precisaChecarAtualizacao)
   const concluirAtualizacao = useConcluirAtualizacao(user?.id)
 
