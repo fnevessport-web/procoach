@@ -34,6 +34,7 @@ import { InstallBanner } from './components/ui/InstallBanner'
 import { DisponibilidadePage } from './pages/disponibilidade/DisponibilidadePage'
 import { PesquisaSatisfacaoPage } from './pages/pesquisa/PesquisaSatisfacaoPage'
 import { PesquisaSociosPublicaPage } from './pages/pesquisa/PesquisaSociosPublicaPage'
+import { AtualizacaoProfessorPage } from './pages/atualizacao/AtualizacaoProfessorPage'
 import { DisponibilidadeTurmasPage } from './pages/disponibilidade/DisponibilidadeTurmasPage'
 import { EventoInscricaoPage } from './pages/eventos/EventoInscricaoPage'
 import { ReposicaoExtraPage } from './pages/reposicao/ReposicaoExtraPage'
@@ -235,6 +236,7 @@ export default function App() {
           <Route path="/disponibilidade/:token" element={<DisponibilidadePage />} />
           <Route path="/pesquisa/:token" element={<PesquisaSatisfacaoPage />} />
           <Route path="/pesquisa-socios/:token" element={<PesquisaSociosPublicaPage />} />
+          <Route path="/atualizacao/:token" element={<AtualizacaoProfessorPage />} />
           <Route path="/eventos/:slug" element={<EventoInscricaoPage />} />
           <Route path="/campeonato/:slug" element={<CampeonatoPublicoPage />} />
           <Route path="/campeonato/:slug/tv" element={<CampeonatoTVPage />} />
