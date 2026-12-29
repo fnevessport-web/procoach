@@ -45,18 +45,32 @@ const TESTE = {
 const pad = n => String(n).padStart(2, '0')
 const dataJan = d => new Date(ANO, 0, d)
 const fmtDia = d => `${pad(d)}/01`
+const mascararCNPJ = v => {
+  const d = String(v).replace(/\D/g, '').slice(0, 14)
+  return d.replace(/^(\d{2})(\d)/, '$1.$2').replace(/^(\d{2})\.(\d{3})(\d)/, '$1.$2.$3').replace(/\.(\d{3})(\d)/, '.$1/$2').replace(/(\d{4})(\d)/, '$1-$2')
+}
 
-// Primeiro dia (a partir de 04/01) que não está marcado como fora e que é dia de aula do
-// professor (sem grade cadastrada: segunda a sábado). Também devolve as ausências que
-// ficam DEPOIS desse dia, para avisar na confirmação.
-function calcularDisponibilidade(fora, diasSemana) {
-  const util = diasSemana.length ? new Set(diasSemana) : new Set(['segunda', 'terca', 'quarta', 'quinta', 'sexta', 'sabado'])
-  for (let d = VOLTA; d <= 31; d++) {
-    if (fora.has(d)) continue
-    if (!util.has(NOMES_DIA[dataJan(d).getDay()])) continue
-    return { dia: d, depois: [...fora].filter(x => x > d).sort((a, b) => a - b) }
+// Disponível a partir do dia seguinte ao ÚLTIMO dia marcado como fora (domingo não tem aula:
+// cai pra segunda). Sem nenhum dia marcado: o dia da volta, 04/01. Pode cair em fevereiro.
+function calcularDisponibilidade(fora) {
+  const ultimo = fora.size ? Math.max(...fora) : VOLTA - 1
+  const data = new Date(ANO, 0, ultimo + 1)
+  if (data.getDay() === 0) data.setDate(data.getDate() + 1)
+  return { data }
+}
+const fmtData = d => `${pad(d.getDate())}/${pad(d.getMonth() + 1)}`
+const isoData = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+
+// "05/01, 18 a 22/01 e 30/01": junta os dias seguidos em intervalos
+function fmtListaDias(dias) {
+  const ord = [...dias].sort((a, b) => a - b)
+  const blocos = []
+  for (const d of ord) {
+    const b = blocos[blocos.length - 1]
+    if (b && d === b[1] + 1) b[1] = d; else blocos.push([d, d])
   }
-  return { dia: null, depois: [] }
+  const txt = blocos.map(([a, b]) => a === b ? fmtDia(a) : b === a + 1 ? `${fmtDia(a)}, ${fmtDia(b)}` : `${pad(a)} a ${fmtDia(b)}`)
+  return txt.length > 1 ? txt.slice(0, -1).join(', ') + ' e ' + txt[txt.length - 1] : txt[0]
 }
 
 // ---------- peças visuais ----------
@@ -179,7 +193,7 @@ function EtapaJaneiro({ diasSemana, fora, onToggle, onVoltar, onConfirmado }) {
   const temAula = d => diasSemana.includes(NOMES_DIA[dataJan(d).getDay()])
   const primeiroDow = dataJan(1).getDay()
   const celulas = [...Array(primeiroDow).fill(null), ...Array.from({ length: 31 }, (_, i) => i + 1)]
-  const disp = calcularDisponibilidade(fora, diasSemana)
+  const disp = calcularDisponibilidade(fora)
   const listaFora = [...fora].sort((a, b) => a - b)
   return (
     <>
@@ -223,7 +237,7 @@ function EtapaJaneiro({ diasSemana, fora, onToggle, onVoltar, onConfirmado }) {
         </div>
       </Cartao>
       <div style={{ fontSize: '13px', color: 'var(--color-text-light-secondary)', marginBottom: '14px', textAlign: 'center' }}>
-        {listaFora.length ? <>Dias fora: <b style={{ color: 'var(--color-text-light-primary)' }}>{listaFora.map(fmtDia).join(', ')}</b></> : 'Nenhum dia marcado: você está disponível desde o primeiro dia.'}
+        {listaFora.length ? <>Dias fora: <b style={{ color: 'var(--color-text-light-primary)' }}>{fmtListaDias(listaFora)}</b></> : 'Nenhum dia marcado: você está disponível desde o primeiro dia.'}
       </div>
       <BotaoPrincipal onClick={() => setConfirmar(true)}>Finalizar agenda</BotaoPrincipal>
       <button type="button" onClick={onVoltar} style={botaoTexto}><ChevronLeft size={14} /> Voltar ao uniforme</button>
@@ -231,23 +245,13 @@ function EtapaJaneiro({ diasSemana, fora, onToggle, onVoltar, onConfirmado }) {
       {confirmar && (
         <div style={{ position: 'fixed', inset: 0, background: 'rgba(30,43,36,0.55)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px', zIndex: 50 }}>
           <div style={{ background: 'var(--color-surface-light-overlay)', borderRadius: '18px', padding: '22px', maxWidth: '400px', width: '100%', boxShadow: '0 20px 60px rgba(0,0,0,0.3)' }}>
-            {disp.dia ? (
-              <>
-                <div style={{ fontSize: '12px', fontWeight: '700', letterSpacing: '1px', color: 'var(--color-action-primary)', textTransform: 'uppercase', marginBottom: '8px' }}>Confirmação</div>
-                <div style={{ fontFamily: 'var(--font-display)', fontSize: '23px', fontWeight: '700', color: 'var(--color-text-light-primary)', lineHeight: 1.25 }}>
-                  A partir de {ROTULO_DIA[dataJan(disp.dia).getDay()]}, dia {fmtDia(disp.dia)}, você está disponível para as aulas?
-                </div>
-                {disp.depois.length > 0 && (
-                  <div style={{ fontSize: '13.5px', color: 'var(--color-text-light-secondary)', marginTop: '10px', lineHeight: 1.5 }}>
-                    Depois disso, você também marcou que vai estar fora em <b>{disp.depois.map(fmtDia).join(', ')}</b>.
-                  </div>
-                )}
-              </>
-            ) : (
-              <div style={{ fontFamily: 'var(--font-display)', fontSize: '21px', fontWeight: '700', color: 'var(--color-text-light-primary)', lineHeight: 1.3 }}>
-                Você marcou que vai estar fora em todos os seus dias de aula de janeiro. Confirma?
-              </div>
-            )}
+            <div style={{ fontSize: '12px', fontWeight: '700', letterSpacing: '1px', color: 'var(--color-action-primary)', textTransform: 'uppercase', marginBottom: '8px' }}>Confirmação</div>
+            <div style={{ fontSize: '14.5px', color: 'var(--color-text-light-secondary)', lineHeight: 1.5, marginBottom: '8px' }}>
+              {listaFora.length ? <>Você marcou os dias <b style={{ color: 'var(--color-text-light-primary)' }}>{fmtListaDias(listaFora)}</b>.</> : 'Você não marcou nenhum dia fora.'}
+            </div>
+            <div style={{ fontFamily: 'var(--font-display)', fontSize: '23px', fontWeight: '700', color: 'var(--color-text-light-primary)', lineHeight: 1.25 }}>
+              Você estará disponível a partir de {ROTULO_DIA[disp.data.getDay()]}, dia {fmtData(disp.data)}. Confirma?
+            </div>
             <div style={{ display: 'grid', gap: '8px', marginTop: '18px' }}>
               <BotaoPrincipal onClick={() => { setConfirmar(false); onConfirmado(disp) }}>Sim, confirmo</BotaoPrincipal>
               <button type="button" onClick={() => setConfirmar(false)} style={{ ...botaoSecundario }}>Não, voltar ao calendário</button>
@@ -340,8 +344,9 @@ function EtapaDados({ inicial, valor, onChange, onVoltar, onEnviar, enviando }) 
   }, [valor.cep]) // eslint-disable-line react-hooks/exhaustive-deps
   const falta = c => c.obrig && (!String(valor[c.id] || '').trim() || (c.ok && !c.ok(valor[c.id])))
   const faltaCref = !valor.sem_cref && !String(valor.numero_cref || '').trim()
-  const faltaCnpj = valor.recebe_como === 'CNPJ' && (!String(valor.cnpj || '').trim() || !String(valor.razao_social || '').trim())
-  const algumaFalta = CAMPOS.some(c => c.id && falta(c)) || faltaCref || !valor.recebe_como || faltaCnpj
+  const [avisoCnpj, setAvisoCnpj] = useState(false)
+  const faltaCnpj = !valor.sem_cnpj && String(valor.cnpj || '').replace(/\D/g, '').length !== 14
+  const algumaFalta = CAMPOS.some(c => c.id && falta(c)) || faltaCref || faltaCnpj
   return (
     <>
       <TituloEtapa icone={FileText} numero={3} titulo="Dados para o contrato" />
@@ -366,20 +371,37 @@ function EtapaDados({ inicial, valor, onChange, onVoltar, onEnviar, enviando }) 
           Não tenho CREF
         </label>
 
-        <div style={{ fontSize: '12px', fontWeight: '700', letterSpacing: '1px', textTransform: 'uppercase', color: (tentou && !valor.recebe_como) ? 'var(--color-state-danger)' : 'var(--color-action-primary)', marginTop: '12px', marginBottom: '8px' }}>Você recebe como</div>
-        <Opcoes opcoes={['Pessoa física', 'CNPJ']} valor={valor.recebe_como} onChange={v => set('recebe_como', v)} />
-        {valor.recebe_como === 'CNPJ' && (
-          <>
-            <Campo c={{ id: 'cnpj', rotulo: 'CNPJ (MEI ou empresa)' }} valor={valor.cnpj} onChange={v => set('cnpj', v)} faltando={tentou && faltaCnpj && !valor.cnpj} inicialEditando={!jaTinha.cnpj} />
-            <Campo c={{ id: 'razao_social', rotulo: 'Razão social' }} valor={valor.razao_social} onChange={v => set('razao_social', v)} faltando={tentou && faltaCnpj && !valor.razao_social} inicialEditando={!jaTinha.razao_social} />
-          </>
+        <div style={{ fontSize: '12px', fontWeight: '700', letterSpacing: '1px', textTransform: 'uppercase', color: 'var(--color-action-primary)', marginTop: '12px', marginBottom: '6px' }}>CNPJ</div>
+        {!valor.sem_cnpj && (
+          <Campo c={{ id: 'cnpj', rotulo: 'Número do CNPJ', modo: 'numeric', mascara: mascararCNPJ }} valor={valor.cnpj} onChange={v => set('cnpj', v)} faltando={tentou && faltaCnpj} inicialEditando={!jaTinha.cnpj} />
         )}
+        <label style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '12px 0', fontSize: '14px', color: 'var(--color-text-light-primary)', cursor: 'pointer' }}>
+          <input type="checkbox" checked={!!valor.sem_cnpj} onChange={e => set('sem_cnpj', e.target.checked)} style={{ width: '20px', height: '20px', accentColor: 'var(--color-action-primary)' }} />
+          Não tenho CNPJ
+        </label>
       </Cartao>
       <BotaoPrincipal desabilitado={enviando} onClick={() => {
         if (algumaFalta) { setTentou(true); toast.error('Preencha os campos destacados em vermelho.', { style: toastStyle }); return }
+        if (valor.sem_cnpj) { setAvisoCnpj(true); return }
         onEnviar()
       }}>{enviando ? 'Enviando...' : 'Enviar'}</BotaoPrincipal>
       <button type="button" onClick={onVoltar} style={botaoTexto}><ChevronLeft size={14} /> Voltar à agenda</button>
+
+      {avisoCnpj && (
+        <div style={{ position: 'fixed', inset: 0, background: 'rgba(30,43,36,0.55)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px', zIndex: 50 }}>
+          <div style={{ background: 'var(--color-surface-light-overlay)', borderRadius: '18px', padding: '22px', maxWidth: '400px', width: '100%', boxShadow: '0 20px 60px rgba(0,0,0,0.3)' }}>
+            <div style={{ fontSize: '12px', fontWeight: '700', letterSpacing: '1px', color: 'var(--color-state-warning)', textTransform: 'uppercase', marginBottom: '8px' }}>Atenção</div>
+            <div style={{ fontFamily: 'var(--font-display)', fontSize: '22px', fontWeight: '700', color: 'var(--color-text-light-primary)', lineHeight: 1.25 }}>Você vai precisar abrir um CNPJ</div>
+            <div style={{ fontSize: '14px', color: 'var(--color-text-light-secondary)', marginTop: '10px', lineHeight: 1.55 }}>
+              Para regularizar a sua situação com a empresa Procopio, você precisará fazer o seu CNPJ o mais breve possível. Assim que tiver o número, avise a coordenação.
+            </div>
+            <div style={{ display: 'grid', gap: '8px', marginTop: '18px' }}>
+              <BotaoPrincipal desabilitado={enviando} onClick={() => { setAvisoCnpj(false); onEnviar() }}>Entendi, enviar</BotaoPrincipal>
+              <button type="button" onClick={() => setAvisoCnpj(false)} style={{ ...botaoSecundario }}>Voltar</button>
+            </div>
+          </div>
+        </div>
+      )}
     </>
   )
 }
@@ -405,7 +427,7 @@ export function AtualizacaoProfessorPage() {
         d = data
       }
       const base = d.dados || {}
-      setDados({ ...base, nacionalidade: base.nacionalidade || 'Brasileira', sem_cref: false, recebe_como: base.cnpj ? 'CNPJ' : '' })
+      setDados({ ...base, nacionalidade: base.nacionalidade || 'Brasileira', sem_cref: false, sem_cnpj: false })
       setInfo(d)
     }
     carregar()
@@ -421,8 +443,8 @@ export function AtualizacaoProfessorPage() {
     setEnviando(true)
     const respostas = {
       uniforme,
-      janeiro: { dias_fora: [...fora].sort((a, b) => a - b).map(d => `${ANO}-01-${pad(d)}`), disponivel_a_partir: disp?.dia ? `${ANO}-01-${pad(disp.dia)}` : null },
-      dados: { ...dados, cpf: String(dados.cpf || '').replace(/\D/g, ''), telefone: String(dados.telefone || '').replace(/\D/g, ''), cep: String(dados.cep || '').replace(/\D/g, '') },
+      janeiro: { dias_fora: [...fora].sort((a, b) => a - b).map(d => `${ANO}-01-${pad(d)}`), disponivel_a_partir: disp ? isoData(disp.data) : null },
+      dados: { ...dados, cpf: String(dados.cpf || '').replace(/\D/g, ''), telefone: String(dados.telefone || '').replace(/\D/g, ''), cep: String(dados.cep || '').replace(/\D/g, ''), cnpj: dados.sem_cnpj ? '' : String(dados.cnpj || '').replace(/\D/g, '') },
     }
     try {
       if (teste) { await new Promise(r => setTimeout(r, 700)); console.info('[modo teste] respostas que seriam gravadas:', respostas) }
@@ -478,9 +500,8 @@ export function AtualizacaoProfessorPage() {
             <CheckCircle2 size={52} color="var(--color-state-success)" />
             <div style={{ fontFamily: 'var(--font-display)', fontSize: '26px', fontWeight: '700', color: 'var(--color-text-light-primary)', marginTop: '14px' }}>Tudo certo, {primeiroNome}!</div>
             <div style={{ fontSize: '14.5px', color: 'var(--color-text-light-secondary)', marginTop: '10px', lineHeight: 1.55 }}>
-              Recebemos as suas respostas.
-              {disp?.dia && <> Contamos com você a partir de <b>{ROTULO_DIA[dataJan(disp.dia).getDay()]}, {fmtDia(disp.dia)}</b>.</>}
-              <br />Obrigado!
+              Recebemos as suas respostas. Muito obrigado!
+              <br /><br />Desejamos a você um ótimo Ano Novo e uma excelente virada de ano. Contamos com você em 2027!
             </div>
           </div>
         )}
