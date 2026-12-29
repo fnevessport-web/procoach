@@ -77,6 +77,14 @@ begin
   on conflict (professor_id) do update set respostas = excluded.respostas, respondido_em = now();
 end $$;
 
+-- Dispensados do questionário (pedido de 29/12): Edmilson Bispo e Nayara Santos.
+-- Uma linha com {"dispensado": true} conta como "já respondido": não abre para eles e some
+-- da tela de respostas da gestão.
+insert into atualizacao_professores (professor_id, respostas)
+values ('91710e23-2848-46f3-a95a-a4cc09a82643', '{"dispensado": true}'),
+       ('1cec1ab5-1c1c-4122-817e-00f4c545a57d', '{"dispensado": true}')
+on conflict (professor_id) do nothing;
+
 revoke all on function minha_atualizacao_cadastro() from public;
 revoke all on function salvar_minha_atualizacao(jsonb) from public;
 grant execute on function minha_atualizacao_cadastro() to authenticated;

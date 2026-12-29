@@ -43,6 +43,7 @@ export function useRespostasAtualizacao() {
       return (profs || [])
         .filter(p => (p.funcao || 'professor') === 'professor' && p.trabalha_procopio && !p.eh_substituto)
         .filter(p => !/^professor substituto|\(teste\)/i.test(p.nome))
+        .filter(p => !porProf[p.id]?.respostas?.dispensado)
         .map(p => ({ ...p, resposta: porProf[p.id] || null, sem_login: comLogin ? !comLogin.has(p.id) : false }))
     },
   })
