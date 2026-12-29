@@ -23,6 +23,13 @@ export const GRUPOS_LINKS = [
     ],
   },
   {
+    titulo: 'Equipe',
+    links: [
+      { titulo: 'Respostas da atualização de cadastro 2027', descricao: 'Uniforme, agenda de janeiro e dados para contrato dos professores e auxiliares; exporta planilha', url: '/atualizacao-cadastro', data: '29/12/2026' },
+      { titulo: 'Atualização de cadastro 2027 (teste)', descricao: 'Questionário com professor fictício, nada é gravado', url: '/atualizacao/teste', data: '29/12/2026' },
+    ],
+  },
+  {
     titulo: 'Pessoal',
     links: [
       { titulo: 'Portfólio Fernando Neves', descricao: 'Portfólio para diretores de futebol (feito para celular)', url: '/portfolio-fernando-neves' },
