@@ -17,6 +17,7 @@ export const GRUPOS_LINKS = [
     links: [
       { titulo: 'Encerramento da temporada 2026 (Procopio no Beyond)', descricao: '22 telas para a diretoria do Beyond: números da temporada e plano 2027', url: '/beyond2026', data: '03/12/2026' },
       { titulo: 'Beach Arena institucional', descricao: 'Apresentação para a Sociedade Harmonia de Tênis', url: '/apresentacaoinstitucional-beacharena', data: '01/12/2026' },
+      { titulo: 'Beach Arena institucional (versão Ed)', descricao: 'Contato do Ed Bispo, sem sistema, torneios e proposta; com fotos e vídeos da areia', url: '/conheca-beacharena', data: '29/12/2026' },
       { titulo: 'Beach Arena no Paulistano', descricao: 'Apresentação Beach Arena x Paulistano', url: '/beacharena-paulistano' },
       { titulo: 'Campeonatos no ProCoach', descricao: 'Apresentação da aba de campeonatos (sorteio, chave, placar, telão)', url: '/apresentacao-campeonatos' },
       { titulo: 'Reunião de equipe 2026', descricao: 'Página da reunião com a equipe', url: '/reuniao-equipe-2026' },
