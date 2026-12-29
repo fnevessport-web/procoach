@@ -75,6 +75,20 @@ function fmtListaDias(dias) {
 }
 
 // ---------- peças visuais ----------
+function Observacao({ titulo, dica, valor, onChange }) {
+  return (
+    <Cartao>
+      <div style={{ fontSize: '14px', fontWeight: '600', color: 'var(--color-text-light-primary)', marginBottom: '4px' }}>{titulo} <span style={{ fontWeight: '400', color: 'var(--color-text-light-muted)' }}>(opcional)</span></div>
+      {dica && <div style={{ fontSize: '12.5px', color: 'var(--color-text-light-secondary)', marginBottom: '8px', lineHeight: 1.45 }}>{dica}</div>}
+      <textarea value={valor || ''} onChange={e => onChange(e.target.value)} rows={3} maxLength={600} style={{
+        width: '100%', boxSizing: 'border-box', padding: '11px 12px', borderRadius: '10px', fontSize: '15px', resize: 'vertical',
+        border: '1px solid var(--color-border-light)', background: 'var(--color-surface-light-raised)',
+        color: 'var(--color-text-light-primary)', outline: 'none', fontFamily: 'inherit', lineHeight: 1.45,
+      }} />
+    </Cartao>
+  )
+}
+
 function Cartao({ children, estilo }) {
   return (
     <div style={{
@@ -180,6 +194,7 @@ function EtapaUniforme({ valor, onChange, onContinuar }) {
           <Opcoes opcoes={TAMANHOS} valor={valor.tam_shorts} onChange={v => set('tam_shorts', v)} />
         </Pergunta>
       </Cartao>
+      <Observacao titulo="Observação sobre o uniforme" dica="Se quiser, escreva aqui algo sobre o uniforme." valor={valor.observacao} onChange={v => set('observacao', v)} />
       <BotaoPrincipal onClick={() => {
         if (algumaFalta) { setTentou(true); toast.error('Responda as perguntas destacadas em vermelho.', { style: toastStyle }); return }
         onContinuar()
@@ -189,7 +204,7 @@ function EtapaUniforme({ valor, onChange, onContinuar }) {
 }
 
 // ---------- etapa 2: janeiro ----------
-function EtapaJaneiro({ diasSemana, fora, onToggle, onVoltar, onConfirmado }) {
+function EtapaJaneiro({ diasSemana, fora, onToggle, obs, onObs, onVoltar, onConfirmado }) {
   const [confirmar, setConfirmar] = useState(false)
   const temAula = d => diasSemana.includes(NOMES_DIA[dataJan(d).getDay()])
   const primeiroDow = dataJan(1).getDay()
@@ -240,6 +255,7 @@ function EtapaJaneiro({ diasSemana, fora, onToggle, onVoltar, onConfirmado }) {
       <div style={{ fontSize: '13px', color: 'var(--color-text-light-secondary)', marginBottom: '14px', textAlign: 'center' }}>
         {listaFora.length ? <>Dias fora: <b style={{ color: 'var(--color-text-light-primary)' }}>{fmtListaDias(listaFora)}</b></> : 'Nenhum dia marcado: você está disponível desde o primeiro dia.'}
       </div>
+      <Observacao titulo="Disponibilidade extra em janeiro" dica={diasSemana.length ? 'Consegue trabalhar em janeiro em dias ou horários além dos que você já tem na grade? Exemplo: dou aula segunda e quinta, mas em janeiro consigo também quarta e sexta de manhã.' : 'Consegue trabalhar em janeiro em outros dias ou horários? Conte aqui.'} valor={obs} onChange={onObs} />
       <BotaoPrincipal onClick={() => setConfirmar(true)}>Finalizar agenda</BotaoPrincipal>
       <button type="button" onClick={onVoltar} style={botaoTexto}><ChevronLeft size={14} /> Voltar ao uniforme</button>
 
@@ -416,6 +432,7 @@ export function AtualizacaoProfessorPage({ infoLogado, onConcluir }) {
   const [uniforme, setUniforme] = useState({})
   const [fora, setFora] = useState(new Set())
   const [disp, setDisp] = useState(null)
+  const [obsJaneiro, setObsJaneiro] = useState('')
   const [dados, setDados] = useState({})
   const [enviando, setEnviando] = useState(false)
 
@@ -440,7 +457,7 @@ export function AtualizacaoProfessorPage({ infoLogado, onConcluir }) {
     setEnviando(true)
     const respostas = {
       uniforme,
-      janeiro: { dias_fora: [...fora].sort((a, b) => a - b).map(d => `${ANO}-01-${pad(d)}`), disponivel_a_partir: disp ? isoData(disp.data) : null },
+      janeiro: { dias_fora: [...fora].sort((a, b) => a - b).map(d => `${ANO}-01-${pad(d)}`), disponivel_a_partir: disp ? isoData(disp.data) : null, observacao: obsJaneiro.trim() },
       dados: { ...dados, cpf: String(dados.cpf || '').replace(/\D/g, ''), telefone: String(dados.telefone || '').replace(/\D/g, ''), cep: String(dados.cep || '').replace(/\D/g, ''), cnpj: dados.sem_cnpj ? '' : String(dados.cnpj || '').replace(/\D/g, '') },
     }
     try {
@@ -500,7 +517,7 @@ export function AtualizacaoProfessorPage({ infoLogado, onConcluir }) {
           <>
             <Progresso etapa={etapa} />
             {etapa === 1 && <EtapaUniforme valor={uniforme} onChange={setUniforme} onContinuar={() => setEtapa(2)} />}
-            {etapa === 2 && <EtapaJaneiro diasSemana={info.dias_semana || []} fora={fora} onToggle={toggle} onVoltar={() => setEtapa(1)} onConfirmado={d => { setDisp(d); setEtapa(3) }} />}
+            {etapa === 2 && <EtapaJaneiro diasSemana={info.dias_semana || []} fora={fora} onToggle={toggle} obs={obsJaneiro} onObs={setObsJaneiro} onVoltar={() => setEtapa(1)} onConfirmado={d => { setDisp(d); setEtapa(3) }} />}
             {etapa === 3 && <EtapaDados inicial={info.dados || {}} valor={dados} onChange={setDados} onVoltar={() => setEtapa(2)} onEnviar={enviar} enviando={enviando} />}
           </>
         )}

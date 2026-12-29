@@ -32,13 +32,13 @@ function linhasContrato(d) {
 
 function exportarCSV(lista) {
   const cab = ['Professor', 'Respondido em', 'Camisetas', 'Estado camisetas', 'Shorts', 'Estado shorts', 'Tam. camiseta', 'Tam. shorts',
-    'Dias fora em janeiro', 'Disponível a partir de', 'Nome completo', 'Nascimento', 'CPF', 'RG', 'Estado civil', 'Nacionalidade', 'Telefone', 'E-mail', 'Endereço', 'CREF', 'CNPJ']
+    'Obs. uniforme', 'Dias fora em janeiro', 'Disponível a partir de', 'Disponibilidade extra em janeiro', 'Nome completo', 'Nascimento', 'CPF', 'RG', 'Estado civil', 'Nacionalidade', 'Telefone', 'E-mail', 'Endereço', 'CREF', 'CNPJ']
   const linhas = lista.map(p => {
     const r = p.resposta?.respostas || {}
     const u = r.uniforme || {}, j = r.janeiro || {}, d = r.dados || {}
     return [p.nome, p.resposta ? new Date(p.resposta.respondido_em).toLocaleString('pt-BR') : 'Pendente',
-      u.camisetas, u.estado_camisetas, u.shorts, u.estado_shorts, u.tam_camiseta, u.tam_shorts,
-      (j.dias_fora || []).map(diaMes).join(' '), j.disponivel_a_partir ? dataBR(j.disponivel_a_partir) : '',
+      u.camisetas, u.estado_camisetas, u.shorts, u.estado_shorts, u.tam_camiseta, u.tam_shorts, u.observacao,
+      (j.dias_fora || []).map(diaMes).join(' '), j.disponivel_a_partir ? dataBR(j.disponivel_a_partir) : '', j.observacao,
       ...linhasContrato(d).map(([, v]) => v)]
   })
   const csv = [cab, ...linhas].map(l => l.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(';')).join('\r\n')
@@ -141,12 +141,12 @@ export function RespostasAtualizacaoPage() {
           <div style={{ overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', color: 'var(--text-primary)' }}>
               <thead><tr style={{ color: 'var(--text-muted)', textAlign: 'left' }}>
-                {['Professor', 'Camisetas', 'Estado', 'Shorts', 'Estado', 'Tam. camiseta', 'Tam. shorts'].map((h, i) => <th key={i} style={{ padding: '6px 8px', fontWeight: 600, borderBottom: '1px solid var(--border)' }}>{h}</th>)}
+                {['Professor', 'Camisetas', 'Estado', 'Shorts', 'Estado', 'Tam. camiseta', 'Tam. shorts', 'Observação'].map((h, i) => <th key={i} style={{ padding: '6px 8px', fontWeight: 600, borderBottom: '1px solid var(--border)' }}>{h}</th>)}
               </tr></thead>
               <tbody>
                 {uniforme.trocar.map(u => (
                   <tr key={u.nome}>
-                    {[u.nome, u.camisetas, u.estado_camisetas, u.shorts, u.estado_shorts, u.tam_camiseta, u.tam_shorts].map((v, i) => (
+                    {[u.nome, u.camisetas, u.estado_camisetas, u.shorts, u.estado_shorts, u.tam_camiseta, u.tam_shorts, u.observacao].map((v, i) => (
                       <td key={i} style={{ padding: '6px 8px', borderBottom: '1px solid var(--border-subtle)', color: v === 'Ruim' ? 'var(--color-state-danger)' : undefined, fontWeight: v === 'Ruim' ? 700 : undefined }}>{v || '—'}</td>
                     ))}
                   </tr>
@@ -166,6 +166,7 @@ export function RespostasAtualizacaoPage() {
                 <span style={{ fontWeight: 600, color: 'var(--text-primary)', minWidth: '200px' }}>{j.nome}</span>
                 <span style={{ color: 'var(--text-secondary)' }}>Disponível a partir de <b style={{ color: 'var(--text-primary)' }}>{j.disponivel_a_partir ? dataBR(j.disponivel_a_partir) : '—'}</b></span>
                 <span style={{ color: 'var(--text-muted)' }}>{(j.dias_fora || []).length ? 'Fora: ' + j.dias_fora.map(diaMes).join(', ') : 'Nenhum dia fora'}</span>
+                {j.observacao && <span style={{ flexBasis: '100%', color: 'var(--text-primary)', background: 'var(--surface)', borderRadius: '8px', padding: '6px 10px' }}>Disponibilidade extra: {j.observacao}</span>}
               </div>
             ))}
           </div>
