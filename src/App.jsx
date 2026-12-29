@@ -35,6 +35,8 @@ import { DisponibilidadePage } from './pages/disponibilidade/DisponibilidadePage
 import { PesquisaSatisfacaoPage } from './pages/pesquisa/PesquisaSatisfacaoPage'
 import { PesquisaSociosPublicaPage } from './pages/pesquisa/PesquisaSociosPublicaPage'
 import { AtualizacaoProfessorPage } from './pages/atualizacao/AtualizacaoProfessorPage'
+import { RespostasAtualizacaoPage } from './pages/atualizacao/RespostasAtualizacaoPage'
+import { useAtualizacaoPendente, useConcluirAtualizacao } from './hooks/useAtualizacaoCadastro'
 import { DisponibilidadeTurmasPage } from './pages/disponibilidade/DisponibilidadeTurmasPage'
 import { EventoInscricaoPage } from './pages/eventos/EventoInscricaoPage'
 import { ReposicaoExtraPage } from './pages/reposicao/ReposicaoExtraPage'
@@ -86,6 +88,11 @@ function AppRouter() {
   const { empresaSelecionada, setEmpresaSelecionada, sessaoRecuperacao } = useAppStore()
   const { data: empresas = [], isLoading: loadingEmpresas } = useMinhasEmpresas(user?.id)
   const permissoes = usePermissions()
+  // Atualização de cadastro 2027: professor da Procopio que ainda não respondeu passa por ela
+  // antes de entrar no app (ver hooks/useAtualizacaoCadastro.js)
+  const precisaChecarAtualizacao = !!user && !perfil?.primeiro_acesso && !sessaoRecuperacao && permissoes.role === 'professor' && empresaSelecionada?.tipo !== 'particular'
+  const { data: atualizacao, isLoading: loadingAtualizacao } = useAtualizacaoPendente(user?.id, precisaChecarAtualizacao)
+  const concluirAtualizacao = useConcluirAtualizacao(user?.id)
 
   // Só uma empresa vinculada: entra direto nela, sem tela de escolha
   useEffect(() => {
@@ -105,6 +112,11 @@ function AppRouter() {
   // Duas ou mais empresas vinculadas: precisa escolher antes de entrar no app
   if (empresas.length > 1 && !empresaSelecionada) {
     return <SelecionarEmpresaPage empresas={empresas} onSelecionar={setEmpresaSelecionada} />
+  }
+
+  if (precisaChecarAtualizacao && loadingAtualizacao) return <PageLoading />
+  if (precisaChecarAtualizacao && atualizacao?.pendente) {
+    return <AtualizacaoProfessorPage infoLogado={atualizacao} onConcluir={concluirAtualizacao} />
   }
 
   const { role, homeRoute, podeAcessarCadastros, podeAcessarFinanceiro, podeAcessarKPIs, podeVerDisponibilidade, podeVerTodosSalarios } = permissoes
@@ -189,6 +201,9 @@ function AppRouter() {
             } />
             {/* Fila de aluno incluído por professor na própria aula, aguardando aprovação antes
                 de contar no pagamento — mesmo público que vê salário de todo mundo. */}
+            <Route path="/atualizacao-cadastro" element={
+              <RouteGuard permitido={podeVerTodosSalarios} homeRoute={homeRoute}><RespostasAtualizacaoPage /></RouteGuard>
+            } />
             <Route path="/aprovar-inclusoes" element={
               <RouteGuard permitido={podeVerTodosSalarios} homeRoute={homeRoute}><AprovarInclusoesPage /></RouteGuard>
             } />

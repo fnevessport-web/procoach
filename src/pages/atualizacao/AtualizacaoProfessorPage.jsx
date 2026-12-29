@@ -7,13 +7,14 @@ import { mascararCPF } from '../../lib/cpf'
 import { mascararTelefoneBR } from '../../lib/telefone'
 import { CabecalhoRelatorio } from '../pesquisa/PesquisaSatisfacaoPage'
 
-// Página pública (sem login) de atualização de cadastro do professor para 2027:
-// 1) uniforme (quantidade, estado e tamanho), 2) agenda de janeiro (dias fora) e
-// 3) dados para o contrato. Link individual /atualizacao/:token, mesmo padrão da pesquisa
-// de satisfação (tabela própria trancada por RLS, acesso só por RPC SECURITY DEFINER —
-// ver scripts/2026-12-29_atualizacao_professores.sql).
-// /atualizacao/teste = modo teste: professor fictício, nada é lido nem gravado no banco.
-// Contexto CLARO (página pública).
+// Atualização de cadastro do professor para 2027: 1) uniforme (quantidade, estado e tamanho),
+// 2) agenda de janeiro (dias fora) e 3) dados para o contrato.
+// Dois usos:
+//  * etapa obrigatória logo após o login (App.jsx), para professor ativo da Procopio que ainda
+//    não respondeu — recebe `infoLogado` (RPC minha_atualizacao_cadastro) e grava com
+//    salvar_minha_atualizacao (scripts/2026-12-29_atualizacao_professores.sql);
+//  * /atualizacao/teste = modo teste público: professor fictício, nada é gravado.
+// Contexto CLARO.
 
 const ANO = 2027
 const VOLTA = 4 // aulas voltam em 04/01
@@ -407,11 +408,11 @@ function EtapaDados({ inicial, valor, onChange, onVoltar, onEnviar, enviando }) 
 }
 
 // ---------- página ----------
-export function AtualizacaoProfessorPage() {
-  const token = window.location.pathname.split('/').pop()
-  const teste = token === 'teste'
+export function AtualizacaoProfessorPage({ infoLogado, onConcluir }) {
+  const logado = !!infoLogado
+  const teste = !logado && window.location.pathname.split('/').pop() === 'teste'
   const [info, setInfo] = useState(null)       // null = carregando, false = link inválido
-  const [etapa, setEtapa] = useState(1)        // 1 uniforme, 2 janeiro, 3 dados, 4 fim
+  const [etapa, setEtapa] = useState(0)        // 0 abertura, 1 uniforme, 2 janeiro, 3 dados, 4 fim
   const [uniforme, setUniforme] = useState({})
   const [fora, setFora] = useState(new Set())
   const [disp, setDisp] = useState(null)
@@ -420,18 +421,14 @@ export function AtualizacaoProfessorPage() {
 
   useEffect(() => {
     async function carregar() {
-      let d = TESTE
-      if (!teste) {
-        const { data, error } = await supabase.rpc('buscar_atualizacao_professor', { p_token: token })
-        if (error || !data) { setInfo(false); return }
-        d = data
-      }
+      const d = logado ? infoLogado : teste ? TESTE : null
+      if (!d) { setInfo(false); return }
       const base = d.dados || {}
       setDados({ ...base, nacionalidade: base.nacionalidade || 'Brasileira', sem_cref: false, sem_cnpj: false })
       setInfo(d)
     }
     carregar()
-  }, [token, teste])
+  }, [logado, teste]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => { window.scrollTo(0, 0); document.querySelector('.atl-rolagem')?.scrollTo(0, 0) }, [etapa])
 
@@ -449,7 +446,7 @@ export function AtualizacaoProfessorPage() {
     try {
       if (teste) { await new Promise(r => setTimeout(r, 700)); console.info('[modo teste] respostas que seriam gravadas:', respostas) }
       else {
-        const { error } = await supabase.rpc('salvar_atualizacao_professor', { p_token: token, p_respostas: respostas })
+        const { error } = await supabase.rpc('salvar_minha_atualizacao', { p_respostas: respostas })
         if (error) throw error
       }
       setEtapa(4)
@@ -477,18 +474,30 @@ export function AtualizacaoProfessorPage() {
             <div style={{ fontSize: '14px', color: 'var(--color-text-light-secondary)', marginTop: '6px' }}>Confira se você abriu o link que recebeu no WhatsApp.</div>
           </div>
         )}
-        {info && info.ja_respondeu && etapa !== 4 && (
-          <Cartao estilo={{ background: 'var(--color-surface-light-raised)' }}>
-            <div style={{ fontSize: '13.5px', color: 'var(--color-text-light-secondary)' }}>Você já enviou esta atualização. Se enviar de novo, a resposta nova substitui a anterior.</div>
-          </Cartao>
-        )}
-        {info && etapa < 4 && (
-          <>
-            {etapa === 1 && (
-              <div style={{ fontSize: '15px', color: 'var(--color-text-light-primary)', marginBottom: '16px', lineHeight: 1.5 }}>
-                Olá, <b>{primeiroNome}</b>! São 3 etapas rápidas: uniforme, sua agenda de janeiro e os seus dados para o contrato.
+        {info && etapa === 0 && (
+          <div style={{ padding: '10px 0' }}>
+            <Cartao estilo={{ padding: '22px' }}>
+              <div style={{ fontFamily: 'var(--font-display)', fontSize: '25px', fontWeight: '700', color: 'var(--color-text-light-primary)', lineHeight: 1.25 }}>Olá, {primeiroNome}!</div>
+              <div style={{ fontSize: '15px', color: 'var(--color-text-light-secondary)', marginTop: '10px', lineHeight: 1.55 }}>
+                Antes de entrar no ProCoach, precisamos que você atualize algumas informações. São 3 etapas rápidas:
               </div>
-            )}
+              <div style={{ display: 'grid', gap: '10px', margin: '16px 0 4px' }}>
+                {[[Shirt, 'Pedido de uniforme'], [CalendarDays, 'Sua agenda de janeiro'], [FileText, 'Dados para o contrato']].map(([Icone, t], i) => (
+                  <div key={t} style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '14.5px', fontWeight: '600', color: 'var(--color-text-light-primary)' }}>
+                    <span style={{ width: '34px', height: '34px', borderRadius: '10px', background: 'color-mix(in srgb, var(--color-action-primary) 12%, transparent)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                      <Icone size={17} color="var(--color-action-primary)" />
+                    </span>
+                    {i + 1}. {t}
+                  </div>
+                ))}
+              </div>
+            </Cartao>
+            <BotaoPrincipal onClick={() => setEtapa(1)}>Prosseguir</BotaoPrincipal>
+            {logado && <button type="button" onClick={() => supabase.auth.signOut()} style={botaoTexto}>Sair da conta</button>}
+          </div>
+        )}
+        {info && etapa >= 1 && etapa < 4 && (
+          <>
             <Progresso etapa={etapa} />
             {etapa === 1 && <EtapaUniforme valor={uniforme} onChange={setUniforme} onContinuar={() => setEtapa(2)} />}
             {etapa === 2 && <EtapaJaneiro diasSemana={info.dias_semana || []} fora={fora} onToggle={toggle} onVoltar={() => setEtapa(1)} onConfirmado={d => { setDisp(d); setEtapa(3) }} />}
@@ -503,6 +512,11 @@ export function AtualizacaoProfessorPage() {
               Recebemos as suas respostas. Muito obrigado!
               <br /><br />Desejamos a você um ótimo Ano Novo e uma excelente virada de ano. Contamos com você em 2027!
             </div>
+            {(logado || teste) && (
+              <div style={{ marginTop: '24px' }}>
+                <BotaoPrincipal onClick={() => logado ? onConcluir?.() : window.location.reload()}>{logado ? 'Entrar no ProCoach' : 'Recomeçar o teste'}</BotaoPrincipal>
+              </div>
+            )}
           </div>
         )}
       </div>
