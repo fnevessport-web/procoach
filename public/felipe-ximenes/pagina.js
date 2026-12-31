@@ -25,6 +25,12 @@ $('.areas-faixas').innerHTML = D.areas.map(([f, n, d], i) => `<button type="butt
 $('.pal-lista').innerHTML = PAL.map(([m, g, t, q, d, p], i) => `<article class="pal${i ? '' : ' aberta'}" data-g="${g}"><p class="pal-num">${D.tema} ${i + 1}</p><button type="button" aria-expanded="${!i}">${t}</button><div class="pal-dentro"><div><img src="${B}img/${m}.webp" alt="" loading="lazy"><p class="pal-perg">${q}</p><p>${d}</p><p>${p}</p><a class="bt bt-cheio" target="_blank" rel="noopener" href="${zap(D.wa.replace('%s', t))}">${D.pedir}</a></div></div></article>`).join('');
 $('.pal-imagem').innerHTML = PAL.map(([m], i) => `<img src="${B}img/${m}.webp" alt="" loading="lazy" class="${i ? '' : 'on'}">`).join('');
 
+/* no celular a tira de escudos anda por script: no iPhone a animação do CSS chegava a sumir com as imagens */
+if (!calmo) {
+  const tr = $('.faixa-trilho'); let x = 0, ve = false; new IntersectionObserver(e => ve = e[0].isIntersecting).observe($('.faixa'));
+  gsap.ticker.add((t, dt) => { if (!movel.matches) { if (x) { x = 0; tr.style.transform = ''; } return; } if (!ve) return; x = (x + Math.min(dt, 60) * .045) % (tr.offsetWidth / 2); tr.style.transform = `translateX(${-x}px)`; });
+}
+
 /* ---------- palestras ---------- */
 const pals = $$('.pal'), pimgs = $$('.pal-imagem img');
 const mostra = i => pimgs.forEach((m, k) => m.classList.toggle('on', k === i));
@@ -42,12 +48,19 @@ conta();
 /* ---------- áreas de gestão: faixas que se abrem ---------- */
 const fxs = $$('.fx'), caixa = $('.areas-faixas'); let fxA = 0, mexeu = false;
 const fxAbre = i => { if (i === fxA) return; fxA = i; fxs.forEach((f, k) => { f.classList.toggle('on', k === i); f.setAttribute('aria-expanded', k === i); }); };
-fxs.forEach((f, i) => { f.onclick = () => { mexeu = true; fxAbre(i); }; f.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { mexeu = true; fxAbre(i); } }); });
+fxs.forEach((f, i) => { f.onclick = () => { if (movel.matches) return; mexeu = true; fxAbre(i); }; f.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { mexeu = true; fxAbre(i); } }); });
 if (!calmo) {
   let vis = false; new IntersectionObserver(e => vis = e[0].isIntersecting, { threshold: .5 }).observe(caixa);
   setInterval(() => { if (vis && !mexeu && !movel.matches && !document.hidden) fxAbre((fxA + 1) % fxs.length); }, 3400);
-  /* no celular, a faixa que abre acompanha a rolagem */
-  let y0 = 0; addEventListener('scroll', () => { if (!movel.matches || Math.abs(scrollY - y0) < 24) return; y0 = scrollY; const r = caixa.getBoundingClientRect(), p = (innerHeight * .5 - r.top) / r.height; if (p > -.1 && p < 1.1) fxAbre(Math.max(0, Math.min(10, Math.floor(p * 11)))); }, { passive: true });
+}
+
+/* no celular as áreas são cartões que passam para o lado */
+{
+  const [volta, segue] = $$('.areas-nav button'), num = $('.areas-nav b'), largo = () => fxs[1].offsetLeft - fxs[0].offsetLeft;
+  const marca = () => { if (!movel.matches) return; const fimC = caixa.scrollLeft > caixa.scrollWidth - caixa.clientWidth - 4, i = fimC ? fxs.length - 1 : Math.round(caixa.scrollLeft / largo()); num.textContent = i + 1; volta.disabled = i === 0; segue.disabled = fimC; };
+  const anda = d => caixa.scrollBy({ left: d * largo(), behavior: calmo ? 'auto' : 'smooth' });
+  volta.onclick = () => anda(-1); segue.onclick = () => anda(1);
+  caixa.addEventListener('scroll', marca, { passive: true }); movel.addEventListener('change', marca); marca();
 }
 
 /* ---------- vídeos sem som ---------- */
@@ -103,12 +116,19 @@ const mostraParada = i => {
   if (!calmo && !primeira) gsap.fromTo('.li-ano,.linha-info h3,.li-cargo', { y: sobe ? 34 : -34, opacity: 0 }, { y: 0, opacity: 1, duration: .4, stagger: .04, ease: 'power3.out', overwrite: true });
 };
 const camera = v => {
-  linhaP = v; const dx = movel.matches ? innerWidth * .66 : Math.min(innerWidth * .245, 460), dy = dx * (movel.matches ? .34 : .5), passo = Math.hypot(dx, dy), ang = -Math.atan2(dy, dx) * 180 / Math.PI;
+  linhaP = v; const dx = movel.matches ? innerWidth * .44 : Math.min(innerWidth * .245, 460), dy = dx * (movel.matches ? .25 : .5), passo = Math.hypot(dx, dy), ang = -Math.atan2(dy, dx) * 180 / Math.PI;
   nos.forEach((n, k) => { const d = k - v, f = Math.max(0, 1 - Math.abs(d)); n.style.transform = `translate(${d * dx}px,${-d * dy}px) scale(${.42 + .58 * f * f * (3 - 2 * f)})`; n.style.zIndex = f > .5 ? 2 : 1; });
   $('.linha-feita').style.cssText = `width:${v * passo}px;transform:rotate(${ang + 180}deg)`; $('.linha-falta').style.cssText = `width:${(N - 1 - v) * passo}px;transform:rotate(${ang}deg)`;
   mostraParada(Math.round(v));
 };
-camera(0); addEventListener('resize', () => camera(linhaP));
+/* no celular o escudo ocupa só o espaço livre entre o título e o ano */
+const encaixa = () => {
+  if (!movel.matches) { cena.style.top = ''; cena.style.removeProperty('--no'); return; }
+  const t = $('.linha-topo'), de = t.offsetTop + t.offsetHeight, h = $('h3', info), r = $('.li-cargo'), guarda = [h.textContent, r.textContent];
+  const ate = Math.min(...PARADAS.map(p => { h.textContent = p.c; r.textContent = p.r; return info.offsetTop; })); [h.textContent, r.textContent] = guarda;
+  cena.style.top = (de + ate) / 2 + 'px'; cena.style.setProperty('--no', Math.max(84, Math.min(136, ate - de - 24)) + 'px');
+};
+camera(0); encaixa(); document.fonts.ready.then(encaixa); addEventListener('resize', () => { encaixa(); camera(linhaP); });
 let irPara = camera;
 if (!calmo) {
   const suave = { v: 0 }, leva = v => gsap.to(suave, { v, duration: .45, ease: 'power3.out', overwrite: true, onUpdate: () => camera(suave.v) });
