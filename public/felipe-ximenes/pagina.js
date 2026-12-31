@@ -17,13 +17,11 @@ const src = e => `${B}esc/${e.includes('.') ? e : e + '.webp'}`;
 $$('[data-wa]').forEach(a => { a.href = zap(a.dataset.wa); a.target = '_blank'; a.rel = 'noopener'; });
 $('.faixa-trilho').innerHTML = [0,1].map(k => ESC.map(e => `<img src="${src(e)}" alt="${k ? '' : NOME[e]}">`).join('')).join('');
 $('.ab-escudos').innerHTML = ESC.map(e => `<div><img src="${src(e)}" alt=""></div>`).join('');
-$('.carreira-trilho').innerHTML = FASES.map(([n, ps]) => `<div class="fase"><p class="fase-nome">${n}</p>${ps.map(([a, z, es, c, t]) =>
-  `<article class="posto${es.length > 1 ? ' multi' : ''}"><div class="posto-esc">${es.map(e => `<img src="${src(e)}" alt="">`).join('')}</div><p class="posto-ano">${z ? a + (D.loc === 'en-US' ? ' to ' : ' a ') + z : a}</p><h3>${c}</h3><p>${t}</p></article>`).join('')}</div>`).join('');
 $('.passos').innerHTML = PASSOS.map(([a, b]) => `<li><b>${a}</b><span><i>${b}</i></span></li>`).join('');
 $('.pares').innerHTML = `<div class="par"><img src="${B}rel/a29.webp" alt=""><img src="${B}rel/capa.webp" alt=""></div>` + PASSOS.map(p => `<div class="par"><img src="${B}rel/${p[3]}.webp" alt="" loading="lazy"><img src="${B}rel/${p[2]}.webp" alt="" loading="lazy"></div>`).join('');
 const MU = [['b27','a15','b18','b68'],['a21','b16','a26','b13'],['b25','a64','b28','a17'],['a67','b33','a29','b16']];
 $('.mural-plano').innerHTML = MU.map(c => `<div class="mural-col">${c.concat(c).map(i => `<img src="${B}rel/${i}.webp" alt="" loading="lazy">`).join('')}</div>`).join('');
-$('.areas-faixas').innerHTML = D.areas.map(([f, p, n, d], i) => `<button type="button" class="fx${i ? '' : ' on'}" aria-expanded="${!i}"><img src="${B}img/a-${f}.webp" alt="" loading="lazy"><span class="fx-rot">${n}</span><span class="fx-txt"><small>${p}</small><b>${n}</b><span>${d}</span></span></button>`).join('');
+$('.areas-faixas').innerHTML = D.areas.map(([f, n, d], i) => `<button type="button" class="fx${i ? '' : ' on'}" aria-expanded="${!i}"><img src="${B}img/a-${f}.webp" alt="" loading="lazy"><span class="fx-rot">${n}</span><span class="fx-txt"><b>${n}</b><span>${d}</span></span></button>`).join('');
 $('.pal-lista').innerHTML = PAL.map(([m, g, t, q, d, p], i) => `<article class="pal${i ? '' : ' aberta'}" data-g="${g}"><p class="pal-num">${D.tema} ${i + 1}</p><button type="button" aria-expanded="${!i}">${t}</button><div class="pal-dentro"><div><img src="${B}img/${m}.webp" alt="" loading="lazy"><p class="pal-perg">${q}</p><p>${d}</p><p>${p}</p><a class="bt bt-cheio" target="_blank" rel="noopener" href="${zap(D.wa.replace('%s', t))}">${D.pedir}</a></div></div></article>`).join('');
 $('.pal-imagem').innerHTML = PAL.map(([m], i) => `<img src="${B}img/${m}.webp" alt="" loading="lazy" class="${i ? '' : 'on'}">`).join('');
 
@@ -86,21 +84,40 @@ if (!calmo) {
   });
   $$('.feito').forEach((f, i, a) => {
     gsap.from($('.feito-ano', f), { yPercent: 45, scale: .8, transformOrigin: '0 100%', ease: 'none', scrollTrigger: { trigger: f, start: 'top 90%', end: 'top 5%', scrub: true } });
-    gsap.from($('.feito-escudo', f), { scale: .15, transformOrigin: '50% 50%', ease: 'none', scrollTrigger: { trigger: f, start: 'top 75%', end: 'top top', scrub: true } });
   });
   gsap.fromTo('.pal-capa img', { yPercent: -10 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.pal-capa', start: 'top bottom', end: 'bottom top', scrub: true } });
   $$('.livro-obj img').forEach(l => gsap.fromTo(l, { rotateY: -38, rotateZ: -7, y: 90 }, { rotateY: 14, rotateZ: 2, y: -30, ease: 'none', scrollTrigger: { trigger: l, start: 'top bottom', end: 'bottom top', scrub: 1 } }));
   const n = $('[data-conta]'), o = { v: 0 }; gsap.to(o, { v: 1000, duration: 1.8, ease: 'power3.out', scrollTrigger: { trigger: n, start: 'top 80%' }, onUpdate: () => n.textContent = '+' + Math.round(o.v).toLocaleString(D.loc, { useGrouping: 'always' }) });
 }
-/* carreira */
-const tr = $('.carreira-trilho'), jan = $('.carreira-janela'), barra = $('.carreira-barra i');
-const solta = () => { jan.style.overflowX = 'auto'; const f = () => barra.style.transform = `scaleX(${jan.scrollLeft / Math.max(1, jan.scrollWidth - jan.clientWidth)})`; jan.addEventListener('scroll', f, { passive: true }); return () => { jan.style.overflowX = ''; jan.removeEventListener('scroll', f); }; };
-if (calmo) solta(); else {
-  {
-    const d = () => tr.scrollWidth - innerWidth;
-    gsap.to(tr, { x: () => -d(), ease: 'none', scrollTrigger: { trigger: '.carreira', start: 'top top', end: () => '+=' + d(), pin: '.carreira-fixo', scrub: .6, invalidateOnRefresh: true, onUpdate: s => barra.style.transform = `scaleX(${s.progress})` } });
-  }
+/* carreira: linha que sobe, câmera presa ao clube da vez */
+const PARADAS = FASES.flatMap(([f, ps], k) => ps.map(([a, z, es, c, r]) => ({ k, f, a, z, es, c, r }))), N = PARADAS.length;
+const cena = $('.linha-cena'), info = $('.linha-info'), regua = $('.linha-regua'); let parada = -1, linhaP = 0;
+cena.insertAdjacentHTML('beforeend', PARADAS.map(p => `<div class="no${p.es.length > 1 ? ' multi' : ''}">${p.es.map(e => `<img src="${src(e)}" alt="">`).join('')}</div>`).join(''));
+regua.innerHTML = FASES.map(([f, ps], k) => `<div class="rg" style="flex:${ps.length}"><span>${f}</span><div>${ps.map(p => `<button type="button" aria-label="${p[0]}, ${p[3]}">${p[0]}</button>`).join('')}</div></div>`).join('');
+const nos = $$('.no', cena), rgs = $$('.rg', regua), tics = $$('button', regua);
+const mostraParada = i => {
+  if (i === parada) return; const sobe = i > parada, p = PARADAS[i]; const primeira = parada < 0; parada = i;
+  $('.li-fase').textContent = p.f; $('.li-ano').textContent = p.z ? p.a + (D.loc === 'en-US' ? '-' : ' a ') + p.z : p.a; $('h3', info).textContent = p.c; $('.li-cargo').textContent = p.r;
+  nos.forEach((n, k) => { n.classList.toggle('on', k === i); n.classList.toggle('ja', k <= i); }); rgs.forEach((r, k) => r.classList.toggle('on', k === p.k));
+  tics.forEach((t, k) => { t.classList.toggle('ja', k <= i); t.classList.toggle('on', k === i); if (k === i) t.setAttribute('aria-current', 'step'); else t.removeAttribute('aria-current'); });
+  if (!calmo && !primeira) gsap.fromTo('.li-ano,.linha-info h3,.li-cargo', { y: sobe ? 34 : -34, opacity: 0 }, { y: 0, opacity: 1, duration: .4, stagger: .04, ease: 'power3.out', overwrite: true });
+};
+const camera = v => {
+  linhaP = v; const dx = movel.matches ? innerWidth * .66 : Math.min(innerWidth * .245, 460), dy = dx * (movel.matches ? .34 : .5), passo = Math.hypot(dx, dy), ang = -Math.atan2(dy, dx) * 180 / Math.PI;
+  nos.forEach((n, k) => { const d = k - v, f = Math.max(0, 1 - Math.abs(d)); n.style.transform = `translate(${d * dx}px,${-d * dy}px) scale(${.42 + .58 * f * f * (3 - 2 * f)})`; n.style.zIndex = f > .5 ? 2 : 1; });
+  $('.linha-feita').style.cssText = `width:${v * passo}px;transform:rotate(${ang + 180}deg)`; $('.linha-falta').style.cssText = `width:${(N - 1 - v) * passo}px;transform:rotate(${ang}deg)`;
+  mostraParada(Math.round(v));
+};
+camera(0); addEventListener('resize', () => camera(linhaP));
+let irPara = camera;
+if (!calmo) {
+  const suave = { v: 0 }, leva = v => gsap.to(suave, { v, duration: .45, ease: 'power3.out', overwrite: true, onUpdate: () => camera(suave.v) });
+  const st = ScrollTrigger.create({ trigger: '.carreira', start: 'top top', end: () => '+=' + innerHeight * (N - 1) * .42, pin: '.linha',
+    onUpdate: s => leva(s.progress * (N - 1)), onRefresh: s => leva(s.progress * (N - 1)),
+    snap: movel.matches ? undefined : { snapTo: 1 / (N - 1), duration: { min: .15, max: .4 }, delay: .12, ease: 'power2.out' } });
+  irPara = i => scrollTo({ top: st.start + (st.end - st.start) * i / (N - 1), behavior: 'smooth' });
 }
+tics.forEach((t, i) => t.onclick = () => irPara(i)); nos.forEach((n, i) => n.onclick = () => irPara(i));
 
 /* ---------- campo de fundo no contato: a bola segue o cursor ---------- */
 (() => {
@@ -141,7 +158,7 @@ function abertura() {
   tl.from('.capa-texto>*', { y: 40, opacity: 0, stagger: .1, duration: .7, ease: 'power3.out' }, 7.5);
   ab._cenas = tl;
 }
-function fim() { ab.classList.remove('ativa'); document.documentElement.style.overflow = ''; try { sessionStorage.fxAbertura = 1; } catch {} }
+function fim() { document.activeElement?.blur(); ab.classList.remove('ativa'); document.documentElement.style.overflow = ''; try { sessionStorage.fxAbertura = 1; } catch {} }
 $('.ab-pular').onclick = () => ab._cenas?.progress(1);
 addEventListener('keydown', e => { if (e.key === 'Escape' && ab.classList.contains('ativa')) ab._cenas?.progress(1); });
 $('.rever').onclick = abertura;
