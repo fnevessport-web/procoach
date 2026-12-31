@@ -22,7 +22,7 @@ $('.pares').innerHTML = `<div class="par"><img src="${B}rel/a29.webp" alt=""><im
 const MU = [['b27','a15','b18','b68'],['a21','b16','a26','b13'],['b25','a64','b28','a17'],['a67','b33','a29','b16']];
 $('.mural-plano').innerHTML = MU.map(c => `<div class="mural-col">${c.concat(c).map(i => `<img src="${B}rel/${i}.webp" alt="" loading="lazy">`).join('')}</div>`).join('');
 $('.areas-faixas').innerHTML = D.areas.map(([f, n, d], i) => `<button type="button" class="fx${i ? '' : ' on'}" aria-expanded="${!i}"><img src="${B}img/a-${f}.webp" alt="" loading="lazy"><span class="fx-rot">${n}</span><span class="fx-txt"><b>${n}</b><span>${d}</span></span></button>`).join('');
-$('.pal-lista').innerHTML = PAL.map(([m, g, t, q, d, p], i) => `<article class="pal${i ? '' : ' aberta'}" data-g="${g}"><p class="pal-num">${D.tema} ${i + 1}</p><button type="button" aria-expanded="${!i}">${t}</button><div class="pal-dentro"><div><img src="${B}img/${m}.webp" alt="" loading="lazy"><p class="pal-perg">${q}</p><p>${d}</p><p>${p}</p><a class="bt bt-cheio" target="_blank" rel="noopener" href="${zap(D.wa.replace('%s', t))}">${D.pedir}</a></div></div></article>`).join('');
+$('.pal-lista').innerHTML = PAL.map(([m, g, t, q, d, p], i) => `<article class="pal${i ? '' : ' aberta'}" data-g="${g}"><p class="pal-num">${D.tema} ${i + 1}</p><button type="button" aria-expanded="${!i}"><span>${t}</span><small aria-hidden="true">${D.ver}</small></button><div class="pal-dentro"><div><img src="${B}img/${m}.webp" alt="" loading="lazy"><p class="pal-perg">${q}</p><p>${d}</p><p>${p}</p><a class="bt bt-cheio" target="_blank" rel="noopener" href="${zap(D.wa.replace('%s', t))}">${D.pedir}</a></div></div></article>`).join('');
 $('.pal-imagem').innerHTML = PAL.map(([m], i) => `<img src="${B}img/${m}.webp" alt="" loading="lazy" class="${i ? '' : 'on'}">`).join('');
 
 /* no celular a tira de escudos anda por script: no iPhone a animação do CSS chegava a sumir com as imagens */
@@ -34,16 +34,23 @@ if (!calmo) {
 /* ---------- palestras ---------- */
 const pals = $$('.pal'), pimgs = $$('.pal-imagem img');
 const mostra = i => pimgs.forEach((m, k) => m.classList.toggle('on', k === i));
-const abre = (i, fecha) => { pals.forEach((p, k) => { const on = k === i && !(fecha && p.classList.contains('aberta')); p.classList.toggle('aberta', on); $('button', p).setAttribute('aria-expanded', on); }); mostra(i); setTimeout(() => ScrollTrigger.refresh(), 500); };
+/* a mãozinha toca no primeiro tema fechado e some quando a pessoa abre um */
+const mao = document.createElement('i'); mao.className = 'pal-mao'; mao.setAttribute('aria-hidden', 'true');
+mao.innerHTML = '<svg viewBox="0 0 24 24" width="44" height="44" fill="#f5f2ec" stroke="#0e0e0f" stroke-width="1.3" stroke-linejoin="round"><path d="M6 14V4a2 2 0 0 1 4 0v5.5V9a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v1a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82z"/><path d="M10 9v3M14 10v2M18 11v1.5" fill="none"/></svg>';
+let aprendeu = false;
+const poeMao = () => { const p = !aprendeu && pals.find(p => !p.hidden && !p.classList.contains('aberta')); if (p) $('button', p).append(mao); else mao.remove(); };
+/* ao abrir um tema, o anterior fecha e a lista sobe: traz o escolhido de volta à vista */
+const traz = p => setTimeout(() => { const t = p.getBoundingClientRect().top; if (t < 60 || t > innerHeight * .6) scrollTo({ top: scrollY + t - 76, behavior: calmo ? 'auto' : 'smooth' }); }, 520);
+const abre = (i, fecha) => { pals.forEach((p, k) => { const on = k === i && !(fecha && p.classList.contains('aberta')); p.classList.toggle('aberta', on); $('button', p).setAttribute('aria-expanded', on); }); mostra(i); poeMao(); setTimeout(() => ScrollTrigger.refresh(), 500); };
 const conta = () => $('.pal-conta').textContent = D.conta.replace('%n', pals.filter(p => !p.hidden).length);
-pals.forEach((p, i) => { $('button', p).onclick = () => abre(i, true); p.onmouseenter = () => mostra(i); });
+pals.forEach((p, i) => { $('button', p).onclick = () => { aprendeu = true; abre(i, true); if (p.classList.contains('aberta')) traz(p); }; p.onmouseenter = () => mostra(i); });
 $('.pal-lista').onmouseleave = () => { const i = pals.findIndex(p => p.classList.contains('aberta')); if (i >= 0) mostra(i); };
 $$('.pal-filtro button').forEach(b => b.onclick = () => {
   $$('.pal-filtro button').forEach(x => x.setAttribute('aria-pressed', x === b));
   pals.forEach(p => p.hidden = !!b.dataset.p && !p.dataset.g.includes(b.dataset.p));
   conta(); abre(pals.findIndex(p => !p.hidden));
 });
-conta();
+conta(); poeMao();
 
 /* ---------- áreas de gestão: faixas que se abrem ---------- */
 const fxs = $$('.fx'), caixa = $('.areas-faixas'); let fxA = 0, mexeu = false;
