@@ -8,8 +8,8 @@ ScrollTrigger.config({ ignoreMobileResize: true });
 /* ---------- dados ---------- */
 const ZAP = '5521989191801';
 const zap = t => `https://wa.me/${ZAP}?text=${encodeURIComponent(t)}`;
-const ESC = ['vasco','cruzeiro','saocaetano','nautico','fluminense','atletico','coritiba','flamengo','criciuma','goias','santos','avai','csa','nanjing.svg','joinville','sport'];
-const NOME = { vasco:'Vasco', cruzeiro:'Cruzeiro', saocaetano:'São Caetano', nautico:'Náutico', fluminense:'Fluminense', atletico:'Atlético Mineiro', coritiba:'Coritiba', flamengo:'Flamengo', criciuma:'Criciúma', goias:'Goiás', santos:'Santos', avai:'Avaí', csa:'CSA', 'nanjing.svg':'Nanjing', joinville:'Joinville', sport:'Sport' };
+const ESC = ['vasco','cruzeiro','botafogo','saocaetano','nautico','fluminense','atletico','coritiba','flamengo','criciuma','goias','santos','avai','csa','nanjing.svg','joinville','sport'];
+const NOME = { vasco:'Vasco', cruzeiro:'Cruzeiro', botafogo:'Botafogo', saocaetano:'São Caetano', nautico:'Náutico', fluminense:'Fluminense', atletico:'Atlético Mineiro', coritiba:'Coritiba', flamengo:'Flamengo', criciuma:'Criciúma', goias:'Goiás', santos:'Santos', avai:'Avaí', csa:'CSA', 'nanjing.svg':'Nanjing', joinville:'Joinville', sport:'Sport' };
 const B = '/felipe-ximenes/', D = window.FX, FASES = D.fases, PASSOS = D.passos, PAL = D.pal;
 const src = e => `${B}esc/${e.includes('.') ? e : e + '.webp'}`;
 
@@ -92,7 +92,7 @@ if (!calmo) {
 /* carreira: linha que sobe, câmera presa ao clube da vez */
 const PARADAS = FASES.flatMap(([f, ps], k) => ps.map(([a, z, es, c, r]) => ({ k, f, a, z, es, c, r }))), N = PARADAS.length;
 const cena = $('.linha-cena'), info = $('.linha-info'), regua = $('.linha-regua'); let parada = -1, linhaP = 0;
-cena.insertAdjacentHTML('beforeend', PARADAS.map(p => `<div class="no${p.es.length > 1 ? ' multi' : ''}">${p.es.map(e => `<img src="${src(e)}" alt="">`).join('')}</div>`).join(''));
+cena.insertAdjacentHTML('beforeend', PARADAS.map(p => `<div class="no${p.es.length > 1 ? ' multi' : ''}${p.es.length === 2 ? ' dois' : ''}">${p.es.map(e => `<img src="${src(e)}" alt="">`).join('')}</div>`).join(''));
 regua.innerHTML = FASES.map(([f, ps], k) => `<div class="rg" style="flex:${ps.length}"><span>${f}</span><div>${ps.map(p => `<button type="button" aria-label="${p[0]}, ${p[3]}">${p[0]}</button>`).join('')}</div></div>`).join('');
 const nos = $$('.no', cena), rgs = $$('.rg', regua), tics = $$('button', regua);
 const mostraParada = i => {
@@ -149,7 +149,7 @@ function abertura() {
     .to('.ab-desde', { opacity: 1, duration: .5 }, 1)
     .to('.ab-olhos', { clipPath: 'inset(0% 0 0% 0)', duration: .35, ease: 'power4.in' }, 2.6)
     .set('.ab-desde', { opacity: 0 }, 2.75).set('.ab-olhos', { autoAlpha: 0 }, 3).set('.ab-escudos', { visibility: 'visible' }, 3);
-  es.forEach((e, i) => { const t = 3 + i * .125; tl.set(e, { opacity: 1 }, t).fromTo(e.firstChild, { scale: 1.12 }, { scale: 1, duration: .125, ease: 'none' }, t).set(e, { opacity: 0 }, t + .125); });
+  es.forEach((e, i) => { const q = 2 / es.length, t = 3 + i * q; tl.set(e, { opacity: 1 }, t).fromTo(e.firstChild, { scale: 1.12 }, { scale: 1, duration: q, ease: 'none' }, t).set(e, { opacity: 0 }, t + q); });
   tl.set('.ab-escudos', { visibility: 'hidden' }, 5).set('.ab-palavras', { visibility: 'visible' }, 5);
   ps.forEach((s, i) => { const t = 5 + i * .42; tl.set(s, { opacity: 1 }, t).fromTo(s, { scale: 1.25 }, { scale: 1, duration: .3, ease: 'expo.out' }, t); if (i < 3) tl.set(s, { opacity: 0 }, t + .42); });
   tl.to(ab, { yPercent: -100, duration: .7, ease: 'expo.inOut' }, 6.95);

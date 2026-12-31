@@ -110,7 +110,7 @@ section{position:relative}
 .no::before{content:"";position:absolute;width:310px;height:310px;border-radius:50%;background:var(--noite);box-shadow:0 0 0 3px #3d3d40}
 .no.ja::before{box-shadow:0 0 0 3px var(--lima)}
 .no img{position:relative;flex:none;max-width:none;width:200px;height:200px;object-fit:contain;filter:grayscale(1) brightness(.75);transition:filter .35s}.no.on img{filter:drop-shadow(0 0 1px rgba(255,255,255,.5))}
-.no.multi img{width:92px;height:104px}.no.multi{gap:0}
+.no.multi img{width:92px;height:104px}.no.multi{gap:0}.no.dois{gap:12px}.no.dois img{width:122px;height:138px}
 .linha::after{content:"";position:absolute;z-index:2;inset:auto 0 0;height:150px;background:linear-gradient(transparent,var(--noite) 45%);pointer-events:none}
 .linha-info{position:absolute;z-index:3;left:62%;right:var(--m);bottom:118px}
 .li-fase{color:var(--lima);font-weight:600}.li-ano{font-weight:900;font-stretch:62%;font-size:min(8.9vw,19vh);line-height:.86;letter-spacing:-.02em;white-space:nowrap;margin:6px 0 10px}
@@ -214,7 +214,7 @@ body{font-size:17px}
 .mural::after{background:linear-gradient(rgba(14,14,15,.2),#0e0e0f 45%)}.mural-plano{left:-20%;top:-60%;width:900px}
 .pilar,.pilar:nth-child(n){padding:22px var(--m)}.pilares{grid-template-columns:1fr;padding:20px 0}.pilar h3{min-height:0}
 .linha-topo{top:78px;max-width:none;right:var(--m)}.linha-topo h2{font-size:28px}.linha-topo p{font-size:15px;margin-top:8px}
-.linha-cena{left:50%;top:44%}.no::before{width:250px;height:250px}.no img{width:158px;height:158px}.no.multi img{width:74px;height:84px}
+.linha-cena{left:50%;top:44%}.no::before{width:250px;height:250px}.no img{width:158px;height:158px}.no.multi img{width:74px;height:84px}.no.dois img{width:98px;height:112px}
 .linha-info{left:var(--m);bottom:74px}.li-ano{font-size:min(23vw,13vh)}.linha-info h3{font-size:23px}.li-cargo{font-size:16px}
 .linha-regua{right:76px;gap:8px;bottom:14px}.rg>span{display:none}.rg button{font-size:0;height:32px}
 .pal-capa img{object-position:34% 0;height:75%}.pal-capa::after{background:linear-gradient(transparent 30%,var(--noite) 68%)}.pal-capa-texto{left:var(--m);width:auto;bottom:20px}.pal-capa h2{font-size:min(20.8vw * var(--k,1),17vh)}.pal-capa p{margin-top:12px;font-size:16px;line-height:1.4}.pal-capa .pal-pergunta{font-size:22px;margin-top:16px}.pal-capa .bt{margin-top:18px}
